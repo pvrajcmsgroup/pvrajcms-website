@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional software, website, mobile app, automation and IT services by CMS Soft & Tech, a division of PVrajCMS Group.">
+  <title>Services | CMS Soft &amp; Tech</title>
+  <link rel="stylesheet" href="soft-style.css">
+  <style>
+    :root{--sp-navy:#06152d;--sp-deep:#020a18;--sp-panel:#0b203d;--sp-cyan:#00c8f4;--sp-blue:#087cff;--sp-gold:#f3b72e;--sp-muted:#a9bad0}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--sp-deep);color:#f7fbff;font-family:Arial,Helvetica,sans-serif}
+    a{text-decoration:none}
+    .sp-hero{position:relative;overflow:hidden;padding:38px max(6%,calc((100% - 1240px)/2)) 76px;background:radial-gradient(circle at 78% 42%,rgba(0,195,255,.15),transparent 28%),radial-gradient(circle at 8% 0%,rgba(10,111,220,.2),transparent 32%),linear-gradient(135deg,#071a35,#020a18 72%);border-bottom:1px solid rgba(0,200,244,.25)}
+    .sp-bottom-wave{position:absolute;left:0;bottom:-1px;width:100%;height:76px;z-index:0;pointer-events:none;overflow:hidden}
+    .sp-bottom-wave path{fill:none;stroke-linecap:round;stroke-width:2.1;stroke-dasharray:10 11;animation:spBottomFlow 16s linear infinite}
+    .sp-bottom-wave .bottom-blue{stroke:rgba(34,151,255,.72);stroke-width:2.5}
+    .sp-bottom-wave .bottom-cyan{stroke:rgba(0,215,245,.58);stroke-width:1.8;animation-duration:20s;animation-direction:reverse}
+    .sp-bottom-wave .bottom-gold{stroke:rgba(244,184,46,.9);stroke-width:2;stroke-dasharray:6 13;animation-duration:13s}
+    @keyframes spBottomFlow{to{stroke-dashoffset:-260}}
+    .sp-hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(0,200,244,.13);border-radius:50%;right:5%;top:25px;box-shadow:0 0 0 35px rgba(0,200,244,.025),0 0 0 75px rgba(0,200,244,.02);pointer-events:none}
+    .sp-hero-inner{position:relative;z-index:1;max-width:1240px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}
+    .sp-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--sp-cyan);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .sp-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#00dfb2;box-shadow:0 0 13px #00dfb2}
+    .sp-hero h1{font-size:clamp(36px,4.5vw,58px);line-height:1.06;letter-spacing:-2px;margin:15px 0 14px;max-width:680px}
+    .sp-hero h1 span{background:linear-gradient(90deg,#168cff,#00d8ed 65%,#f3bd3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sp-hero-copy{max-width:600px;color:#b4c4d8;font-size:16px;line-height:1.85;margin:0}
+    .sp-hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+    .sp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:0 23px;border-radius:30px;font-size:13px;font-weight:800;transition:.25s}
+    .sp-btn-primary{color:#fff;background:linear-gradient(100deg,#087cff,#00c8ef);box-shadow:0 9px 25px rgba(0,145,255,.22)}
+    .sp-btn-outline{color:#eaf7ff;border:1px solid rgba(0,200,244,.55);background:rgba(4,22,44,.55)}
+    .sp-btn:hover{transform:translateY(-3px)}
+    .sp-proofline{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;color:#c1d1e4;font-size:12px;font-weight:700}
+    .sp-proofline span+span:before{content:"•";color:var(--sp-gold);margin-right:12px}
+    /* TCS-INSPIRED FLOWING WAVE + VERTICAL 3D SERVICE CARDS */
+    .sp-visual{position:relative;min-height:390px;display:grid;place-items:center;isolation:isolate;overflow:visible}
+    .sp-wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+    .sp-wave path{fill:none;stroke-linecap:round;stroke-width:2.2;stroke-dasharray:9 10;animation:spWaveFlow 13s linear infinite}
+    .sp-wave .wave-blue{stroke:rgba(34,151,255,.55);stroke-width:2.5}
+    .sp-wave .wave-cyan{stroke:rgba(0,215,245,.48);stroke-width:1.6;animation-duration:17s;animation-direction:reverse}
+    .sp-wave .wave-gold{stroke:rgba(244,184,46,.95);stroke-width:2.4;stroke-dasharray:5 13;animation-duration:11s}
+    .sp-card-stage{position:relative;width:min(100%,440px);height:370px;display:grid;place-items:center;perspective:1700px;transform-style:preserve-3d;isolation:isolate}
+    .sp-card-stage:before,.sp-card-stage:after{content:"";position:absolute;left:50%;width:min(330px,78vw);height:235px;border:1px solid rgba(0,200,244,.13);border-radius:21px;background:linear-gradient(145deg,rgba(10,39,70,.30),rgba(3,15,34,.18));pointer-events:none;box-shadow:0 18px 42px rgba(0,0,0,.16)}
+    .sp-card-stage:before{top:42px;opacity:.52;transform:translateX(-50%) translateY(-10px) rotateX(20deg) scale(.88);filter:blur(.25px)}
+    .sp-card-stage:after{bottom:38px;opacity:.30;transform:translateX(-50%) translateY(10px) rotateX(-20deg) scale(.88);filter:blur(.35px)}
+    .sp-showcase-card{position:absolute;left:50%;top:50%;width:min(350px,84vw);height:255px;padding:23px 27px;display:flex;flex-direction:column;justify-content:space-between;transform:translate(-50%,-50%);border:1px solid rgba(0,213,245,.78);border-radius:21px;background:linear-gradient(145deg,rgba(14,48,83,.99),rgba(3,17,38,.99));box-shadow:0 32px 75px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.12),0 0 28px rgba(0,190,255,.10);backface-visibility:hidden;opacity:0;animation:spCardVertical 36s linear infinite;overflow:hidden;transform-style:preserve-3d;will-change:transform,opacity;pointer-events:none}
+    .sp-showcase-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(0,204,255,.19),transparent 38%),linear-gradient(120deg,transparent 45%,rgba(255,255,255,.035),transparent 70%);pointer-events:none}
+    .sp-showcase-card:after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#087cff,#00d9f2,#f3b72e)}
+    .sp-showcase-card:nth-child(2){animation-delay:-4s}.sp-showcase-card:nth-child(3){animation-delay:-8s}.sp-showcase-card:nth-child(4){animation-delay:-12s}.sp-showcase-card:nth-child(5){animation-delay:-16s}.sp-showcase-card:nth-child(6){animation-delay:-20s}.sp-showcase-card:nth-child(7){animation-delay:-24s}.sp-showcase-card:nth-child(8){animation-delay:-28s}.sp-showcase-card:nth-child(9){animation-delay:-32s}
+    .sp-showcase-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+    .sp-showcase-no{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--sp-cyan)}
+    .sp-showcase-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,183,46,.7);color:var(--sp-gold);font-size:19px;background:rgba(3,15,32,.7)}
+    .sp-showcase-art{position:relative;z-index:1;height:54px;display:flex;align-items:center;justify-content:flex-start;gap:13px;color:#b9d7ec}
+    .sp-showcase-art svg{width:64px;height:52px;flex:none;overflow:visible;filter:drop-shadow(0 5px 10px rgba(0,190,255,.18))}
+    .sp-showcase-art .art-caption{font-size:9px;line-height:1.45;letter-spacing:1.15px;text-transform:uppercase;color:#9db8d2;font-weight:800;max-width:125px}
+    .sp-showcase-card h3{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(20px,2.2vw,25px);line-height:1.12;letter-spacing:-.5px}
+    .sp-showcase-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;color:#9db4ce;font-size:10px;font-weight:800;letter-spacing:1.5px}
+    .sp-showcase-foot span:last-child{color:var(--sp-gold)}
+    @keyframes spCardVertical{0%,2%{opacity:0;z-index:1;transform:translate(-50%,-155%) translateZ(-260px) rotateX(-58deg) scale(.62)}4%{opacity:1;z-index:8;transform:translate(-50%,-50%) translateZ(0) rotateX(0) scale(1)}10.5%{opacity:1;z-index:8;transform:translate(-50%,-50%) translateZ(0) rotateX(0) scale(1)}14%{opacity:0;z-index:1;transform:translate(-50%,78%) translateZ(-240px) rotateX(55deg) scale(.66)}100%{opacity:0;z-index:1;transform:translate(-50%,78%) translateZ(-240px) rotateX(55deg) scale(.66)}}
+    @keyframes spWaveFlow{to{stroke-dashoffset:-220}}
+    .sp-visual:hover .sp-showcase-card{animation-play-state:paused}
+    .sp-showcase-card:not(:first-child){z-index:1}
+    .sp-showcase-foot span:first-child{letter-spacing:1.25px}
+    .sp-main{background:linear-gradient(180deg,#041126,#06162d)}
+    .sp-services{max-width:1240px;margin:auto;padding:82px 6% 88px}
+    .sp-section-head{text-align:center;max-width:760px;margin:0 auto 42px}
+    .sp-section-head .sp-kicker{justify-content:center}
+    .sp-section-head h2{font-size:clamp(29px,4vw,43px);letter-spacing:-1px;margin:14px 0;color:#fff}
+    .sp-section-head h2 span{color:var(--sp-cyan)}
+    .sp-section-head p{color:var(--sp-muted);font-size:15px;line-height:1.8;margin:0}
+    .sp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+    .sp-card{position:relative;display:flex;flex-direction:column;min-width:0;height:100%;min-height:275px;padding:27px 25px 24px;border:1px solid rgba(0,190,240,.23);border-radius:17px;background:linear-gradient(145deg,rgba(13,39,70,.96),rgba(5,20,42,.98));overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .sp-card:after{content:"";position:absolute;width:130px;height:130px;right:-70px;bottom:-75px;border:1px solid rgba(0,200,244,.13);border-radius:50%;box-shadow:0 0 0 17px rgba(0,200,244,.025),0 0 0 35px rgba(0,200,244,.02)}
+    .sp-card:hover{transform:translateY(-6px);border-color:rgba(0,210,255,.65);box-shadow:0 18px 38px rgba(0,0,0,.22)}
+    .sp-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}
+    .sp-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(0,200,244,.35);border-radius:12px;background:rgba(0,190,240,.09);color:var(--sp-cyan);font-size:23px}
+    .sp-number{font-size:25px;font-weight:900;color:rgba(180,205,230,.28)}
+    .sp-card-label{font-size:9px;letter-spacing:1.4px;font-weight:800;color:var(--sp-gold)}
+    .sp-card h3{font-size:20px;margin:10px 0 11px;color:#fff}
+    .sp-card p{font-size:13px;line-height:1.8;color:#aebfd4;margin:0 0 20px}
+    .sp-card a{position:relative;z-index:1;display:inline-flex;align-items:center;align-self:flex-start;margin-top:auto;padding-top:2px;color:var(--sp-cyan);font-size:12px;font-weight:800}
+    .sp-card a span{color:var(--sp-gold);margin-left:6px}
+    .sp-note{margin:28px auto 0;padding:18px 22px;max-width:900px;text-align:center;border:1px solid rgba(0,200,244,.2);border-radius:12px;background:rgba(7,31,59,.72);color:#afc1d6;font-size:13px;line-height:1.7}
+    .sp-note strong{color:#fff}
+    .sp-cta{padding:68px 6%;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(0,190,240,.13),transparent 60%),linear-gradient(135deg,#0a2444,#06142a);border-top:1px solid rgba(0,200,244,.2)}
+    .sp-cta h2{font-size:clamp(27px,4vw,40px);margin:0 0 13px;color:#fff}
+    .sp-cta h2 span{color:var(--sp-cyan)}
+    .sp-cta p{color:#afc1d6;line-height:1.8;margin:0 auto 25px;max-width:650px;font-size:14px}
+    .sp-crumb{margin-top:14px;font-size:12px;color:#8198b5}
+    .sp-crumb a{color:var(--sp-cyan)}
+    @media(min-width:901px) and (max-height:820px){.sp-hero{padding-top:20px;padding-bottom:42px}.sp-visual{min-height:300px}.sp-card-stage{height:300px}.sp-showcase-card{height:220px;padding:18px 23px}.sp-bottom-wave{height:52px}.sp-hero h1{font-size:clamp(35px,4vw,52px);margin:11px 0 10px}.sp-hero-actions{margin-top:14px}.sp-proofline{margin-top:12px}.sp-crumb{margin-top:9px}.sp-hero-copy{line-height:1.55}.sp-hero-inner{gap:32px}}
+    /* Desktop: keep the complete hero visible within one screen */
+    @media(min-width:901px){.sp-hero{height:calc(100vh - 110px);min-height:500px;max-height:760px;display:flex;align-items:center;padding-top:14px;padding-bottom:48px}.sp-hero-inner{width:100%}.sp-visual{min-height:300px}.sp-card-stage{height:300px}.sp-bottom-wave{height:48px}}
+    @media(max-width:900px){.sp-hero-inner{grid-template-columns:1fr;gap:25px}.sp-hero-copy{max-width:680px}.sp-visual{min-height:470px}.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.sp-hero{padding:55px 20px 100px}.sp-bottom-wave{height:82px}.sp-hero h1{font-size:39px;letter-spacing:-1.2px;margin:17px 0}.sp-hero-copy{font-size:14px;line-height:1.75}.sp-hero-actions{gap:10px;margin-top:23px}.sp-btn{min-height:45px;padding:0 17px;font-size:11px}.sp-proofline{font-size:10px;gap:7px;line-height:1.7}.sp-proofline span+span:before{margin-right:7px}.sp-visual{min-height:365px;margin-top:4px}.sp-card-stage{height:345px}.sp-card-stage:before,.sp-card-stage:after{width:min(300px,82vw);height:215px}.sp-showcase-card{height:235px;padding:19px 21px;width:min(320px,86vw)}.sp-showcase-art{height:55px}.sp-showcase-art svg{width:68px;height:54px}.sp-showcase-card h3{font-size:22px}.sp-showcase-mark{width:32px;height:32px;font-size:16px}.sp-services{padding:58px 18px 62px}.sp-section-head{margin-bottom:28px}.sp-section-head p{font-size:13px}.sp-grid{grid-template-columns:1fr;gap:14px}.sp-card{min-height:0;padding:22px 20px}.sp-card h3{font-size:18px}.sp-card p{font-size:13px}.sp-cta{padding:52px 20px}.sp-cta p{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sp-card,.sp-btn{transition:none}.sp-showcase-card,.sp-wave path{animation:none}.sp-showcase-card:first-child{opacity:1;z-index:8;transform:translate(-50%,-50%)}.sp-showcase-card:not(:first-child){opacity:0}}
+
+    /* Page-specific footer: prevent the brand mark from expanding */
+    .soft-footer{background:#020a18;color:#b8c8dc;border-top:1px solid rgba(0,200,244,.22);padding:42px 6% 18px;overflow:hidden}
+    .soft-footer .footer-container{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:42px;align-items:start}
+    .soft-footer .footer-about,.soft-footer .footer-column{min-width:0}
+    .soft-footer .footer-brand{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+    .soft-footer .footer-brand img{display:block;width:64px;height:64px;max-width:64px;object-fit:contain;flex:0 0 64px}
+    .soft-footer .footer-brand strong{font-size:17px;line-height:1.35;color:#fff;white-space:normal}
+    .soft-footer .footer-brand strong span{color:#00c8f4}
+    .soft-footer .footer-about p{max-width:390px;margin:0;color:#aebfd4;font-size:13px;line-height:1.8}
+    .soft-footer .footer-column h3{margin:5px 0 15px;color:#fff;font-size:15px}
+    .soft-footer .footer-column a{display:block;width:fit-content;margin:0 0 10px;color:#b8c8dc;font-size:13px;line-height:1.5;transition:color .2s}
+    .soft-footer .footer-column a:hover{color:#00c8f4}
+    .soft-footer .footer-bottom{max-width:1240px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(150,190,220,.16);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8198b5;font-size:11px;line-height:1.6}
+    @media(max-width:900px){
+      .sp-hero{padding-top:34px;padding-bottom:82px}
+      .sp-hero-inner{grid-template-columns:minmax(0,1fr);gap:12px}
+      .sp-visual{min-height:330px}
+      .sp-card-stage{height:320px}
+      .sp-showcase-card{width:min(350px,88vw)}
+      .sp-services{padding-top:58px;padding-bottom:62px}
+      .soft-footer .footer-container{grid-template-columns:1.2fr 1fr;gap:28px}
+      .soft-footer .footer-about{grid-column:1/-1}
+    }
+    @media(max-width:600px){
+      .sp-hero{padding:34px 18px 82px}
+      .sp-hero h1{font-size:clamp(32px,9vw,40px);line-height:1.1;letter-spacing:-1.1px}
+      .sp-hero-copy{font-size:14px;line-height:1.65}
+      .sp-hero-actions{display:grid;grid-template-columns:1fr;max-width:290px}
+      .sp-btn{width:100%;min-height:44px;font-size:12px}
+      .sp-proofline{gap:6px;font-size:10px}
+      .sp-visual{min-height:300px;margin-top:0}
+      .sp-card-stage{height:295px}
+      .sp-showcase-card{height:218px;width:min(310px,88vw);padding:17px 19px}
+      .sp-showcase-card h3{font-size:21px}
+      .sp-showcase-art{height:46px}
+      .sp-showcase-art svg{width:56px;height:46px}
+      .sp-bottom-wave{height:55px}
+      .sp-services{padding:48px 16px 52px}
+      .sp-section-head{margin-bottom:25px}
+      .sp-section-head h2{font-size:30px}
+      .sp-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+      .sp-card{padding:21px 19px;min-height:0}
+      .sp-card p{line-height:1.7}
+      .sp-note{margin-top:20px;padding:15px}
+      .sp-cta{padding:45px 18px}
+      .soft-footer{padding:32px 18px 16px}
+      .soft-footer .footer-container{grid-template-columns:minmax(0,1fr);gap:23px}
+      .soft-footer .footer-about{grid-column:auto}
+      .soft-footer .footer-brand img{width:54px;height:54px;max-width:54px;flex-basis:54px}
+      .soft-footer .footer-bottom{margin-top:22px;display:block}
+      .soft-footer .footer-bottom span{display:block;margin-top:5px;overflow-wrap:anywhere}
+      .top-bar{justify-content:center}
+      .soft-header{gap:10px}
+      .brand{justify-content:flex-start}
+      .soft-nav{justify-content:center}
+    }
+    @media(max-width:380px){
+      .sp-hero h1{font-size:31px}
+      .sp-hero-actions{max-width:none}
+      .sp-showcase-card{width:90vw}
+      .soft-footer .footer-brand strong{font-size:15px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="top-item"><span>✉</span><a href="mailto:info@pvrajcms.com">info@pvrajcms.com</a></div>
+    <div class="top-item"><span>☎</span><a href="tel:+919876543210">+91-98765-43210</a></div>
+    <div class="top-item"><span>📍</span><span>India</span></div>
+    <div class="top-item social-links"><strong>Follow Us :</strong><a href="#">YouTube</a><span>|</span><a href="#">Facebook</a><span>|</span><a href="#">LinkedIn</a></div>
+  </div>
+
+  <header class="soft-header">
+    <a href="soft-index.html#home" class="brand">
+      <img src="images/pvrajcms-symbol.png" alt="PVrajCMS Logo" class="brand-logo">
+      <span class="brand-text"><span class="brand-name">CMS <b>SOFT &amp; TECH</b></span><small>A Division of PVrajCMS Group</small></span>
+    </a>
+    <nav class="soft-nav" aria-label="Main navigation">
+      <a href="soft-index.html#home">Home</a>
+      <a href="soft-services.html" aria-current="page">Services</a>
+      <a href="soft-index.html#solutions">Solutions</a>
+      <a href="soft-index.html#about">About Us</a>
+      <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sp-hero">
+      <div class="sp-hero-inner">
+        <div>
+          <div class="sp-kicker">CMS SOFT &amp; TECH · DIGITAL SERVICES</div>
+          <h1>Technology Services for <span>Business Growth.</span></h1>
+          <p class="sp-hero-copy">From professional websites to custom software and business automation, we help turn business requirements into practical digital solutions.</p>
+          <div class="sp-hero-actions">
+            <a class="sp-btn sp-btn-primary" href="#all-services">Explore Our Services ↗</a>
+            <a class="sp-btn sp-btn-outline" href="#contact">Discuss Your Project</a>
+          </div>
+          <div class="sp-proofline"><span>Software Development</span><span>Web Solutions</span><span>Business Automation</span></div>
+          <div class="sp-crumb"><a href="soft-index.html">Home</a> &nbsp;/&nbsp; Services</div>
+        </div>
+        <div class="sp-visual" aria-label="All nine CMS Soft and Tech services shown as a vertical 3D card animation">
+          <svg class="sp-wave" viewBox="0 0 620 470" preserveAspectRatio="none" aria-hidden="true">
+            <path class="wave-blue" d="M-30 350 C90 80 180 430 315 235 S510 80 650 185"/>
+            <path class="wave-cyan" d="M-30 380 C90 110 180 460 315 265 S510 110 650 215"/>
+            <path class="wave-gold" d="M-30 365 C90 95 180 445 315 250 S510 95 650 200"/>
+            <path class="wave-blue" d="M-30 325 C90 55 180 405 315 210 S510 55 650 160"/>
+          </svg>
+          <div class="sp-card-stage">
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">01 / SOFTWARE</span><span class="sp-showcase-mark">⌘</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="8" y="7" width="64" height="43" rx="7" fill="#0b2b4b" stroke="#00c8f4" stroke-width="1.6"/><path d="M8 17h64" stroke="#00c8f4" opacity=".65"/><circle cx="15" cy="12" r="1.6" fill="#f3b72e"/><circle cx="21" cy="12" r="1.6" fill="#00d8ef"/><path d="m29 27-7 7 7 7m22-14 7 7-7 7M46 25l-8 18" fill="none" stroke="#f3b72e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="art-caption">Custom digital tools</span></div><h3>Software<br>Development</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>01 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">02 / WEB</span><span class="sp-showcase-mark">◫</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="7" y="6" width="66" height="47" rx="6" fill="#0b2b4b" stroke="#00c8f4" stroke-width="1.6"/><path d="M7 17h66" stroke="#00c8f4" opacity=".7"/><circle cx="15" cy="11.5" r="1.5" fill="#f3b72e"/><path d="M17 26h24v19H17z" fill="#087cff" opacity=".45"/><path d="M47 27h17M47 33h17M47 39h12" stroke="#b9d7ec" stroke-width="2" stroke-linecap="round"/><path d="M22 40l6-7 5 4 5-7" fill="none" stroke="#f3b72e" stroke-width="2"/></svg><span class="art-caption">Modern web experiences</span></div><h3>Website<br>Development</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>02 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">03 / MOBILE</span><span class="sp-showcase-mark">▣</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="25" y="3" width="30" height="54" rx="7" fill="#0b2b4b" stroke="#00c8f4" stroke-width="1.8"/><rect x="29" y="10" width="22" height="37" rx="2" fill="#087cff" opacity=".28"/><path d="M33 19h14M33 25h14M33 31h9" stroke="#b9d7ec" stroke-width="2" stroke-linecap="round"/><circle cx="40" cy="51" r="2" fill="#f3b72e"/><path d="M58 17l7 5v13l-7 5" fill="none" stroke="#f3b72e" stroke-width="2" stroke-linecap="round"/></svg><span class="art-caption">Apps for customers</span></div><h3>Mobile App<br>Development</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>03 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">04 / AUTOMATION</span><span class="sp-showcase-mark">⚙</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><circle cx="39" cy="30" r="19" fill="#0b2b4b" stroke="#00c8f4" stroke-width="1.6"/><circle cx="39" cy="30" r="8" fill="none" stroke="#f3b72e" stroke-width="2.5"/><path d="M39 6v7M39 47v7M15 30h7M56 30h8M22 13l5 5M52 42l5 5M56 13l-5 5M27 42l-5 5" stroke="#00d8ef" stroke-width="3" stroke-linecap="round"/><path d="M39 22v8l6 4" fill="none" stroke="#f3b72e" stroke-width="2" stroke-linecap="round"/></svg><span class="art-caption">Smarter workflows</span></div><h3>Business<br>Automation</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>04 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">05 / GRAPHIC DESIGN</span><span class="sp-showcase-mark">✎</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="m17 43 4-13L48 3l13 13-27 27-13 4z" fill="#087cff" opacity=".45" stroke="#00c8f4" stroke-width="1.8"/><path d="m42 9 13 13M17 43l12-4-8-8z" fill="none" stroke="#f3b72e" stroke-width="2" stroke-linejoin="round"/><path d="M54 43h15M48 50h21" stroke="#00d8ef" stroke-width="2" stroke-linecap="round"/></svg><span class="art-caption">Creative brand visuals</span></div><h3>Graphic<br>Design</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>05 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">06 / DIGITAL MARKETING</span><span class="sp-showcase-mark">↗</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M10 47h60" stroke="#b9d7ec" stroke-width="1.8"/><path d="m16 39 13-12 10 7 22-22" fill="none" stroke="#00c8f4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 12h10v10" fill="none" stroke="#f3b72e" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="39" r="3" fill="#f3b72e"/><circle cx="29" cy="27" r="3" fill="#00d8ef"/><circle cx="39" cy="34" r="3" fill="#f3b72e"/></svg><span class="art-caption">Reach and online growth</span></div><h3>Digital<br>Marketing</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>06 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">07 / AI SOLUTIONS</span><span class="sp-showcase-mark">✧</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 7 58 17v22L40 50 22 39V17z" fill="#0b2b4b" stroke="#00c8f4" stroke-width="1.8"/><circle cx="40" cy="29" r="9" fill="#087cff" opacity=".45" stroke="#f3b72e" stroke-width="1.7"/><path d="M40 12v8M40 38v7M25 20l7 4M48 34l7 4M55 20l-7 4M32 34l-7 4" stroke="#b9d7ec" stroke-width="2" stroke-linecap="round"/><path d="m40 22 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f3b72e"/></svg><span class="art-caption">Intelligent digital tools</span></div><h3>AI<br>Solutions</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>07 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">08 / IT SOLUTIONS</span><span class="sp-showcase-mark">⌘</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="9" y="7" width="62" height="39" rx="5" fill="#0b2b4b" stroke="#00c8f4" stroke-width="1.8"/><path d="M28 53h24M40 46v7" stroke="#f3b72e" stroke-width="2.2" stroke-linecap="round"/><path d="M20 18h15v17H20zM42 18h18M42 25h18M42 32h11" fill="none" stroke="#b9d7ec" stroke-width="2" stroke-linecap="round"/><circle cx="27.5" cy="26.5" r="3" fill="#00d8ef"/></svg><span class="art-caption">Technology support</span></div><h3>IT<br>Solutions</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>08 — 09</span></div></article>
+            <article class="sp-showcase-card"><div class="sp-showcase-top"><span class="sp-showcase-no">09 / E-COMMERCE</span><span class="sp-showcase-mark">◇</span></div><div class="sp-showcase-art"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M12 17h9l6 26h31l7-20H24" fill="none" stroke="#00c8f4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="50" r="4" fill="#f3b72e"/><circle cx="53" cy="50" r="4" fill="#f3b72e"/><path d="M35 9h18l-2 13H37z" fill="#087cff" opacity=".5" stroke="#f3b72e" stroke-width="1.5"/><path d="M40 9V5h8v4" fill="none" stroke="#00d8ef" stroke-width="2"/></svg><span class="art-caption">Digital storefronts</span></div><h3>E-Commerce<br>Solutions</h3><div class="sp-showcase-foot"><span>CMS SOFT &amp; TECH</span><span>09 — 09</span></div></article>
+          </div>
+        </div>
+      </div>
+      <svg class="sp-bottom-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bottom-blue" d="M-30 65 C170 8 260 105 470 64 S760 20 940 62 S1230 105 1470 42"/>
+        <path class="bottom-cyan" d="M-30 78 C170 21 260 118 470 77 S760 33 940 75 S1230 118 1470 55"/>
+        <path class="bottom-gold" d="M-30 91 C170 34 260 131 470 90 S760 46 940 88 S1230 131 1470 68"/>
+      </svg>
+    </section>
+
+    <div class="sp-main">
+      <section class="sp-services" id="all-services">
+        <div class="sp-section-head">
+          <div class="sp-kicker">OUR EXPERTISE</div>
+          <h2>Our Core <span>Services</span></h2>
+          <p>Explore our technology services, thoughtfully structured to support your business needs and digital journey.</p>
+        </div>
+
+        <div class="sp-grid">
+          <article class="sp-card" id="software-development">
+            <div class="sp-card-top"><div class="sp-icon">⌘</div><span class="sp-number">01</span></div>
+            <span class="sp-card-label">SOFTWARE &amp; APPLICATIONS</span>
+            <h3>Software Development</h3>
+            <p>Custom software solutions planned around your business requirements to organize workflows, manage information and support everyday productivity.</p>
+            <a href="software-development.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="website-development">
+            <div class="sp-card-top"><div class="sp-icon">◫</div><span class="sp-number">02</span></div>
+            <span class="sp-card-label">WEBSITES &amp; DIGITAL PRESENCE</span>
+            <h3>Website Development</h3>
+            <p>Modern, responsive websites for businesses, brands and professionals, designed to present your services clearly across devices.</p>
+            <a href="website-development.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="mobile-app-development">
+            <div class="sp-card-top"><div class="sp-icon">▣</div><span class="sp-number">03</span></div>
+            <span class="sp-card-label">MOBILE EXPERIENCES</span>
+            <h3>Mobile App Development</h3>
+            <p>User-friendly mobile application solutions shaped around your project goals, customer needs and business requirements.</p>
+            <a href="mobile-app-development.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="business-automation">
+            <div class="sp-card-top"><div class="sp-icon">⚙</div><span class="sp-number">04</span></div>
+            <span class="sp-card-label">SMART WORKFLOWS</span>
+            <h3>Business Automation</h3>
+            <p>Organized digital workflows that help simplify repetitive tasks, improve consistency and make business operations more efficient.</p>
+            <a href="business-automation.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="graphic-design">
+            <div class="sp-card-top"><div class="sp-icon">✎</div><span class="sp-number">05</span></div>
+            <span class="sp-card-label">VISUAL BRANDING &amp; CREATIVE</span>
+            <h3>Graphic Design</h3>
+            <p>Creative visual designs for business branding, social media, promotional materials and professional digital communication.</p>
+            <a href="graphic-design.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="digital-marketing">
+            <div class="sp-card-top"><div class="sp-icon">↗</div><span class="sp-number">06</span></div>
+            <span class="sp-card-label">ONLINE GROWTH &amp; REACH</span>
+            <h3>Digital Marketing</h3>
+            <p>Digital marketing support to improve online visibility, connect with target audiences and promote your products and services.</p>
+            <a href="digital-marketing.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="ai-solutions">
+            <div class="sp-card-top"><div class="sp-icon">✧</div><span class="sp-number">07</span></div>
+            <span class="sp-card-label">INTELLIGENT TECHNOLOGY</span>
+            <h3>AI Solutions</h3>
+            <p>Practical AI-enabled ideas and tools to support digital work, simplify tasks and explore smarter ways to improve business processes.</p>
+            <a href="ai-solutions.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="it-solutions">
+            <div class="sp-card-top"><div class="sp-icon">⌘</div><span class="sp-number">08</span></div>
+            <span class="sp-card-label">IT SUPPORT &amp; TECHNOLOGY</span>
+            <h3>IT Solutions</h3>
+            <p>Technology solutions and IT support to help businesses manage digital requirements, systems and everyday technical needs.</p>
+            <a href="it-solutions.html">Explore Service <span>↗</span></a>
+          </article>
+          <article class="sp-card" id="ecommerce-solutions">
+            <div class="sp-card-top"><div class="sp-icon">◇</div><span class="sp-number">09</span></div>
+            <span class="sp-card-label">ONLINE BUSINESS</span>
+            <h3>E-Commerce Solutions</h3>
+            <p>Online store solutions to showcase products, organize product information and create a convenient shopping experience.</p>
+            <a href="ecommerce-solutions.html">Explore Service <span>↗</span></a>
+          </article>
+        </div>
+
+        <div class="sp-note"><strong>Have a specific requirement?</strong> Tell us about your business or project. We can discuss your needs and identify a suitable digital direction.</div>
+      </section>
+    </div>
+
+    <section class="sp-cta" id="contact">
+      <div class="sp-kicker">LET'S BUILD TOGETHER</div>
+      <h2>Have a Project in <span>Mind?</span></h2>
+      <p>Share your requirements with CMS Soft &amp; Tech. Let's discuss a practical digital solution for your business.</p>
+      <a class="sp-btn sp-btn-primary" href="mailto:info@pvrajcms.com?subject=Project%20Enquiry%20-%20CMS%20Soft%20%26%20Tech">Start Your Project ↗</a>
+    </section>
+  </main>
+
+  <footer class="soft-footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <div class="footer-brand"><img src="images/pvrajcms-symbol.png" alt="PVrajCMS Logo"><strong>CMS <span>SOFT &amp; TECH</span></strong></div>
+        <p>A technology division of PVrajCMS Group, focused on software, websites, IT solutions and business automation.</p>
+      </div>
+      <div class="footer-column"><h3>Quick Links</h3><a href="soft-index.html#home">Home</a><a href="soft-services.html">Our Services</a><a href="soft-index.html#solutions">Our Solutions</a><a href="soft-index.html#about">About Us</a><a href="#contact">Contact Us</a></div>
+      <div class="footer-column"><h3>Contact Us</h3><a href="mailto:info@pvrajcms.com">info@pvrajcms.com</a><a href="tel:+919876543210">+91-98765-43210</a><a href="#contact">India</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CMS Soft &amp; Tech. All Rights Reserved.</span><span>A Division of PVrajCMS Group</span></div>
+  </footer>
+</body>
+</html>
