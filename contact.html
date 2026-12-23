@@ -1,0 +1,937 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | PVrajCMS Group</title>
+    <meta name="description" content="Connect with PVrajCMS Group for business enquiries, technology solutions and partnerships.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --navy: #061d3d;
+            --deep-navy: #00132f;
+            --gold: #f5b51b;
+            --text: #142c4d;
+            --muted: #65758b;
+            --bg: #f3f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            min-height: 25px;
+            padding: 6px 4%;
+            background: var(--deep-navy);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 10px;
+        }
+
+        /* HEADER */
+        .header {
+            min-height: 65px;
+            padding: 0 3%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            position: relative;
+            z-index: 100;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            width: 230px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 100%;
+            height: 58px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .header nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 17px;
+        }
+
+        .header nav a {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 10px 0;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .header nav a:hover,
+        .header nav a.active {
+            color: #d99b00;
+        }
+
+        .header nav a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .touch-btn {
+            padding: 11px 18px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ffe477, #ffae00);
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: var(--navy);
+            color: white;
+            font-size: 23px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .contact-hero {
+            min-height: 340px;
+            padding: 65px 8.5%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 35%, #174b7d 0%, transparent 38%),
+                linear-gradient(115deg, #00132f, #0b3766);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .contact-hero h1 {
+            color: white;
+            font-size: clamp(38px, 4.5vw, 56px);
+            line-height: 1.15;
+            margin: 0 0 18px;
+        }
+
+        .contact-hero h1 span {
+            color: var(--gold);
+        }
+
+        .contact-hero p {
+            color: #e0eaf7;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            padding: 65px 7%;
+            background: var(--bg);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading span {
+            color: #bd8500;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        /* CONTACT INFORMATION */
+        .contact-info {
+            padding: 35px 30px;
+            border-radius: 10px;
+            color: white;
+            background:
+                radial-gradient(circle at 90% 10%, #164b7d, transparent 35%),
+                linear-gradient(145deg, #00132f, #0b3766);
+            box-shadow: 0 12px 30px rgba(8, 35, 70, .10);
+        }
+
+        .contact-info h2 {
+            color: white;
+            font-size: 25px;
+            margin: 0 0 12px;
+        }
+
+        .contact-info > p {
+            color: #d8e4f3;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin: 23px 0;
+        }
+
+        .info-icon {
+            min-width: 42px;
+            height: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            color: var(--gold);
+            background: rgba(255,255,255,.10);
+            font-size: 19px;
+        }
+
+        .info-item h3 {
+            font-size: 14px;
+            color: var(--gold);
+            margin: 2px 0 7px;
+        }
+
+        .info-item p,
+        .info-item a {
+            color: #e7edf7;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .info-item a:hover {
+            color: var(--gold);
+        }
+
+        .info-divider {
+            height: 1px;
+            background: rgba(255,255,255,.15);
+            margin: 25px 0;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 9px 13px;
+            border: 1px solid rgba(255,255,255,.3);
+            border-radius: 5px;
+            color: white;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+
+        /* CONTACT FORM */
+        .contact-form-box {
+            padding: 35px;
+            background: white;
+            border: 1px solid #e0e6ef;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(8, 35, 70, .06);
+        }
+
+        .contact-form-box h2 {
+            color: var(--navy);
+            font-size: 25px;
+            margin: 0 0 10px;
+        }
+
+        .contact-form-box > p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce3ed;
+            border-radius: 5px;
+            outline: none;
+            background: #fbfcfe;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color .2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #dba20c;
+        }
+
+        .form-group textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #ffe477, #ffae00);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(200, 145, 0, .2);
+        }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        /* MAP SECTION */
+        .location-section {
+            padding: 10px 7% 70px;
+            background: var(--bg);
+        }
+
+        .location-box {
+            overflow: hidden;
+            background: white;
+            border: 1px solid #e0e6ef;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(8,35,70,.06);
+        }
+
+        .location-heading {
+            padding: 23px 27px;
+        }
+
+        .location-heading h2 {
+            color: var(--navy);
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        .location-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 350px;
+            display: block;
+            border: 0;
+        }
+
+        /* FOOTER */
+        .contact-footer {
+            padding: 35px 20px;
+            text-align: center;
+            background: var(--deep-navy);
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-logo {
+            display: block;
+            width: 220px;
+            max-width: 80%;
+            max-height: 75px;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto 12px;
+        }
+
+        .contact-footer p {
+            color: #dce7f8;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        /* TABLET */
+        @media (max-width: 1050px) {
+            .logo {
+                width: 190px;
+            }
+
+            .header nav {
+                gap: 11px;
+            }
+
+            .header nav a {
+                font-size: 11px;
+            }
+
+            .touch-btn {
+                padding: 9px 12px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 760px) {
+
+            .topbar {
+                justify-content: center;
+                text-align: center;
+                padding: 7px 10px;
+                font-size: 10px;
+            }
+
+            .topbar div:last-child {
+                display: none;
+            }
+
+            .header {
+                min-height: 62px;
+                padding: 5px 15px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                width: 190px;
+            }
+
+            .brand-logo {
+                height: 48px;
+            }
+
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            .header nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 0 12px;
+                border-top: 1px solid #e6eaf0;
+            }
+
+            .header nav.show {
+                display: flex;
+            }
+
+            .header nav a {
+                padding: 12px 8px;
+                border-bottom: 1px solid #edf0f4;
+                font-size: 14px;
+            }
+
+            .header nav a.active::after {
+                display: none;
+            }
+
+            .touch-btn {
+                display: none;
+            }
+
+            .contact-hero {
+                min-height: 300px;
+                padding: 50px 7%;
+            }
+
+            .contact-hero h1 {
+                font-size: 38px;
+            }
+
+            .contact-hero p {
+                font-size: 14px;
+            }
+
+            .contact-section {
+                padding: 45px 5%;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .contact-info,
+            .contact-form-box {
+                padding: 27px 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .location-section {
+                padding: 0 5% 50px;
+            }
+
+            .map-frame {
+                height: 280px;
+            }
+
+            .footer-logo {
+                width: 190px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .logo {
+                width: 165px;
+            }
+
+            .contact-hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div>✉ info@pvrajcms.com</div>
+        <div>☎ +91-98765-43210</div>
+        <div>📍 India</div>
+        <div>Follow Us : YouTube | Facebook | LinkedIn</div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img
+                src="images/pvrajcms-horizontal-logo.png"
+                alt="PVrajCMS Group Logo"
+                class="brand-logo">
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            onclick="toggleMenu()"
+            aria-label="Toggle Navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="businesses.html">Our Businesses</a>
+            <a href="products.html">Products & Projects</a>
+            <a href="careers.html">Careers</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="active">Contact Us</a>
+        </nav>
+
+        <a href="#contact-form" class="touch-btn">
+            Get in Touch →
+        </a>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="contact-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                PVRAJCMS GROUP · LET'S CONNECT
+            </div>
+
+            <h1>
+                Let's Start a<br>
+                <span>Conversation.</span>
+            </h1>
+
+            <p>
+                Have a question, business enquiry or partnership idea?
+                Connect with PVrajCMS Group. Our team is here to
+                understand your requirements.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+
+        <div class="section-heading">
+            <span>WE WOULD LOVE TO HEAR FROM YOU</span>
+            <h2>Get in Touch</h2>
+            <p>
+                Reach out to us for information, enquiries and collaboration.
+            </p>
+        </div>
+
+        <div class="contact-layout">
+
+            <!-- CONTACT INFORMATION -->
+            <div class="contact-info">
+
+                <h2>Contact Information</h2>
+
+                <p>
+                    Connect with PVrajCMS Group for business enquiries,
+                    services and general information.
+                </p>
+
+                <div class="info-item">
+                    <div class="info-icon">✉</div>
+                    <div>
+                        <h3>Email Address</h3>
+                        <a href="mailto:info@pvrajcms.com">
+                            info@pvrajcms.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">☎</div>
+                    <div>
+                        <h3>Phone Number</h3>
+                        <a href="tel:+919876543210">
+                            +91-98765-43210
+                        </a>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">⌖</div>
+                    <div>
+                        <h3>Office Location</h3>
+                        <p>
+                            India<br>
+                            Add your official office address here.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-divider"></div>
+
+                <h3>Follow Us</h3>
+
+                <div class="social-links">
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                </div>
+
+            </div>
+
+            <!-- CONTACT FORM -->
+            <div class="contact-form-box" id="contact-form">
+
+                <h2>Send Us a Message</h2>
+
+                <p>
+                    Fill in the details below. We look forward
+                    to understanding your enquiry.
+                </p>
+
+                <form id="contactForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your full name"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter your phone number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Enquiry Type *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select enquiry type</option>
+                                <option>General Enquiry</option>
+                                <option>CMS Soft & Tech</option>
+                                <option>CMS FinTech</option>
+                                <option>PV Education</option>
+                                <option>PV Health Care</option>
+                                <option>PV Mart</option>
+                                <option>Business Partnership</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            placeholder="Write your message here..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Send Message →
+                    </button>
+
+                    <p class="form-note">
+                        This form opens your email application to send
+                        the message. Direct website submission requires
+                        a connected form service or backend.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MAP -->
+    <section class="location-section">
+
+        <div class="location-box">
+
+            <div class="location-heading">
+                <h2>Find Our Location</h2>
+                <p>
+                    View the map and locate PVrajCMS Group.
+                    Update this map with your official office address.
+                </p>
+            </div>
+
+            <iframe
+                class="map-frame"
+                src="https://maps.google.com/maps?q=PVrajCMS%20Group%20India&t=&z=5&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="PVrajCMS Group Location Map">
+            </iframe>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="contact-footer">
+
+        <img
+            src="images/pvrajcms-horizontal-logo.png"
+            alt="PVrajCMS Group Logo"
+            class="footer-logo">
+
+        <p>Engineering · Technology · Digital Innovation</p>
+
+        <p>
+            © 2026 PVrajCMS Group. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function toggleMenu() {
+
+            const menu = document.getElementById("navigation");
+            const button = document.getElementById("menuToggle");
+
+            menu.classList.toggle("show");
+
+            const isOpen = menu.classList.contains("show");
+
+            button.setAttribute("aria-expanded", isOpen);
+            button.innerHTML = isOpen ? "✕" : "☰";
+
+        }
+
+        document.querySelectorAll("#navigation a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                document.getElementById("navigation").classList.remove("show");
+
+                document.getElementById("menuToggle")
+                    .setAttribute("aria-expanded", "false");
+
+                document.getElementById("menuToggle").innerHTML = "☰";
+
+            });
+
+        });
+
+        // Contact Form Email Action
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!this.reportValidity()) {
+                return;
+            }
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const subject = document.getElementById("subject").value;
+            const message = document.getElementById("message").value.trim();
+
+            const emailSubject = encodeURIComponent("Website Enquiry - " + subject);
+
+            const emailBody = encodeURIComponent(
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Phone: " + phone + "\n" +
+                "Enquiry Type: " + subject + "\n\n" +
+                "Message:\n" + message
+            );
+
+            window.location.href =
+                "mailto:info@pvrajcms.com?subject=" +
+                emailSubject +
+                "&body=" +
+                emailBody;
+
+        });
+
+    </script>
+
+</body>
+</html>
