@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blog & Insights | PVrajCMS Group</title>
+    <meta name="description" content="Explore technology, FinTech, education, healthcare and business insights from PVrajCMS Group.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* BLOG PAGE DESIGN */
+        :root {
+            --navy: #061d3d;
+            --deep-navy: #00132f;
+            --gold: #f5b51b;
+            --light-gold: #fff4d7;
+            --text: #10294d;
+            --muted: #65758b;
+            --page-bg: #f3f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--page-bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* TOP BAR */
+        .topbar {
+            min-height: 25px;
+            padding: 6px 4%;
+            background: var(--deep-navy);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 10px;
+        }
+
+        /* HEADER */
+        .header {
+            min-height: 65px;
+            padding: 0 3%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            position: relative;
+            z-index: 100;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            width: 230px;
+            flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 100%;
+            height: 58px;
+            object-fit: contain;
+            object-position: left center;
+        }
+
+        .header nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 17px;
+        }
+
+        .header nav a {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 10px 0;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .header nav a:hover,
+        .header nav a.active {
+            color: #d99b00;
+        }
+
+        .header nav a.active::after {
+            content: "";
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .touch {
+            padding: 11px 18px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ffe477, #ffb300);
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: var(--navy);
+            color: white;
+            font-size: 23px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .blog-hero {
+            min-height: 440px;
+            padding: 75px 8.5%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 85% 35%, #174b7d 0%, transparent 38%),
+                linear-gradient(115deg, #00132f, #0b3766);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .welcome {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .blog-hero h1 {
+            color: white;
+            font-size: clamp(36px, 4.3vw, 56px);
+            line-height: 1.12;
+            margin: 0 0 20px;
+        }
+
+        .blog-hero h1 span {
+            color: var(--gold);
+        }
+
+        .blog-hero p {
+            color: #e0eaf7;
+            font-size: 16px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin-bottom: 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 13px 22px;
+            background: linear-gradient(135deg, #ffe477, #ffae00);
+            color: var(--navy);
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        /* INSIGHTS SECTION */
+        .insights-section {
+            padding: 65px 7% 75px;
+            background: var(--page-bg);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading span {
+            color: #bd8500;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* FEATURED INSIGHT */
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            background: white;
+            border: 1px solid #dce4ee;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(8, 35, 70, .07);
+            margin-bottom: 55px;
+        }
+
+        /* PREMIUM BRANDED VISUAL */
+        .featured-visual {
+            min-height: 310px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 45%, #1d5688 0%, transparent 43%),
+                linear-gradient(135deg, #00132f, #103d6c);
+        }
+
+        .visual-grid {
+            position: absolute;
+            inset: 0;
+            opacity: .20;
+            background-image:
+                linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px);
+            background-size: 35px 35px;
+        }
+
+        .visual-ring {
+            position: absolute;
+            width: 255px;
+            height: 255px;
+            border: 1px solid rgba(245,181,27,.35);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 25px rgba(245,181,27,.04),
+                0 0 0 50px rgba(255,255,255,.025);
+        }
+
+        .brand-mark {
+            width: 135px;
+            height: 135px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,.45);
+            border-radius: 28px;
+            background: linear-gradient(145deg, #173e69, #082344);
+            box-shadow: 0 15px 35px rgba(0,0,0,.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-5deg);
+        }
+
+        .brand-mark span {
+            color: var(--gold);
+            font-size: 43px;
+            font-weight: 900;
+            letter-spacing: -3px;
+            transform: rotate(5deg);
+        }
+
+        .brand-caption {
+            position: absolute;
+            bottom: 48px;
+            color: #fff;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .visual-line {
+            position: absolute;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            bottom: 28px;
+            opacity: .7;
+        }
+
+        .featured-content {
+            padding: 38px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag {
+            display: inline-block;
+            width: fit-content;
+            background: var(--light-gold);
+            color: #a36e00;
+            padding: 7px 11px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        .featured-content h2 {
+            color: var(--navy);
+            font-size: 25px;
+            line-height: 1.35;
+            margin: 0 0 15px;
+        }
+
+        .featured-content p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0 0 20px;
+        }
+
+        .text-link {
+            color: #ad7800;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .text-link:hover {
+            color: var(--navy);
+        }
+
+        /* BLOG GRID */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 27px 23px;
+        }
+
+        .blog-card {
+            background: white;
+            border: 1px solid #dfe6ef;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(8, 35, 70, .05);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(8, 35, 70, .11);
+        }
+
+        .card-banner {
+            height: 145px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 37px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .tech { background: linear-gradient(120deg, #07365f, #087ba6); }
+        .fintech { background: linear-gradient(120deg, #07363d, #078b79); }
+        .learn { background: linear-gradient(120deg, #38244f, #8150a2); }
+        .wellness { background: linear-gradient(120deg, #06465a, #159ba5); }
+        .mart { background: linear-gradient(120deg, #513408, #b27a13); }
+        .grow { background: linear-gradient(120deg, #203451, #526f9c); }
+
+        .card-body {
+            padding: 25px 22px;
+        }
+
+        .card-body .tag {
+            margin-bottom: 12px;
+        }
+
+        .card-body h3 {
+            color: var(--navy);
+            font-size: 18px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+        }
+
+        .card-body p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.75;
+            margin: 0 0 18px;
+        }
+
+        /* CONNECT STRIP */
+        .connect-strip {
+            margin-top: 42px;
+            padding: 23px 25px;
+            background: #fff;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 5px 18px rgba(8,35,70,.04);
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .connect-strip strong {
+            color: var(--navy);
+        }
+
+        /* FOOTER */
+        .blog-footer {
+            padding: 35px 5%;
+            text-align: center;
+            background: var(--deep-navy);
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-logo {
+            width: 220px;
+            max-height: 75px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .blog-footer p {
+            color: #dce7f8;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        /* TABLET */
+        @media (max-width: 1050px) {
+            .header {
+                gap: 12px;
+            }
+
+            .logo {
+                width: 190px;
+            }
+
+            .header nav {
+                gap: 11px;
+            }
+
+            .header nav a {
+                font-size: 11px;
+            }
+
+            .touch {
+                padding: 9px 12px;
+            }
+
+            .insights-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 760px) {
+            .topbar {
+                justify-content: center;
+                text-align: center;
+                padding: 7px 10px;
+                font-size: 10px;
+            }
+
+            .topbar div:last-child {
+                display: none;
+            }
+
+            .header {
+                min-height: 62px;
+                padding: 5px 15px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                width: 190px;
+            }
+
+            .brand-logo {
+                height: 48px;
+            }
+
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            .header nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 0 12px;
+                border-top: 1px solid #e6eaf0;
+            }
+
+            .header nav.show {
+                display: flex;
+            }
+
+            .header nav a {
+                padding: 12px 8px;
+                border-bottom: 1px solid #edf0f4;
+                font-size: 14px;
+            }
+
+            .header nav a.active::after {
+                display: none;
+            }
+
+            .touch {
+                display: none;
+            }
+
+            .blog-hero {
+                min-height: 350px;
+                padding: 55px 7%;
+            }
+
+            .blog-hero h1 {
+                font-size: 38px;
+            }
+
+            .blog-hero p {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            .insights-section {
+                padding: 45px 5% 55px;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .featured-card {
+                grid-template-columns: 1fr;
+                margin-bottom: 38px;
+            }
+
+            .featured-visual {
+                min-height: 245px;
+            }
+
+            .visual-ring {
+                width: 190px;
+                height: 190px;
+            }
+
+            .brand-mark {
+                width: 110px;
+                height: 110px;
+            }
+
+            .brand-mark span {
+                font-size: 36px;
+            }
+
+            .brand-caption {
+                bottom: 28px;
+                font-size: 9px;
+            }
+
+            .featured-content {
+                padding: 27px 23px;
+            }
+
+            .featured-content h2 {
+                font-size: 22px;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .card-banner {
+                height: 130px;
+                font-size: 34px;
+            }
+
+            .card-body {
+                padding: 22px;
+            }
+
+            .connect-strip {
+                margin-top: 30px;
+                padding: 18px;
+            }
+
+            .footer-logo {
+                width: 190px;
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 380px) {
+            .logo {
+                width: 165px;
+            }
+
+            .blog-hero h1 {
+                font-size: 32px;
+            }
+
+            .featured-content h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <div>✉ info@pvrajcms.com</div>
+        <div>☎ +91-98765-43210</div>
+        <div>📍 India</div>
+        <div>Follow Us : YouTube | Facebook | LinkedIn</div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img
+                src="images/pvrajcms-horizontal-logo.png"
+                alt="PVrajCMS Group Logo"
+                class="brand-logo">
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            onclick="toggleMenu()"
+            aria-label="Toggle Navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="businesses.html">Our Businesses</a>
+            <a href="products.html">Products & Projects</a>
+            <a href="careers.html">Careers</a>
+            <a href="blog.html" class="active">Blog</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <a href="contact.html" class="touch">
+            Get in Touch →
+        </a>
+
+    </header>
+
+    <!-- HERO -->
+    <section class="blog-hero">
+
+        <div class="hero-content">
+
+            <div class="welcome">
+                PVRAJCMS GROUP · INSIGHTS & UPDATES
+            </div>
+
+            <h1>
+                Ideas That Move<br>
+                <span>Business Forward.</span>
+            </h1>
+
+            <p>
+                Explore perspectives, useful knowledge and updates
+                from across technology, financial innovation,
+                education, healthcare and commerce.
+            </p>
+
+            <a href="#insights" class="hero-btn">
+                Explore Insights →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="insights-section" id="insights">
+
+        <div class="section-heading">
+            <span>KNOWLEDGE · INNOVATION · GROWTH</span>
+            <h2>Insights & Updates</h2>
+            <p>Ideas and information across our business divisions.</p>
+        </div>
+
+        <!-- FEATURED ARTICLE -->
+        <div class="featured-card">
+
+            <div class="featured-visual">
+
+                <div class="visual-grid"></div>
+                <div class="visual-ring"></div>
+
+                <div class="brand-mark">
+                    <span>PV</span>
+                </div>
+
+                <div class="brand-caption">
+                    PVRAJCMS GROUP
+                </div>
+
+                <div class="visual-line"></div>
+
+            </div>
+
+            <div class="featured-content">
+
+                <span class="tag">Featured Insight</span>
+
+                <h2>
+                    How Digital Innovation Is Shaping the Future of Business
+                </h2>
+
+                <p>
+                    Technology is changing how organisations work,
+                    connect with customers and create value.
+                    Discover the role of digital tools, smarter
+                    processes and continuous innovation in modern business.
+                </p>
+
+                <a href="contact.html" class="text-link">
+                    Connect with our team →
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- BLOG CARDS -->
+        <div class="blog-grid">
+
+            <!-- TECH -->
+            <article class="blog-card">
+
+                <div class="card-banner tech">TECH</div>
+
+                <div class="card-body">
+
+                    <span class="tag">CMS Soft & Tech</span>
+
+                    <h3>
+                        Why Every Growing Business Needs a Strong Digital Presence
+                    </h3>
+
+                    <p>
+                        Understand how a professional website and practical
+                        digital solutions can help a business build trust
+                        and reach more customers.
+                    </p>
+
+                    <a href="businesses.html" class="text-link">
+                        Explore our services →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- FINTECH -->
+            <article class="blog-card">
+
+                <div class="card-banner fintech">FINTECH</div>
+
+                <div class="card-body">
+
+                    <span class="tag">CMS FinTech</span>
+
+                    <h3>
+                        Understanding Financial Technology in a Digital World
+                    </h3>
+
+                    <p>
+                        A simple introduction to the technology, tools
+                        and innovations transforming today's
+                        financial ecosystem.
+                    </p>
+
+                    <a href="businesses.html" class="text-link">
+                        Explore our division →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- EDUCATION -->
+            <article class="blog-card">
+
+                <div class="card-banner learn">LEARN</div>
+
+                <div class="card-body">
+
+                    <span class="tag">PV Education</span>
+
+                    <h3>
+                        Building a Consistent and Effective Study Routine
+                    </h3>
+
+                    <p>
+                        Learn how planning, revision and regular
+                        practice can support a more focused
+                        approach to competitive exam preparation.
+                    </p>
+
+                    <a href="businesses.html" class="text-link">
+                        Explore education →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- HEALTHCARE -->
+            <article class="blog-card">
+
+                <div class="card-banner wellness">WELLNESS</div>
+
+                <div class="card-body">
+
+                    <span class="tag">PV Health Care</span>
+
+                    <h3>
+                        Making Health and Wellbeing Part of Everyday Life
+                    </h3>
+
+                    <p>
+                        Explore the importance of awareness,
+                        healthy habits and informed choices
+                        in supporting everyday wellbeing.
+                    </p>
+
+                    <a href="businesses.html" class="text-link">
+                        Explore our division →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- MART -->
+            <article class="blog-card">
+
+                <div class="card-banner mart">MART</div>
+
+                <div class="card-body">
+
+                    <span class="tag">PV Mart</span>
+
+                    <h3>
+                        How Online Shopping Is Changing Everyday Convenience
+                    </h3>
+
+                    <p>
+                        Take a look at how digital commerce is making
+                        product discovery and shopping more
+                        convenient for customers.
+                    </p>
+
+                    <a href="businesses.html" class="text-link">
+                        Explore our division →
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- BUSINESS INSIGHTS -->
+            <article class="blog-card">
+
+                <div class="card-banner grow">GROW</div>
+
+                <div class="card-body">
+
+                    <span class="tag">Business Insights</span>
+
+                    <h3>
+                        Building Customer Trust Through Quality and Consistency
+                    </h3>
+
+                    <p>
+                        Strong relationships grow through dependable
+                        service, clear communication and a commitment
+                        to continuous improvement.
+                    </p>
+
+                    <a href="about.html" class="text-link">
+                        About PVrajCMS Group →
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+
+        <!-- CONNECT MESSAGE -->
+        <div class="connect-strip">
+            <strong>Stay connected with PVrajCMS Group.</strong>
+            New articles, announcements and division updates
+            can be published here as they become available.
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="blog-footer">
+
+        <img
+            src="images/pvrajcms-horizontal-logo.png"
+            alt="PVrajCMS Group"
+            class="footer-logo">
+
+        <p>Engineering · Technology · Digital Innovation</p>
+
+        <p>
+            © 2026 PVrajCMS Group. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- MOBILE MENU -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("navigation");
+            const button = document.getElementById("menuToggle");
+
+            menu.classList.toggle("show");
+
+            const isOpen = menu.classList.contains("show");
+
+            button.setAttribute("aria-expanded", isOpen);
+            button.innerHTML = isOpen ? "✕" : "☰";
+        }
+
+        // Close menu after selecting a navigation link
+        document.querySelectorAll("#navigation a").forEach(link => {
+            link.addEventListener("click", () => {
+                document.getElementById("navigation").classList.remove("show");
+                document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+                document.getElementById("menuToggle").innerHTML = "☰";
+            });
+        });
+    </script>
+
+</body>
+</html>
