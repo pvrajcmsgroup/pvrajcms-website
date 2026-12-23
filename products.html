@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products & Projects | PVrajCMS Group</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#26364c}
+a{text-decoration:none}
+
+/* HEADER */
+.pp-sticky-header{position:sticky;top:0;z-index:1000;background:#fff}
+.pp-topbar{
+ min-height:25px;padding:5px 3%;background:#06172f;color:#fff;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;flex-wrap:wrap;font-size:10px
+}
+.pp-header{
+ min-height:60px;padding:5px 3.5%;display:flex;
+ align-items:center;justify-content:space-between;gap:15px;
+ background:#fff;border-bottom:3px solid #f5bd32
+}
+.pp-logo img{width:165px;max-height:46px;object-fit:contain;display:block}
+.pp-nav{display:flex;align-items:center;gap:19px}
+.pp-nav a{color:#102544;font-size:13px;font-weight:600;white-space:nowrap}
+.pp-nav a:hover,.pp-nav a.active{color:#d59a08}
+.pp-contact-btn{
+ padding:10px 17px;border-radius:25px;
+ background:linear-gradient(110deg,#ffe17c,#ffb900);
+ color:#10213a;font-size:12px;font-weight:700;white-space:nowrap
+}
+.pp-menu-btn{
+ display:none;border:0;background:#071b38;color:white;
+ border-radius:6px;padding:7px 11px;font-size:20px;cursor:pointer
+}
+
+/* HERO */
+.pp-hero{
+ position:relative;
+ min-height:430px;
+ padding:55px 8%;
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ background-color:#06172f;
+ background-image:
+ linear-gradient(90deg,
+ rgba(4,17,39,.96) 0%,
+ rgba(5,25,53,.84) 43%,
+ rgba(5,25,53,.24) 100%),
+ url("images/hero-building.jpg");
+ background-size:cover;
+ background-position:center 52%;
+ background-repeat:no-repeat;
+ color:white
+}
+.pp-hero-content{position:relative;z-index:2;max-width:680px}
+.pp-eyebrow{color:#f5bd32;font-size:12px;font-weight:800;letter-spacing:3px}
+.pp-hero h1{font-size:clamp(36px,5vw,58px);line-height:1.12;margin:16px 0}
+.pp-hero h1 span{color:#f5bd32}
+.pp-hero p{max-width:570px;color:#d7e3f1;font-size:15px;line-height:1.7;margin:0}
+.pp-hero-btn{
+ display:inline-block;margin-top:19px;padding:13px 23px;border-radius:5px;
+ background:linear-gradient(110deg,#ffdc6c,#f5b51f);
+ color:#12233c;font-size:13px;font-weight:800
+}
+
+/* DIVISION CARDS */
+.pp-section{padding:48px 5%}
+.pp-divisions{background:#f3f6fb}
+.pp-heading{max-width:720px;margin:0 auto 28px;text-align:center}
+.pp-heading span{color:#b98710;font-size:12px;font-weight:800;letter-spacing:2.5px}
+.pp-heading h2{margin:10px 0;color:#071b38;font-size:clamp(25px,3vw,34px)}
+.pp-heading p{color:#718096;font-size:13px;line-height:1.7}
+.pp-grid{
+ max-width:1100px;margin:auto;
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px
+}
+.pp-division-card{
+ grid-column:span 2;min-height:165px;padding:17px;border-radius:12px;
+ display:flex;flex-direction:column;align-items:flex-start;
+ border:1px solid transparent;transition:.3s
+}
+.pp-division-card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(12,35,66,.12)}
+.pp-card-blue{background:linear-gradient(135deg,#e4f1ff,#f5faff);border-color:#c5ddfa}
+.pp-card-teal{background:linear-gradient(135deg,#ddf7f2,#f4fcfa);border-color:#b7e7dc}
+.pp-card-gold{background:linear-gradient(135deg,#fff1d1,#fffaf0);border-color:#f1dba5}
+.pp-card-rose{background:linear-gradient(135deg,#ffe8ed,#fff6f7);border-color:#f3c7d0}
+.pp-card-purple{background:linear-gradient(135deg,#eee7ff,#faf7ff);border-color:#d5c6f5}
+.pp-card-icon{
+ width:36px;height:36px;display:grid;place-items:center;border-radius:9px;
+ color:white;font-size:19px;font-weight:700;margin-bottom:10px
+}
+.pp-card-blue .pp-card-icon{background:#1766b1}
+.pp-card-teal .pp-card-icon{background:#078879}
+.pp-card-gold .pp-card-icon{background:#c18b13}
+.pp-card-rose .pp-card-icon{background:#bd4962}
+.pp-card-purple .pp-card-icon{background:#7751b9}
+.pp-division-card h3{color:#102544;font-size:15px;margin:0 0 6px}
+.pp-division-card p{color:#596b80;font-size:11px;line-height:1.5;margin:0 0 10px}
+.pp-explore{margin-top:auto;font-size:10px;font-weight:800;color:#9a6d0a}
+.pp-division-card:nth-child(4){grid-column:2 / span 2}
+.pp-division-card:nth-child(5){grid-column:4 / span 2}
+
+/* PORTFOLIO */
+.pp-portfolio-section{padding:55px 6%;border-bottom:1px solid #e8edf3}
+.pp-portfolio-section:nth-of-type(even){background:#f4f7fb}
+.pp-portfolio-section:nth-of-type(odd){background:#071b38}
+.pp-portfolio{max-width:1150px;margin:auto}
+.pp-portfolio-heading{display:flex;align-items:center;gap:17px;margin-bottom:25px}
+.pp-portfolio-icon{
+ min-width:54px;height:54px;display:grid;place-items:center;
+ border-radius:12px;background:#f5bd32;color:#071b38;font-size:24px;font-weight:800
+}
+.pp-portfolio-heading h2{margin:0 0 7px;font-size:25px;color:#071b38}
+.pp-portfolio-heading p{margin:0;color:#758399;font-size:13px;line-height:1.6}
+.pp-portfolio-section:nth-of-type(odd) .pp-portfolio-heading h2{color:white}
+.pp-portfolio-section:nth-of-type(odd) .pp-portfolio-heading p{color:#bdccdf}
+.pp-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.pp-item{
+ padding:22px;background:white;border:1px solid #e6edf5;
+ border-radius:12px;transition:.25s
+}
+.pp-item:hover{transform:translateY(-4px);border-color:#f5bd32;box-shadow:0 9px 22px rgba(0,0,0,.10)}
+.pp-item small{color:#b18415;font-size:10px;font-weight:800;letter-spacing:1px}
+.pp-item h3{color:#071b38;font-size:17px;margin:11px 0}
+.pp-item p{color:#6b7a8d;font-size:13px;line-height:1.7;margin:0}
+.pp-status{
+ display:inline-block;margin-top:15px;padding:7px 11px;border-radius:20px;
+ background:#edf3f9;color:#36536f;font-size:10px;font-weight:700
+}
+.pp-coming{
+ padding:23px;border:1px dashed #c5d1df;border-radius:12px;
+ background:white;color:#66788d;font-size:13px;line-height:1.8
+}
+
+/* CONTACT */
+.pp-cta{padding:55px 6%;text-align:center;background:linear-gradient(115deg,#06172f,#123d6a);color:white}
+.pp-cta h2{margin:0 0 12px;font-size:clamp(24px,3vw,32px)}
+.pp-cta p{color:#d4e1ef;font-size:13px;line-height:1.8}
+.pp-cta a{
+ display:inline-block;margin-top:13px;padding:13px 23px;
+ background:linear-gradient(110deg,#ffdc6c,#f5b51f);
+ color:#10213a;border-radius:5px;font-size:13px;font-weight:800
+}
+
+/* FOOTER */
+.pp-footer{background:#041329;color:white;padding:42px 7% 18px}
+.pp-footer-content{
+ max-width:1150px;margin:0 auto;display:grid;
+ grid-template-columns:1.5fr 1fr 1fr;gap:55px;align-items:start
+}
+.pp-footer-brand{max-width:360px}
+.pp-footer-logo{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:7px 10px;background:white;border-radius:5px;margin-bottom:13px
+}
+.pp-footer-logo img{display:block;width:190px;max-height:55px;object-fit:contain}
+.pp-footer-tagline{color:#f5c344!important;font-size:13px!important;font-weight:700;margin:0 0 8px!important}
+.pp-footer-description{max-width:330px;color:#b7c5d6;font-size:13px;line-height:1.8;margin:0}
+.pp-footer-column{padding-top:4px}
+.pp-footer-column h3{
+ color:#f5c344;font-size:15px;margin:0 0 16px;padding-bottom:10px;
+ border-bottom:1px solid rgba(245,195,68,.25)
+}
+.pp-footer-column a{
+ display:block;width:fit-content;margin:0 0 11px;
+ color:#c4d0df;font-size:12px;line-height:1.5
+}
+.pp-footer-column a:hover{color:#f5c344;padding-left:4px}
+.pp-footer-bottom{
+ max-width:1150px;margin:30px auto 0;padding-top:16px;
+ border-top:1px solid #263951;color:#aebdd0;text-align:center;font-size:11px
+}
+
+/* TABLET */
+@media(max-width:1050px){
+ .pp-nav{gap:11px}
+ .pp-nav a{font-size:11px}
+ .pp-logo img{width:150px}
+ .pp-contact-btn{display:none}
+ .pp-footer-content{gap:35px}
+}
+
+/* MOBILE */
+@media(max-width:760px){
+ .pp-topbar{justify-content:center;text-align:center;font-size:10px;padding:5px 10px}
+ .pp-header{min-height:56px;padding:5px 4%;flex-wrap:wrap}
+ .pp-logo img{width:145px;max-height:43px}
+ .pp-menu-btn{display:block}
+ .pp-nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:0;padding:8px 0}
+ .pp-nav.show{display:flex}
+ .pp-nav a{width:100%;padding:12px 8px;border-bottom:1px solid #edf0f4;font-size:13px}
+
+ /* MOBILE HERO - SHORTER AND BETTER IMAGE POSITION */
+ .pp-hero{
+  min-height:350px;
+  padding:38px 7%;
+  align-items:center;
+  background-size:auto 100%;
+  background-position:66% center;
+  background-repeat:no-repeat;
+ }
+ .pp-hero-content{max-width:100%}
+ .pp-hero h1{font-size:clamp(32px,8vw,43px);margin:13px 0}
+ .pp-hero p{font-size:13px;line-height:1.65;max-width:420px}
+ .pp-hero-btn{margin-top:15px;padding:12px 18px}
+
+ .pp-section{padding:38px 4%}
+ .pp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pp-division-card,.pp-division-card:nth-child(4),.pp-division-card:nth-child(5){
+  grid-column:auto;min-height:165px;padding:14px
+ }
+ .pp-division-card h3{font-size:13px}
+ .pp-division-card p{font-size:11px}
+ .pp-card-icon{width:34px;height:34px;font-size:17px;margin-bottom:9px}
+ .pp-portfolio-section{padding:42px 5%}
+ .pp-portfolio-heading{gap:12px}
+ .pp-portfolio-heading h2{font-size:21px}
+ .pp-portfolio-icon{min-width:46px;height:46px;font-size:20px}
+ .pp-items{grid-template-columns:1fr;gap:13px}
+ .pp-footer{padding:35px 7% 17px}
+ .pp-footer-content{grid-template-columns:1fr;gap:25px;text-align:center}
+ .pp-footer-brand{max-width:100%;margin:0 auto}
+ .pp-footer-logo{margin-bottom:12px}
+ .pp-footer-description{max-width:340px;margin:0 auto}
+ .pp-footer-column{width:100%;padding-top:0}
+ .pp-footer-column h3{margin-bottom:13px}
+ .pp-footer-column a{width:100%;margin:0 0 11px}
+ .pp-footer-bottom{margin-top:23px;line-height:1.7}
+}
+
+/* SMALL MOBILE */
+@media(max-width:420px){
+ .pp-grid{grid-template-columns:1fr;max-width:340px}
+ .pp-division-card,.pp-division-card:nth-child(4),.pp-division-card:nth-child(5){min-height:145px}
+ .pp-hero{
+  min-height:340px;
+  padding:34px 7%;
+  background-size:auto 100%;
+  background-position:65% center;
+ }
+ .pp-eyebrow{font-size:10px;letter-spacing:2px}
+ .pp-heading h2{font-size:24px}
+}
+
+/* VERY SMALL SCREENS */
+@media(max-width:360px){
+ .pp-hero{min-height:350px;padding-left:6%;padding-right:6%}
+ .pp-hero h1{font-size:31px}
+ .pp-hero p{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="pp-sticky-header">
+ <div class="pp-topbar">
+  <span>✉ info@pvrajcms.com</span>
+  <span>☎ +91-98765-43210</span>
+  <span>📍 India</span>
+  <span>Follow Us : YouTube | Facebook | LinkedIn</span>
+ </div>
+
+ <header class="pp-header">
+  <a href="index.html" class="pp-logo">
+   <img src="images/pvrajcms-horizontal-logo.png" alt="PVrajCMS Group Logo">
+  </a>
+
+  <nav class="pp-nav" id="ppNavigation">
+   <a href="index.html">Home</a>
+   <a href="about.html">About Us</a>
+   <a href="businesses.html">Our Businesses</a>
+   <a href="products.html" class="active">Products & Projects</a>
+   <a href="careers.html">Careers</a>
+   <a href="blog.html">Blog</a>
+   <a href="contact.html">Contact Us</a>
+  </nav>
+
+  <a href="contact.html" class="pp-contact-btn">Get in Touch →</a>
+  <button class="pp-menu-btn" onclick="togglePPMenu()" aria-label="Open navigation menu">☰</button>
+ </header>
+</div>
+
+<!-- HERO -->
+<section class="pp-hero">
+ <div class="pp-hero-content">
+  <span class="pp-eyebrow">PVRAJCMS GROUP · OUR PORTFOLIO</span>
+  <h1>Products & <span>Projects</span></h1>
+  <p>
+   Discover our five business divisions, innovative products and technology projects —
+   each built with a vision to create meaningful solutions.
+  </p>
+  <a href="#business-divisions" class="pp-hero-btn">Explore Our Divisions →</a>
+ </div>
+</section>
+
+<!-- FIVE DIVISIONS -->
+<section class="pp-section pp-divisions" id="business-divisions">
+ <div class="pp-heading">
+  <span>OUR BUSINESS PORTFOLIO</span>
+  <h2>Five Divisions. One Group.</h2>
+  <p>Explore each business division and discover the products and projects belonging to that field.</p>
+ </div>
+
+ <div class="pp-grid">
+  <a href="#soft-tech" class="pp-division-card pp-card-blue">
+   <div class="pp-card-icon">⌘</div>
+   <h3>CMS Soft & Tech</h3>
+   <p>Software, Websites, IT Solutions and Business Automation.</p>
+   <span class="pp-explore">EXPLORE DIVISION →</span>
+  </a>
+
+  <a href="#fintech" class="pp-division-card pp-card-teal">
+   <div class="pp-card-icon">↗</div>
+   <h3>CMS FinTech</h3>
+   <p>Financial Technology, Trading Tools and Finance Solutions.</p>
+   <span class="pp-explore">EXPLORE DIVISION →</span>
+  </a>
+
+  <a href="#education" class="pp-division-card pp-card-gold">
+   <div class="pp-card-icon">▤</div>
+   <h3>PV Education</h3>
+   <p>Education Platforms, Online Exams and Learning Solutions.</p>
+   <span class="pp-explore">EXPLORE DIVISION →</span>
+  </a>
+
+  <a href="#healthcare" class="pp-division-card pp-card-rose">
+   <div class="pp-card-icon">✚</div>
+   <h3>PV Health Care</h3>
+   <p>Healthcare Services, Wellness and Health Technology.</p>
+   <span class="pp-explore">EXPLORE DIVISION →</span>
+  </a>
+
+  <a href="#mart" class="pp-division-card pp-card-purple">
+   <div class="pp-card-icon">▣</div>
+   <h3>PV Mart</h3>
+   <p>Shopping, E-commerce and Everyday Essentials.</p>
+   <span class="pp-explore">EXPLORE DIVISION →</span>
+  </a>
+ </div>
+</section>
+
+<!-- CMS SOFT & TECH -->
+<section class="pp-portfolio-section" id="soft-tech">
+ <div class="pp-portfolio">
+  <div class="pp-portfolio-heading">
+   <div class="pp-portfolio-icon">⌘</div>
+   <div>
+    <h2>CMS Soft & Tech</h2>
+    <p>Software Development · IT Solutions · Business Automation</p>
+   </div>
+  </div>
+  <div class="pp-items">
+   <div class="pp-item">
+    <small>SOFTWARE PRODUCT</small>
+    <h3>DRISHTI AI</h3>
+    <p>Assistive technology concept designed to support visually impaired people.</p>
+    <span class="pp-status">Concept / Development</span>
+   </div>
+   <div class="pp-item">
+    <small>SOFTWARE SOLUTIONS</small>
+    <h3>Business Automation</h3>
+    <p>Digital solutions to simplify business operations and workflows.</p>
+    <span class="pp-status">Project Portfolio</span>
+   </div>
+   <div class="pp-item">
+    <small>IT SERVICES</small>
+    <h3>Website & Software Solutions</h3>
+    <p>Websites and software solutions for modern business needs.</p>
+    <span class="pp-status">Service Portfolio</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CMS FINTECH -->
+<section class="pp-portfolio-section" id="fintech">
+ <div class="pp-portfolio">
+  <div class="pp-portfolio-heading">
+   <div class="pp-portfolio-icon">↗</div>
+   <div>
+    <h2>CMS FinTech</h2>
+    <p>Financial Technology · Finance Management · Trading Technology</p>
+   </div>
+  </div>
+  <div class="pp-items">
+   <div class="pp-item">
+    <small>FINANCE MANAGEMENT</small>
+    <h3>Finzo</h3>
+    <p>Manage income, expenses, budgets, savings and financial records.</p>
+    <span class="pp-status">Product Development</span>
+   </div>
+   <div class="pp-item">
+    <small>TRADING TECHNOLOGY</small>
+    <h3>MCX Master AI</h3>
+    <p>A trading technology concept focused on MCX market analysis and insights.</p>
+    <span class="pp-status">Concept / Development</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PV EDUCATION -->
+<section class="pp-portfolio-section" id="education">
+ <div class="pp-portfolio">
+  <div class="pp-portfolio-heading">
+   <div class="pp-portfolio-icon">▤</div>
+   <div>
+    <h2>PV Education</h2>
+    <p>Learning Platforms · Online Examination · Education Solutions</p>
+   </div>
+  </div>
+  <div class="pp-items">
+   <div class="pp-item">
+    <small>EDUCATION PLATFORM</small>
+    <h3>PV Education Portal</h3>
+    <p>Online education and examination platform focused on IAS and PCS preparation.</p>
+    <span class="pp-status">Project Development</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PV HEALTH CARE -->
+<section class="pp-portfolio-section" id="healthcare">
+ <div class="pp-portfolio">
+  <div class="pp-portfolio-heading">
+   <div class="pp-portfolio-icon">✚</div>
+   <div>
+    <h2>PV Health Care</h2>
+    <p>Healthcare Services · Wellness Solutions</p>
+   </div>
+  </div>
+  <div class="pp-coming">
+   Our healthcare products and projects will be showcased here as the division portfolio develops.
+  </div>
+ </div>
+</section>
+
+<!-- PV MART -->
+<section class="pp-portfolio-section" id="mart">
+ <div class="pp-portfolio">
+  <div class="pp-portfolio-heading">
+   <div class="pp-portfolio-icon">▣</div>
+   <div>
+    <h2>PV Mart</h2>
+    <p>E-commerce · Shopping · Everyday Essentials</p>
+   </div>
+  </div>
+  <div class="pp-coming">
+   Our shopping products and e-commerce projects will be showcased here as the division portfolio develops.
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pp-cta">
+ <h2>Have an Idea or Business Requirement?</h2>
+ <p>Let's connect and explore how technology can help build meaningful solutions.</p>
+ <a href="contact.html">Connect With PVrajCMS Group →</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="pp-footer">
+ <div class="pp-footer-content">
+  <div class="pp-footer-brand">
+   <a href="index.html" class="pp-footer-logo">
+    <img src="images/pvrajcms-horizontal-logo.png" alt="PVrajCMS Group Logo">
+   </a>
+   <p class="pp-footer-tagline">Family United • CMS Powered</p>
+   <p class="pp-footer-description">
+    Building businesses, developing technology and creating opportunities.
+   </p>
+  </div>
+
+  <div class="pp-footer-column">
+   <h3>Quick Links</h3>
+   <a href="index.html">Home</a>
+   <a href="about.html">About Us</a>
+   <a href="businesses.html">Our Businesses</a>
+   <a href="products.html">Products & Projects</a>
+   <a href="contact.html">Contact Us</a>
+  </div>
+
+  <div class="pp-footer-column">
+   <h3>Our Divisions</h3>
+   <a href="#soft-tech">CMS Soft & Tech</a>
+   <a href="#fintech">CMS FinTech</a>
+   <a href="#education">PV Education</a>
+   <a href="#healthcare">PV Health Care</a>
+   <a href="#mart">PV Mart</a>
+  </div>
+ </div>
+
+ <div class="pp-footer-bottom">
+  © 2026 PVrajCMS Group. All Rights Reserved.
+ </div>
+</footer>
+
+<script>
+function togglePPMenu(){
+ document.getElementById("ppNavigation").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
