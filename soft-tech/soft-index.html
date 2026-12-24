@@ -5,1590 +5,380 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CMS Soft & Tech | Software & Digital Solutions</title>
-    <meta name="description" content="CMS Soft & Tech provides software, website development, IT solutions and business automation.">
+    <title>PVrajCMS Group | Building Businesses. Creating Opportunities.</title>
 
-    <link rel="stylesheet" href="soft-style.css">
+    <meta name="description" content="PVrajCMS Group - Engineering, Technology, FinTech, Education, Healthcare and Commerce.">
 
-    <style>
-        /* =================================
-           NEW HOMEPAGE SECTIONS
-        ================================= */
-
-        .company-section,
-        .why-section,
-        .process-section,
-        .tech-section,
-        .contact-section {
-            padding: 90px 7%;
-            font-family: Arial, sans-serif;
-        }
-
-        .company-section,
-        .process-section,
-        .contact-section {
-            background: #f5f9fd;
-        }
-
-        .why-section,
-        .tech-section {
-            background: #ffffff;
-        }
-
-        .company-container,
-        .why-container,
-        .process-container,
-        .tech-container,
-        .contact-container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .new-section-heading {
-            text-align: center;
-            margin-bottom: 45px;
-        }
-
-        .new-section-heading span {
-            color: #079bd3;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-        }
-
-        .new-section-heading h2 {
-            color: #10243e;
-            font-size: 38px;
-            margin: 14px 0;
-            line-height: 1.3;
-        }
-
-        .new-section-heading h2 b {
-            color: #079bd3;
-        }
-
-        .new-section-heading p {
-            color: #66758a;
-            max-width: 650px;
-            margin: auto;
-            line-height: 1.8;
-        }
-
-        /* ABOUT */
-
-        .company-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .company-text h3 {
-            color: #10243e;
-            font-size: 27px;
-            line-height: 1.5;
-            margin-bottom: 18px;
-        }
-
-        .company-text p {
-            color: #64748b;
-            line-height: 1.9;
-            margin-bottom: 15px;
-        }
-
-        .company-visual {
-            min-height: 300px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #10243e, #075b91);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            padding: 30px;
-            box-shadow: 0 18px 45px rgba(16, 36, 62, .15);
-        }
-
-        .company-visual img {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-            margin-bottom: 20px;
-        }
-
-        .company-visual h3 {
-            font-size: 25px;
-            margin: 5px;
-        }
-
-        .company-visual p {
-            color: #c7e8f8;
-            margin-top: 8px;
-        }
-
-        .section-button {
-            display: inline-block;
-            background: #078fc5;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 14px 24px;
-            border-radius: 7px;
-            font-weight: bold;
-            margin-top: 10px;
-            transition: .3s;
-        }
-
-        .section-button:hover {
-            background: #10243e;
-        }
-
-        /* WHY CHOOSE US */
-
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .why-card {
-            padding: 28px;
-            border: 1px solid #e5edf5;
-            border-radius: 14px;
-            background: #ffffff;
-            transition: .3s;
-        }
-
-        .why-card:hover {
-            transform: translateY(-6px);
-            border-color: #079bd3;
-            box-shadow: 0 12px 30px rgba(15, 55, 90, .08);
-        }
-
-        .why-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            background: #e8f7ff;
-            color: #078fc5;
-            font-size: 23px;
-            margin-bottom: 18px;
-        }
-
-        .why-card h3 {
-            color: #10243e;
-            font-size: 19px;
-            margin-bottom: 12px;
-        }
-
-        .why-card p {
-            color: #6b7b90;
-            line-height: 1.7;
-            font-size: 14px;
-        }
-
-        /* WORKING PROCESS */
-
-        .process-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .process-card {
-            background: white;
-            padding: 28px 22px;
-            border-radius: 14px;
-            border: 1px solid #e5edf5;
-            text-align: center;
-        }
-
-        .process-number {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #e5f7ff;
-            color: #078fc5;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .process-card h3 {
-            color: #10243e;
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-
-        .process-card p {
-            color: #6b7b90;
-            font-size: 14px;
-            line-height: 1.7;
-        }
-
-        /* TECHNOLOGIES */
-
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px;
-        }
-
-        .tech-item {
-            min-height: 125px;
-            padding: 24px;
-            border: 1px solid #e3edf5;
-            border-radius: 12px;
-            text-align: center;
-            color: #17314d;
-            font-weight: 700;
-            background: #fbfdff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: .3s;
-        }
-
-        .tech-item:hover {
-            border-color: #079bd3;
-            background: #f0faff;
-            transform: translateY(-4px);
-        }
-
-        .tech-item span {
-            color: #079bd3;
-            font-size: 25px;
-        }
-
-        .tech-item strong {
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        /* CONTACT */
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            align-items: stretch;
-        }
-
-        .contact-info,
-        .contact-box {
-            background: #ffffff;
-            border: 1px solid #e5edf5;
-            border-radius: 15px;
-            padding: 35px;
-        }
-
-        .contact-info h3,
-        .contact-box h3 {
-            color: #10243e;
-            font-size: 23px;
-            margin-bottom: 15px;
-        }
-
-        .contact-info p,
-        .contact-box p {
-            color: #6b7b90;
-            line-height: 1.8;
-            margin-bottom: 18px;
-        }
-
-        .contact-detail {
-            margin: 18px 0;
-            color: #344b65;
-            line-height: 1.7;
-        }
-
-        .contact-detail strong {
-            display: block;
-            color: #10243e;
-            margin-bottom: 4px;
-        }
-
-        .contact-detail a {
-            color: #078fc5;
-            text-decoration: none;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-highlight {
-            background: #f1f9fd;
-            border-left: 4px solid #079bd3;
-            border-radius: 7px;
-            padding: 18px;
-            margin: 20px 0;
-        }
-
-        .contact-highlight strong {
-            color: #10243e;
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        .contact-highlight p {
-            margin: 0;
-            font-size: 14px;
-        }
-
-        /* FOOTER */
-
-        .soft-footer {
-            background: #0b1d32;
-            color: #ffffff;
-            padding: 55px 7% 20px;
-            font-family: Arial, sans-serif;
-        }
-
-        .footer-container {
-            max-width: 1200px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 40px;
-            padding-bottom: 35px;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            margin-bottom: 18px;
-        }
-
-        .footer-brand img {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-        }
-
-        .footer-brand strong {
-            font-size: 19px;
-        }
-
-        .footer-brand strong span {
-            color: #19b8e7;
-        }
-
-        .footer-about p {
-            color: #b4c4d5;
-            line-height: 1.8;
-            font-size: 14px;
-            max-width: 370px;
-        }
-
-        .footer-column h3 {
-            font-size: 17px;
-            margin-bottom: 20px;
-            color: #ffffff;
-        }
-
-        .footer-column a {
-            display: block;
-            color: #b4c4d5;
-            text-decoration: none;
-            margin: 12px 0;
-            font-size: 14px;
-            transition: .3s;
-            overflow-wrap: anywhere;
-        }
-
-        .footer-column a:hover {
-            color: #19b8e7;
-        }
-
-        .footer-bottom {
-            max-width: 1200px;
-            margin: auto;
-            border-top: 1px solid rgba(255,255,255,.12);
-            padding-top: 20px;
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            color: #9fb0c2;
-            font-size: 13px;
-        }
-
-        /* =================================
-           TABLET RESPONSIVE
-        ================================= */
-
-        @media (max-width: 850px) {
-
-            .company-section,
-            .why-section,
-            .process-section,
-            .tech-section,
-            .contact-section {
-                padding: 65px 5%;
-            }
-
-            .company-content,
-            .contact-content {
-                grid-template-columns: 1fr;
-                gap: 28px;
-            }
-
-            .why-grid,
-            .tech-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .process-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .footer-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        /* =================================
-           MOBILE RESPONSIVE
-        ================================= */
-
-        @media (max-width: 600px) {
-
-            html,
-            body {
-                width: 100%;
-                overflow-x: hidden;
-            }
-
-            .company-section,
-            .why-section,
-            .process-section,
-            .tech-section,
-            .contact-section {
-                padding: 55px 18px;
-            }
-
-            .new-section-heading {
-                margin-bottom: 30px;
-            }
-
-            .new-section-heading h2 {
-                font-size: 27px;
-                line-height: 1.3;
-            }
-
-            .new-section-heading p {
-                font-size: 14px;
-                line-height: 1.7;
-            }
-
-            /* ABOUT */
-
-            .company-content {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .company-text h3 {
-                font-size: 23px;
-                line-height: 1.4;
-            }
-
-            .company-text p {
-                font-size: 14px;
-            }
-
-            .company-visual {
-                min-height: 240px;
-                padding: 22px;
-            }
-
-            .company-visual img {
-                width: 80px;
-                height: 80px;
-            }
-
-            .company-visual h3 {
-                font-size: 21px;
-            }
-
-            /* WHY CHOOSE US */
-
-            .why-grid {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-
-            .why-card {
-                padding: 22px;
-            }
-
-            /* PROCESS */
-
-            .process-grid {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
-
-            .process-card {
-                padding: 25px 20px;
-            }
-
-            /* TECHNOLOGIES */
-
-            .tech-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px;
-            }
-
-            .tech-item {
-                min-height: 110px;
-                padding: 16px 9px;
-                font-size: 13px;
-                overflow-wrap: anywhere;
-            }
-
-            .tech-item span {
-                font-size: 23px;
-            }
-
-            .tech-item strong {
-                font-size: 12px;
-                line-height: 1.4;
-            }
-
-            /* CONTACT */
-
-            .contact-content {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            .contact-info,
-            .contact-box {
-                padding: 24px 20px;
-                width: 100%;
-            }
-
-            .contact-info h3,
-            .contact-box h3 {
-                font-size: 21px;
-            }
-
-            .contact-info p,
-            .contact-box p {
-                font-size: 14px;
-            }
-
-            .contact-detail {
-                font-size: 14px;
-            }
-
-            .section-button {
-                font-size: 13px;
-                text-align: center;
-            }
-
-            /* FOOTER */
-
-            .soft-footer {
-                padding: 42px 20px 20px;
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-                gap: 28px;
-                padding-bottom: 25px;
-            }
-
-            .footer-about p {
-                max-width: 100%;
-            }
-
-            .footer-column h3 {
-                margin-bottom: 14px;
-            }
-
-            .footer-bottom {
-                flex-direction: column;
-                text-align: center;
-                line-height: 1.7;
-            }
-        }
-
-        /* SMALL MOBILE */
-
-        @media (max-width: 380px) {
-
-            .new-section-heading h2 {
-                font-size: 24px;
-            }
-
-            .tech-grid {
-                gap: 9px;
-            }
-
-            .tech-item {
-                padding: 14px 7px;
-                font-size: 12px;
-            }
-
-            .tech-item strong {
-                font-size: 11px;
-            }
-
-            .company-visual h3 {
-                font-size: 18px;
-            }
-        }
-
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- TOP CONTACT BAR -->
+<!-- TOP CONTACT BAR -->
+<div class="topbar">
+    <div>✉ info@pvrajcms.com</div>
+    <div>☎ +91-8881022123</div>
+    <div>📍 India</div>
+    <div>Follow Us : YouTube | Facebook | LinkedIn</div>
+</div>
 
-    <div class="top-bar">
+<!-- MAIN HEADER -->
+<header class="header" id="mainHeader">
 
-        <div class="top-item">
-            <span>✉</span>
-            <a href="mailto:info@pvrajcms.com">info@pvrajcms.com</a>
+    <a href="index.html" class="logo">
+        <img
+            src="images/pvrajcms-horizontal-logo.png"
+            alt="PVrajCMS Group - Family United CMS Powered"
+            class="brand-logo">
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="menu-toggle"
+            onclick="toggleMenu()"
+            aria-label="Toggle Navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav id="navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="businesses.html">Our Businesses</a>
+        <a href="products.html">Products & Projects</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <!-- CONTACT BUTTON -->
+    <a href="contact.html" class="touch">
+        Get in Touch <span>→</span>
+    </a>
+
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="welcome">
+            ━ Welcome to PVrajCMS Group
+        </p>
+
+        <h1>
+            Building Businesses.<br>
+            Creating <span>Opportunities.</span>
+        </h1>
+
+        <p class="subtitle">
+            A Multi-Division Company for a Smarter,
+            Digital & Prosperous Future.
+        </p>
+
+        <a href="businesses.html" class="btn">
+            Explore Our Businesses →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- BUSINESS DIVISIONS -->
+<section class="business" id="business">
+
+    <div class="section-title">
+        <h2>Our Business Divisions</h2>
+        <p>Multiple Solutions, One Trusted Brand.</p>
+    </div>
+
+    <div class="cards">
+
+        <!-- CMS SOFT & TECH -->
+        <div class="card soft">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#45baff"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="5" y="6" width="38" height="28" rx="4"
+                          fill="#102c50"/>
+
+                    <path d="M2 39h44l-4 4H6z"
+                          fill="#45baff"
+                          stroke="#45baff"/>
+
+                    <path d="M12 12h24v16H12z"
+                          fill="#071b36"
+                          stroke="#45baff"/>
+
+                    <path d="M18 20h12M18 24h8"
+                          stroke="#b8e8ff"/>
+                </svg>
+            </div>
+
+            <h3>CMS Soft & Tech</h3>
+
+            <p>
+                Website Development, Software,
+                IT Solutions & Business Automation
+            </p>
+
+            <a href="soft-tech/soft-index.html">
+                Explore Services <span>→</span>
+            </a>
         </div>
 
-        <div class="top-item">
-            <span>☎</span>
-            <a href="tel:+919876543210">+91-98765-43210</a>
+        <!-- CMS FINTECH -->
+        <div class="card fintech">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#36f59a"
+                     stroke-width="2.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M6 7v34h37"/>
+                    <path d="m10 32 10-10 8 5 14-17"/>
+                    <path d="M31 10h11v11"/>
+
+                    <circle cx="20" cy="22" r="2"
+                            fill="#36f59a" stroke="none"/>
+
+                    <circle cx="28" cy="27" r="2"
+                            fill="#36f59a" stroke="none"/>
+                </svg>
+            </div>
+
+            <h3>CMS FinTech</h3>
+
+            <p>
+                Trading Education, Market Tools
+                & Financial Technology
+            </p>
+
+            <a href="businesses.html">
+                Explore Services <span>→</span>
+            </a>
         </div>
 
-        <div class="top-item">
-            <span>📍</span>
-            <span>India</span>
+        <!-- PV EDUCATION -->
+        <div class="card education">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#e0a5ff"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m3 17 21-10 21 10-21 10z"
+                          fill="#8d4ac9"/>
+
+                    <path d="M12 22v10c7 6 17 6 24 0V22"/>
+                    <path d="M44 18v13"/>
+
+                    <circle cx="44" cy="35" r="2"
+                            fill="#e0a5ff"/>
+                </svg>
+            </div>
+
+            <h3>PV Education</h3>
+
+            <p>
+                IAS / PCS Examination, Online Courses,
+                Tests & Study Material
+            </p>
+
+            <a href="businesses.html">
+                Explore Courses <span>→</span>
+            </a>
         </div>
 
-        <div class="top-item social-links">
-            <strong>Follow Us :</strong>
-            <a href="#">YouTube</a>
-            <span>|</span>
-            <a href="#">Facebook</a>
-            <span>|</span>
-            <a href="#">LinkedIn</a>
+        <!-- PV HEALTH CARE -->
+        <div class="card health">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#55f2ff"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M24 42S5 30 5 17C5 5 20 3 24 15
+                             C28 3 43 5 43 17
+                             C43 30 24 42 24 42Z"
+                          fill="#087c91"/>
+
+                    <path d="M24 14v18M15 23h18"
+                          stroke="#ffffff"
+                          stroke-width="3.5"/>
+                </svg>
+            </div>
+
+            <h3>PV Health Care</h3>
+
+            <p>
+                Healthcare Services
+                & Wellness Solutions
+            </p>
+
+            <a href="businesses.html">
+                Explore More <span>→</span>
+            </a>
+        </div>
+
+        <!-- PV MART -->
+        <div class="card mart">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#ffd16a"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M4 7h6l5 25h24l6-18H12"/>
+                    <path d="M16 19h25M18 25h21"/>
+
+                    <circle cx="19" cy="39" r="3"
+                            fill="#ffd16a"/>
+
+                    <circle cx="36" cy="39" r="3"
+                            fill="#ffd16a"/>
+                </svg>
+            </div>
+
+            <h3>PV Mart</h3>
+
+            <p>
+                Online Shopping
+                & Everyday Essentials
+            </p>
+
+            <a href="businesses.html">
+                Shop Now <span>→</span>
+            </a>
         </div>
 
     </div>
 
-    <!-- MAIN HEADER -->
+</section>
 
-    <header class="soft-header">
+<!-- COMPANY STATISTICS -->
+<section class="stats">
 
-        <a href="#home" class="brand">
+    <div>
+        <strong>5+</strong>
+        <span>Business Divisions</span>
+    </div>
 
-            <img src="images/pvrajcms-symbol.png"
-                 alt="PVrajCMS Logo"
-                 class="brand-logo">
+    <div>
+        <strong>10K+</strong>
+        <span>Happy Customers</span>
+    </div>
 
-            <span class="brand-text">
-                <span class="brand-name">
-                    CMS <b>SOFT & TECH</b>
-                </span>
-                <small>A Division of PVrajCMS Group</small>
-            </span>
+    <div>
+        <strong>99%</strong>
+        <span>Client Satisfaction</span>
+    </div>
 
+    <div>
+        <strong>India</strong>
+        <span>Our Presence</span>
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <div class="about-content">
+
+        <p class="tag">ABOUT PVRAJCMS GROUP</p>
+
+        <h2>
+            Innovating Today<br>
+            for a Better Tomorrow
+        </h2>
+
+        <p>
+            PVrajCMS Group is a multi-division company
+            focused on technology, finance, education,
+            healthcare and commerce.
+
+            We build innovative solutions for individuals
+            and businesses through technology,
+            digital innovation and trusted services.
+        </p>
+
+        <a href="about.html" class="btn">
+            Know More →
         </a>
 
-        <nav class="soft-nav">
-            <a href="../index.html">← PVrajCMS</a>
-            <a href="#home">Home</a>
-            <a href="soft-services.html">Services</a>
-            <a href="#solutions">Solutions</a>
-            <a href="#about">About Us</a>
-            <a href="#contact" class="nav-contact">Let's Talk ↗</a>
-        </nav>
+    </div>
 
-    </header>
+    <div class="values">
 
-    <!-- =================================
-         1. HERO SECTION
-    ================================= -->
+        <h3>🎯 Our Vision</h3>
+        <p>
+            To become a trusted brand in technology,
+            education and business.
+        </p>
 
-    <main class="soft-hero" id="home">
+        <h3>⚙ Our Mission</h3>
+        <p>
+            Deliver innovative solutions for a smarter
+            and more prosperous future.
+        </p>
 
-        <div class="hero-glow"></div>
+        <h3>💎 Our Values</h3>
+        <p>
+            Innovation | Integrity | Customer First
+        </p>
 
-        <div class="hero-content">
+    </div>
 
-            <div class="hero-tag">
-                <span class="status-dot"></span>
-                SOFTWARE · TECHNOLOGY · INNOVATION
-            </div>
+</section>
 
-            <h1>
-                Engineering Digital
-                <span>Excellence.</span>
-            </h1>
+<!-- FOOTER -->
+<footer id="contact">
 
-            <p>
-                Transforming ideas into powerful digital experiences
-                with innovative software, modern websites and
-                intelligent business solutions.
-            </p>
+    <div class="footer-logo">
 
-            <div class="hero-buttons">
+        <img
+            src="images/pvrajcms-horizontal-logo.png"
+            alt="PVrajCMS Group - Family United CMS Powered"
+            class="footer-brand-logo">
 
-                <a href="soft-services.html" class="primary-btn">
-                    Explore Our Services ↗
-                </a>
+    </div>
 
-                <a href="#contact" class="secondary-btn">
-                    Discuss Your Project
-                </a>
+    <p>
+        Engineering • Technology • Digital Innovation
+    </p>
 
-            </div>
+    <p>
+        © 2026 PVrajCMS Group. All Rights Reserved.
+    </p>
 
-            <div class="hero-trust">
-                <span>Software Development</span>
-                <span>•</span>
-                <span>Web Solutions</span>
-                <span>•</span>
-                <span>Business Automation</span>
-            </div>
+</footer>
 
-        </div>
-
-        <div class="technology-visual">
-
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="orbit orbit-three"></div>
-
-            <div class="tech-core">
-
-                <img src="images/pvrajcms-symbol.png"
-                     alt="PVrajCMS Logo">
-
-                <strong>TECHNOLOGY</strong>
-
-            </div>
-
-            <div class="card-orbit">
-
-                <div class="tech-card card-one">
-                    <span>01 / SOFTWARE</span>
-                    <strong>Development</strong>
-                    <small>Software & Applications</small>
-                </div>
-
-                <div class="tech-card card-two">
-                    <span>02 / WEB SOLUTIONS</span>
-                    <strong>Web Development</strong>
-                    <small>Modern Websites</small>
-                </div>
-
-                <div class="tech-card card-three">
-                    <span>03 / AI & IT</span>
-                    <strong>Innovation</strong>
-                    <small>Intelligent IT Solutions</small>
-                </div>
-
-                <div class="tech-card card-four">
-                    <span>04 / AUTOMATION</span>
-                    <strong>Business Automation</strong>
-                    <small>Smart Business Solutions</small>
-                </div>
-
-            </div>
-
-            <div class="tech-particle particle-one"></div>
-            <div class="tech-particle particle-two"></div>
-            <div class="tech-particle particle-three"></div>
-
-        </div>
-
-        <div class="hero-wave">
-
-            <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
-
-                <path class="wave-line wave-blue"
-                    d="M0 100 C220 10 330 180 560 90 S900 10 1100 90 S1300 160 1440 50"/>
-
-                <path class="wave-line wave-cyan"
-                    d="M0 125 C220 35 330 205 560 115 S900 35 1100 115 S1300 185 1440 75"/>
-
-                <path class="wave-line wave-gold"
-                    d="M0 145 C220 55 330 225 560 135 S900 55 1100 135 S1300 205 1440 95"/>
-
-            </svg>
-
-        </div>
-
-    </main>
-
-    <!-- =================================
-         2. OUR SERVICES
-    ================================= -->
-
-    <section class="services-section" id="services">
-
-        <div class="services-container">
-
-            <div class="services-heading">
-
-                <span class="services-tag">
-                    <span></span>
-                    WHAT WE DO
-                </span>
-
-                <h2>Our <span>Services</span></h2>
-
-                <p>
-                    Innovative technology solutions designed to
-                    empower businesses, simplify operations and
-                    accelerate digital growth.
-                </p>
-
-            </div>
-
-            <div class="services-grid">
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <div class="service-icon">⌘</div>
-                        <span class="service-number">01</span>
-                    </div>
-
-                    <h3>Software Development</h3>
-
-                    <p>
-                        Custom software solutions designed to
-                        streamline business operations and
-                        improve productivity.
-                    </p>
-
-                    <a href="#contact" class="service-link">
-                        Explore Service <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <div class="service-icon">⌘</div>
-                        <span class="service-number">02</span>
-                    </div>
-
-                    <h3>Website Development</h3>
-
-                    <p>
-                        Modern, responsive and professional
-                        websites that build your digital
-                        presence and brand identity.
-                    </p>
-
-                    <a href="#contact" class="service-link">
-                        Explore Service <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <div class="service-icon">▣</div>
-                        <span class="service-number">03</span>
-                    </div>
-
-                    <h3>Mobile App Development</h3>
-
-                    <p>
-                        User-friendly mobile application
-                        solutions designed for modern
-                        business requirements.
-                    </p>
-
-                    <a href="#contact" class="service-link">
-                        Explore Service <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <div class="service-icon">⚙</div>
-                        <span class="service-number">04</span>
-                    </div>
-
-                    <h3>Business Automation</h3>
-
-                    <p>
-                        Smart automation systems that reduce
-                        repetitive tasks and make business
-                        workflows more efficient.
-                    </p>
-
-                    <a href="#contact" class="service-link">
-                        Explore Service <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <div class="service-icon">✧</div>
-                        <span class="service-number">05</span>
-                    </div>
-
-                    <h3>AI & IT Solutions</h3>
-
-                    <p>
-                        Intelligent technology solutions
-                        helping businesses explore modern
-                        digital opportunities.
-                    </p>
-
-                    <a href="#contact" class="service-link">
-                        Explore Service <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="service-card">
-
-                    <div class="service-top">
-                        <div class="service-icon">◇</div>
-                        <span class="service-number">06</span>
-                    </div>
-
-                    <h3>E-Commerce Solutions</h3>
-
-                    <p>
-                        Professional online store solutions
-                        to showcase products and support
-                        digital business growth.
-                    </p>
-
-                    <a href="#contact" class="service-link">
-                        Explore Service <span>↗</span>
-                    </a>
-
-                </article>
-
-            </div>
-
-            <div class="services-bottom">
-
-                <div>
-                    <h3>Have a project in mind?</h3>
-                    <p>Let's build something powerful together.</p>
-                </div>
-
-                <a href="mailto:info@pvrajcms.com" class="services-cta">
-                    Start Your Project ↗
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =================================
-         3. OUR SOLUTIONS
-    ================================= -->
-
-    <section class="solutions-section" id="solutions">
-
-        <div class="solutions-container">
-
-            <div class="solutions-heading">
-
-                <span class="solutions-tag">
-                    <span></span>
-                    SMART DIGITAL SOLUTIONS
-                </span>
-
-                <h2>
-                    Solutions That <span>Drive Growth</span>
-                </h2>
-
-                <p>
-                    Powerful digital solutions built to simplify
-                    business operations, improve efficiency and
-                    create better opportunities for growth.
-                </p>
-
-            </div>
-
-            <div class="solutions-grid">
-
-                <article class="solution-card">
-
-                    <div class="solution-top">
-                        <div class="solution-icon">▦</div>
-                        <span>01 / BUSINESS</span>
-                    </div>
-
-                    <h3>Business Management</h3>
-
-                    <p>
-                        Manage your business activities, daily
-                        operations and important information
-                        through organized digital systems.
-                    </p>
-
-                    <div class="solution-features">
-                        <span>Management</span>
-                        <span>Productivity</span>
-                    </div>
-
-                    <a href="#contact" class="solution-link">
-                        Discover Solution <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="solution-card">
-
-                    <div class="solution-top">
-                        <div class="solution-icon">◎</div>
-                        <span>02 / CUSTOMERS</span>
-                    </div>
-
-                    <h3>Customer Management</h3>
-
-                    <p>
-                        Organize customer information, manage
-                        interactions and improve your customer
-                        relationship management process.
-                    </p>
-
-                    <div class="solution-features">
-                        <span>CRM</span>
-                        <span>Customer Relations</span>
-                    </div>
-
-                    <a href="#contact" class="solution-link">
-                        Discover Solution <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="solution-card">
-
-                    <div class="solution-top">
-                        <div class="solution-icon">▤</div>
-                        <span>03 / OPERATIONS</span>
-                    </div>
-
-                    <h3>Inventory & Billing</h3>
-
-                    <p>
-                        Simplify product records, stock tracking
-                        and billing activities with organized
-                        digital business solutions.
-                    </p>
-
-                    <div class="solution-features">
-                        <span>Inventory</span>
-                        <span>Billing</span>
-                    </div>
-
-                    <a href="#contact" class="solution-link">
-                        Discover Solution <span>↗</span>
-                    </a>
-
-                </article>
-
-                <article class="solution-card">
-
-                    <div class="solution-top">
-                        <div class="solution-icon">✧</div>
-                        <span>04 / DIGITAL</span>
-                    </div>
-
-                    <h3>Digital Transformation</h3>
-
-                    <p>
-                        Modernize business processes with
-                        innovative technology and smarter
-                        digital working experiences.
-                    </p>
-
-                    <div class="solution-features">
-                        <span>Innovation</span>
-                        <span>Digital Growth</span>
-                    </div>
-
-                    <a href="#contact" class="solution-link">
-                        Discover Solution <span>↗</span>
-                    </a>
-
-                </article>
-
-            </div>
-
-            <div class="solutions-banner">
-
-                <div class="solutions-banner-icon">✦</div>
-
-                <div class="solutions-banner-content">
-                    <h3>Technology That Works For Your Business.</h3>
-                    <p>
-                        Let's find the right digital solution
-                        for your business needs.
-                    </p>
-                </div>
-
-                <a href="mailto:info@pvrajcms.com" class="solutions-cta">
-                    Talk To Our Team ↗
-                </a>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =================================
-         4. ABOUT CMS SOFT & TECH
-    ================================= -->
-
-    <section class="company-section" id="about">
-
-        <div class="company-container">
-
-            <div class="new-section-heading">
-                <span>WHO WE ARE</span>
-                <h2>About <b>CMS Soft & Tech</b></h2>
-                <p>
-                    Technology solutions for modern businesses
-                    and digital growth.
-                </p>
-            </div>
-
-            <div class="company-content">
-
-                <div class="company-text">
-
-                    <h3>
-                        Building Digital Solutions For
-                        A Smarter Business Future.
-                    </h3>
-
-                    <p>
-                        CMS Soft & Tech is the technology division
-                        of PVrajCMS Group, focused on software
-                        development, website development,
-                        IT solutions and business automation.
-                    </p>
-
-                    <p>
-                        Our aim is to help businesses build a
-                        stronger digital presence, simplify their
-                        everyday work and use technology to
-                        improve their operations.
-                    </p>
-
-                    <p>
-                        We focus on understanding business needs
-                        and developing practical digital solutions
-                        that support long-term growth.
-                    </p>
-
-                    <a href="#contact" class="section-button">
-                        Discuss Your Requirements ↗
-                    </a>
-
-                </div>
-
-                <div class="company-visual">
-
-                    <img src="images/pvrajcms-symbol.png"
-                         alt="PVrajCMS Group Logo">
-
-                    <h3>CMS SOFT & TECH</h3>
-
-                    <p>A Division of PVrajCMS Group</p>
-
-                    <p>Software · Technology · Innovation</p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =================================
-         5. WHY CHOOSE US
-    ================================= -->
-
-    <section class="why-section">
-
-        <div class="why-container">
-
-            <div class="new-section-heading">
-                <span>OUR COMMITMENT</span>
-                <h2>Why Choose <b>Us?</b></h2>
-                <p>
-                    A thoughtful approach to technology,
-                    development and business requirements.
-                </p>
-            </div>
-
-            <div class="why-grid">
-
-                <article class="why-card">
-                    <div class="why-icon">✦</div>
-                    <h3>Modern Technology</h3>
-                    <p>
-                        We focus on modern digital approaches
-                        for today's business requirements.
-                    </p>
-                </article>
-
-                <article class="why-card">
-                    <div class="why-icon">◇</div>
-                    <h3>Business-Focused Solutions</h3>
-                    <p>
-                        Solutions are planned around the
-                        needs and goals of your business.
-                    </p>
-                </article>
-
-                <article class="why-card">
-                    <div class="why-icon">⌘</div>
-                    <h3>Responsive Design</h3>
-                    <p>
-                        Websites designed to provide a
-                        suitable experience across devices.
-                    </p>
-                </article>
-
-                <article class="why-card">
-                    <div class="why-icon">⚙</div>
-                    <h3>Smart Automation</h3>
-                    <p>
-                        Practical digital workflows to help
-                        simplify repetitive business tasks.
-                    </p>
-                </article>
-
-                <article class="why-card">
-                    <div class="why-icon">◎</div>
-                    <h3>Clear Communication</h3>
-                    <p>
-                        Understanding requirements and
-                        keeping project communication clear.
-                    </p>
-                </article>
-
-                <article class="why-card">
-                    <div class="why-icon">↗</div>
-                    <h3>Growth-Oriented Approach</h3>
-                    <p>
-                        Digital solutions planned to support
-                        evolving business needs.
-                    </p>
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =================================
-         6. OUR WORKING PROCESS
-    ================================= -->
-
-    <section class="process-section">
-
-        <div class="process-container">
-
-            <div class="new-section-heading">
-                <span>HOW WE WORK</span>
-                <h2>Our Working <b>Process</b></h2>
-                <p>
-                    A clear process to understand, plan,
-                    develop and deliver digital solutions.
-                </p>
-            </div>
-
-            <div class="process-grid">
-
-                <article class="process-card">
-                    <div class="process-number">01</div>
-                    <h3>Understanding</h3>
-                    <p>
-                        We understand your business,
-                        requirements and project goals.
-                    </p>
-                </article>
-
-                <article class="process-card">
-                    <div class="process-number">02</div>
-                    <h3>Planning & Design</h3>
-                    <p>
-                        We plan the project structure,
-                        features and design direction.
-                    </p>
-                </article>
-
-                <article class="process-card">
-                    <div class="process-number">03</div>
-                    <h3>Development</h3>
-                    <p>
-                        We build the solution according
-                        to the agreed project requirements.
-                    </p>
-                </article>
-
-                <article class="process-card">
-                    <div class="process-number">04</div>
-                    <h3>Testing & Delivery</h3>
-                    <p>
-                        We review the work, test key features
-                        and prepare the project for delivery.
-                    </p>
-                </article>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =================================
-         7. TECHNOLOGIES WE USE
-    ================================= -->
-
-    <section class="tech-section">
-
-        <div class="tech-container">
-
-            <div class="new-section-heading">
-                <span>OUR TECHNOLOGY</span>
-                <h2>Technologies We <b>Use</b></h2>
-                <p>
-                    Technology foundations for building
-                    modern websites and digital solutions.
-                </p>
-            </div>
-
-            <div class="tech-grid">
-
-                <div class="tech-item">
-                    <span>HTML5</span>
-                </div>
-
-                <div class="tech-item">
-                    <span>CSS3</span>
-                </div>
-
-                <div class="tech-item">
-                    <span>JS</span>
-                    <strong>JavaScript</strong>
-                </div>
-
-                <div class="tech-item">
-                    <span>▣</span>
-                    <strong>Responsive Web Design</strong>
-                </div>
-
-                <div class="tech-item">
-                    <span>⌘</span>
-                    <strong>Web Applications</strong>
-                </div>
-
-                <div class="tech-item">
-                    <span>⚙</span>
-                    <strong>Business Automation</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =================================
-         8. CONTACT US
-    ================================= -->
-
-    <section class="contact-section" id="contact">
-
-        <div class="contact-container">
-
-            <div class="new-section-heading">
-                <span>LET'S CONNECT</span>
-                <h2>Let's Build Something <b>Great.</b></h2>
-                <p>
-                    Have a website, software or digital project
-                    in mind? Get in touch with our team.
-                </p>
-            </div>
-
-            <div class="contact-content">
-
-                <div class="contact-info">
-
-                    <h3>Contact Information</h3>
-
-                    <p>
-                        Share your project requirements with us.
-                        We can discuss the right digital solution
-                        for your business.
-                    </p>
-
-                    <div class="contact-detail">
-                        <strong>Email Address</strong>
-                        <a href="mailto:info@pvrajcms.com">
-                            info@pvrajcms.com
-                        </a>
-                    </div>
-
-                    <div class="contact-detail">
-                        <strong>Phone Number</strong>
-                        <a href="tel:+919876543210">
-                            +91-98765-43210
-                        </a>
-                    </div>
-
-                    <div class="contact-detail">
-                        <strong>Location</strong>
-                        India
-                    </div>
-
-                    <a href="mailto:info@pvrajcms.com?subject=Project%20Enquiry"
-                       class="section-button">
-                        Send Your Enquiry ↗
-                    </a>
-
-                </div>
-
-                <div class="contact-box">
-
-                    <h3>Start Your Project</h3>
-
-                    <p>
-                        Every project starts with understanding
-                        your business requirements and goals.
-                    </p>
-
-                    <div class="contact-highlight">
-                        <strong>Website Development</strong>
-                        <p>
-                            Professional and responsive websites
-                            for your business and brand.
-                        </p>
-                    </div>
-
-                    <div class="contact-highlight">
-                        <strong>Software & IT Solutions</strong>
-                        <p>
-                            Practical software and technology
-                            solutions for business operations.
-                        </p>
-                    </div>
-
-                    <a href="mailto:info@pvrajcms.com?subject=Project%20Discussion"
-                       class="section-button">
-                        Discuss Your Project ↗
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- =================================
-         9. PROFESSIONAL FOOTER
-    ================================= -->
-
-    <footer class="soft-footer">
-
-        <div class="footer-container">
-
-            <div class="footer-about">
-
-                <div class="footer-brand">
-
-                    <img src="images/pvrajcms-symbol.png"
-                         alt="PVrajCMS Logo">
-
-                    <strong>
-                        CMS <span>SOFT & TECH</span>
-                    </strong>
-
-                </div>
-
-                <p>
-                    A technology division of PVrajCMS Group,
-                    focused on software, websites, IT solutions
-                    and business automation.
-                </p>
-
-            </div>
-
-            <div class="footer-column">
-
-                <h3>Quick Links</h3>
-
-                <a href="#home">Home</a>
-                <a href="soft-services.html">Our Services</a>
-                <a href="#solutions">Our Solutions</a>
-                <a href="#about">About Us</a>
-                <a href="#contact">Contact Us</a>
-
-            </div>
-
-            <div class="footer-column">
-
-                <h3>Contact Us</h3>
-
-                <a href="mailto:info@pvrajcms.com">
-                    info@pvrajcms.com
-                </a>
-
-                <a href="tel:+919876543210">
-                    +91-98765-43210
-                </a>
-
-                <a href="#contact">India</a>
-
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-
-            <span>
-                © 2026 CMS Soft & Tech. All Rights Reserved.
-            </span>
-
-            <span>
-                A Division of PVrajCMS Group
-            </span>
-
-        </div>
-
-    </footer>
-
-    <!-- JAVASCRIPT -->
-    <script src="soft-script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
