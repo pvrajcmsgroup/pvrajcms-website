@@ -483,6 +483,37 @@ img, svg, iframe { max-width:100%; }
 }
 </style>
 
+
+
+<!-- PVRAJCMS DIGITAL INAUGURATION 2027: responsive welcome curtain -->
+<style id="pv-inauguration-curtain-style">
+#pvInaugurationCurtain{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;padding:22px;background:radial-gradient(ellipse at 50% 42%,#173b64 0%,#071a35 54%,#020916 100%);color:#fff;isolation:isolate}
+#pvInaugurationCurtain[hidden]{display:none}
+#pvInaugurationCurtain .pv-curtain-glow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(255,202,83,.18),transparent 34%),radial-gradient(circle at 12% 85%,rgba(0,211,239,.14),transparent 27%);animation:pvGlow 7s ease-in-out infinite alternate}
+#pvInaugurationCurtain .pv-curtain-frame{position:relative;z-index:2;width:min(900px,100%);max-height:calc(100dvh - 44px);overflow:auto;text-align:center;padding:clamp(25px,5vw,54px) clamp(18px,5vw,58px);border:1px solid rgba(255,211,112,.72);border-radius:26px;background:linear-gradient(145deg,rgba(10,34,62,.94),rgba(3,13,29,.97));box-shadow:0 25px 90px #0009,0 0 45px rgba(255,190,65,.15),inset 0 0 35px rgba(255,255,255,.035)}
+#pvInaugurationCurtain .pv-topline{color:#73eaff;font-size:clamp(10px,1.6vw,13px);font-weight:900;letter-spacing:clamp(2px,.6vw,5px);text-transform:uppercase}
+#pvInaugurationCurtain .pv-title{margin:13px 0 4px;font-size:clamp(27px,5vw,51px);font-weight:950;line-height:1.12;letter-spacing:-1px;color:#fff;text-shadow:0 4px 22px #0008}
+#pvInaugurationCurtain .pv-year{margin:2px 0 13px;font-size:clamp(46px,9vw,92px);line-height:1;font-weight:1000;letter-spacing:5px;background:linear-gradient(180deg,#fff4bf 0%,#ffd45f 43%,#c78318 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 13px #e6a52c55)}
+#pvInaugurationCurtain .pv-subtitle{margin:0 auto 22px;max-width:650px;color:#d7e7f6;font-size:clamp(14px,2vw,18px);line-height:1.7}
+#pvInaugurationCurtain .pv-floral-line{display:flex;justify-content:center;align-items:center;gap:clamp(7px,2vw,18px);margin:12px auto 18px;color:#ffd36d;font-size:clamp(20px,4vw,32px);text-shadow:0 0 18px #ffb52d99}
+#pvInaugurationCurtain .pv-welcome{margin:0 0 22px;color:#ffe6a3;font-size:clamp(16px,2.3vw,22px);font-weight:850}
+#pvInaugurationCurtain .pv-start{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:66px;width:min(460px,100%);padding:16px 25px;border:2px solid #fff0b5;border-radius:999px;background:linear-gradient(110deg,#fff0a6 0%,#ffc13b 48%,#e28b13 100%);color:#17233a;text-decoration:none;font-size:clamp(17px,2.7vw,23px);font-weight:1000;letter-spacing:.2px;box-shadow:0 10px 32px #e6a52c55,inset 0 2px 0 #fff9;animation:pvButtonPulse 2s ease-in-out infinite;cursor:pointer}
+#pvInaugurationCurtain .pv-start:hover{transform:translateY(-3px);box-shadow:0 16px 38px #e6a52c88}
+#pvInaugurationCurtain .pv-start:focus-visible{outline:4px solid #67eaff;outline-offset:5px}
+#pvInaugurationCurtain .pv-hint{margin:13px 0 0;color:#b7cbe0;font-size:12px}
+#pvInaugurationCurtain .pv-petal{position:absolute;z-index:1;top:-12vh;left:var(--x);font-size:var(--s);opacity:.88;pointer-events:none;filter:drop-shadow(0 3px 5px #0006);animation:pvPetalFall var(--d) linear var(--delay) infinite}
+#pvInaugurationCurtain .pv-garland{position:absolute;z-index:1;top:0;left:0;width:100%;height:clamp(48px,10vh,100px);pointer-events:none;background:radial-gradient(ellipse at 5% 0%,#e8b64c 0 3px,transparent 4px),radial-gradient(ellipse at 95% 0%,#e8b64c 0 3px,transparent 4px);border-top:5px solid #b77a20;box-shadow:0 7px 18px #0007}
+#pvInaugurationCurtain .pv-side-flower{position:absolute;z-index:1;top:50%;transform:translateY(-50%);font-size:clamp(38px,8vw,100px);opacity:.78;filter:drop-shadow(0 5px 12px #0008);pointer-events:none}
+#pvInaugurationCurtain .pv-side-flower.left{left:2%}#pvInaugurationCurtain .pv-side-flower.right{right:2%}
+#pvInaugurationCurtain.pv-opening{animation:pvCurtainFade .9s ease forwards;pointer-events:none}
+@keyframes pvPetalFall{0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}10%{opacity:.9}100%{transform:translate3d(var(--drift),115vh,0) rotate(650deg);opacity:.1}}
+@keyframes pvButtonPulse{0%,100%{box-shadow:0 10px 32px #e6a52c55,0 0 0 0 #ffd35f44}50%{box-shadow:0 13px 38px #e6a52c88,0 0 0 11px #ffd35f00}}
+@keyframes pvGlow{from{transform:scale(.96);opacity:.75}to{transform:scale(1.05);opacity:1}}
+@keyframes pvCurtainFade{to{opacity:0;visibility:hidden;transform:scale(1.025)}}
+@media(max-width:600px){#pvInaugurationCurtain{padding:12px}#pvInaugurationCurtain .pv-curtain-frame{max-height:calc(100dvh - 24px);padding:28px 17px 24px;border-radius:20px}#pvInaugurationCurtain .pv-side-flower{top:auto;bottom:5%;transform:none;font-size:36px;opacity:.55}#pvInaugurationCurtain .pv-side-flower.left{left:5px}#pvInaugurationCurtain .pv-side-flower.right{right:5px}#pvInaugurationCurtain .pv-start{min-height:60px;padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){#pvInaugurationCurtain *,#pvInaugurationCurtain *:before,#pvInaugurationCurtain *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 
 <body id="page-top">
@@ -769,7 +800,47 @@ function next(){active=(active+1)%cards.length;render()}function prev(){active=(
 function start(){clearInterval(timer);if(playing)timer=setInterval(next,3000)}
 document.getElementById('next').addEventListener('click',()=>{next();start()});document.getElementById('prev').addEventListener('click',()=>{prev();start()});playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Ⅱ':'▶';playBtn.setAttribute('aria-label',playing?'Pause animation':'Play animation');start()});dots.forEach((dot,i)=>dot.addEventListener('click',()=>{active=i;render();start()}));
 const stage=document.querySelector('.stage');stage.addEventListener('mouseenter',()=>{if(playing)clearInterval(timer)});stage.addEventListener('mouseleave',start);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else start()});render();start();})();
-</script></body></html></template>
+</script>
+
+<!-- PVRAJCMS GROUP DIGITAL INAUGURATION 2027 CURTAIN -->
+<section id="pvInaugurationCurtain" role="dialog" aria-modal="true" aria-labelledby="pvInaugurationTitle">
+  <div class="pv-curtain-glow" aria-hidden="true"></div>
+  <div class="pv-garland" aria-hidden="true"></div>
+  <span class="pv-side-flower left" aria-hidden="true">🌺</span>
+  <span class="pv-side-flower right" aria-hidden="true">🌸</span>
+  <span class="pv-petal" style="--x:5%;--s:25px;--d:10s;--delay:-2s;--drift:65px">🌸</span>
+  <span class="pv-petal" style="--x:15%;--s:18px;--d:12s;--delay:-7s;--drift:-45px">🌼</span>
+  <span class="pv-petal" style="--x:27%;--s:22px;--d:9s;--delay:-4s;--drift:70px">🌺</span>
+  <span class="pv-petal" style="--x:39%;--s:17px;--d:13s;--delay:-8s;--drift:-60px">🌸</span>
+  <span class="pv-petal" style="--x:52%;--s:24px;--d:11s;--delay:-1s;--drift:55px">🌼</span>
+  <span class="pv-petal" style="--x:65%;--s:20px;--d:10s;--delay:-6s;--drift:-70px">🌺</span>
+  <span class="pv-petal" style="--x:78%;--s:24px;--d:12s;--delay:-3s;--drift:50px">🌸</span>
+  <span class="pv-petal" style="--x:91%;--s:18px;--d:9s;--delay:-5s;--drift:-55px">🌼</span>
+  <div class="pv-curtain-frame">
+    <div class="pv-topline">आप सभी का हार्दिक स्वागत है</div>
+    <h1 class="pv-title" id="pvInaugurationTitle">PVrajCMS GROUP</h1>
+    <div class="pv-year">2027</div>
+    <div class="pv-floral-line" aria-hidden="true">✿ 🌹 ✿ 🌼 ✿ 🌺 ✿</div>
+    <p class="pv-welcome">शुभारंभ समारोह • नई शुरुआत • नई उड़ान</p>
+    <p class="pv-subtitle">परिवार के आशीर्वाद और आपके स्नेह के साथ, PVrajCMS Group की नई डिजिटल यात्रा का शुभारंभ।</p>
+    <a class="pv-start" id="pvInaugurationStart" href="udghatan/index.html">🌸 उद्घाटन करें 🌸</a>
+    <p class="pv-hint">समारोह प्रारंभ करने के लिए ऊपर क्लिक करें</p>
+  </div>
+</section>
+<script id="pv-inauguration-curtain-script">
+(function(){
+  var curtain=document.getElementById('pvInaugurationCurtain');
+  var start=document.getElementById('pvInaugurationStart');
+  if(!curtain||!start)return;
+  start.addEventListener('click',function(event){
+    event.preventDefault();
+    curtain.classList.add('pv-opening');
+    window.setTimeout(function(){window.location.href=start.href;},850);
+  });
+})();
+</script>
+
+</body></html></template>
 <script>
 (function(){
   const frame=document.getElementById('pvApprovedHero');
