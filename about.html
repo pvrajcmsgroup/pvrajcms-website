@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About PVrajCMS Group | Technology & Business Innovation</title>
-    <meta name="description" content="Discover PVrajCMS Group, founded by Er. Ajay Kumar, working across software, technology, FinTech, education, healthcare and commerce.">
+    <meta name="description" content="PVrajCMS Group is a multi-business group with divisions in technology, FinTech, education, healthcare and commerce.">
 
     <style>
         * {
@@ -50,7 +50,7 @@
 
         /* HEADER */
         .header {
-            background: #fff;
+            background: linear-gradient(110deg, #03152f 0%, #08264d 55%, #03152f 100%);
             height: 65px;
             min-height: 65px;
             padding: 0 3%;
@@ -68,13 +68,48 @@
             display: flex;
             align-items: center;
             flex-shrink: 0;
+            gap: 10px;
+            min-width: 270px;
+            color: inherit;
         }
 
         .brand-logo {
-            width: 190px;
+            width: 62px;
             height: 62px;
             object-fit: contain;
             display: block;
+            flex: 0 0 62px;
+        }
+
+        .brand-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.05;
+            white-space: nowrap;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.45px;
+            color: #ffffff;
+        }
+
+        .brand-name .brand-cms {
+            color: #25c9f4;
+        }
+
+        .brand-name .brand-group {
+            color: #ffc329;
+        }
+
+        .brand-slogan {
+            margin-top: 5px;
+            color: #ffd15a;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.05px;
         }
 
         .header nav {
@@ -84,7 +119,7 @@
         }
 
         .header nav a {
-            color: #071e42;
+            color: #f4f8ff;
             font-size: 12px;
             font-weight: bold;
             white-space: nowrap;
@@ -128,64 +163,331 @@
             border: none;
             background: none;
             font-size: 26px;
-            color: #092b5d;
+            color: #ffffff;
             cursor: pointer;
         }
 
-        /* HERO SECTION */
+
+        /* GLOBAL BRAND HERO */
         .about-hero {
-            min-height: 360px;
-            padding: 55px 7%;
+            min-height: calc(100vh - 90px - 42px);
+            padding: 48px 5.5% 118px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-
-            /* Building image: upper portion visible */
+            justify-content: flex-start;
+            text-align: left;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
             background-image:
-                linear-gradient(
-                    90deg,
-                    rgba(0,19,47,.78),
-                    rgba(8,48,91,.48)
-                ),
+                radial-gradient(circle at 29% 36%, rgba(0,160,255,.17) 0, rgba(0,105,210,.08) 18%, transparent 32%),
+                linear-gradient(90deg, rgba(0,16,43,.97) 0%, rgba(0,28,65,.88) 38%, rgba(0,35,76,.23) 70%, rgba(0,18,45,.06) 100%),
+                linear-gradient(0deg, rgba(0,14,36,.88), transparent 38%),
                 url("images/hero-building.jpg");
-
-            background-size: cover;
-            background-position: center 20%;
+            background-size: auto, auto, auto, 96% auto;
+            background-position: center, center, center, right 20%;
             background-repeat: no-repeat;
-
             border-bottom: 3px solid #00bfff;
+            animation: heroBuildingMotion 22s ease-in-out infinite alternate;
+            will-change: background-size, background-position;
+        }
+
+        @keyframes heroBuildingMotion {
+            0% {
+                background-size: auto, auto, auto, 96% auto;
+                background-position: center, center, center, right 20%;
+            }
+            100% {
+                background-size: auto, auto, auto, 102% auto;
+                background-position: center, center, center, right 24%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .about-hero {
+                animation: none;
+                will-change: auto;
+            }
         }
 
         .hero-content {
-            max-width: 900px;
+            width: min(100%, 610px);
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            padding: 12px 0 18px;
         }
 
         .hero-tag {
-            color: #ffc329;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.7px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .hero-tag::before,
+        .hero-tag::after {
+            content: "";
+            width: 34px;
+            height: 2px;
+            background: linear-gradient(90deg,#ffd15a,#00c8ff);
         }
 
         .about-hero h1 {
-            font-size: clamp(34px,5vw,52px);
-            line-height: 1.2;
-            margin-bottom: 18px;
+            font-size: clamp(34px,4.4vw,54px);
+            font-weight: 700;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+            max-width: 650px;
+            text-shadow: 0 3px 16px rgba(0,0,0,.22);
         }
 
         .about-hero h1 span {
             color: #ffc329;
         }
 
+        .hero-tagline {
+            display: inline-block;
+            color: #fff;
+            font-size: clamp(16px,2vw,23px);
+            font-weight: 700;
+            border-left: 4px solid #ffc329;
+            padding: 2px 0 2px 14px;
+            margin: 0 0 18px;
+            text-shadow: 0 2px 12px rgba(0,0,0,.35);
+        }
+
         .about-hero p {
-            color: #e1eaf8;
-            font-size: 16px;
-            max-width: 720px;
-            margin: auto;
+            color: #dce7f5;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.7;
+            max-width: 510px;
+            margin: 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 25px;
+        }
+
+        .hero-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 0 21px;
+            border-radius: 28px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .hero-primary {
+            color: #071e42;
+            background: linear-gradient(135deg,#ffe477,#ffae00);
+            box-shadow: 0 8px 22px rgba(255,180,0,.22);
+        }
+
+        .hero-secondary {
+            color: #fff;
+            border: 1px solid rgba(255,205,75,.9);
+            background: rgba(3,24,55,.42);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-actions a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.25);
+        }
+
+
+        /* SUBTLE PVRAJCMS BRAND ANIMATIONS */
+        @keyframes pvHeroReveal {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pvBrandLine {
+            0%, 100% { background-position: 0% 50%; opacity: .8; }
+            50%      { background-position: 100% 50%; opacity: 1; }
+        }
+
+        @keyframes pvGoldGlow {
+            0%, 100% { box-shadow: 0 8px 22px rgba(255,180,0,.20); }
+            50%      { box-shadow: 0 9px 29px rgba(255,190,35,.42), 0 0 13px rgba(0,190,255,.16); }
+        }
+
+        .hero-content > * {
+            animation: pvHeroReveal .75s ease-out both;
+        }
+
+        .hero-content > *:nth-child(1) { animation-delay: .08s; }
+        .hero-content > *:nth-child(2) { animation-delay: .20s; }
+        .hero-content > *:nth-child(3) { animation-delay: .32s; }
+        .hero-content > *:nth-child(4) { animation-delay: .44s; }
+
+        .hero-tag::before,
+        .hero-tag::after {
+            background: linear-gradient(90deg, #ffd15a, #00c8ff, #ffd15a);
+            background-size: 220% 100%;
+            animation: pvBrandLine 3.8s ease-in-out infinite;
+        }
+
+        .hero-primary {
+            animation: pvGoldGlow 3.2s ease-in-out 1.2s infinite;
+        }
+
+        .hero-secondary {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-secondary::after {
+            content: "";
+            position: absolute;
+            top: -40%;
+            left: -65%;
+            width: 38%;
+            height: 180%;
+            transform: skewX(-24deg);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+            animation: pvButtonShine 5.5s ease-in-out 1.5s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pvButtonShine {
+            0%, 58% { left: -65%; opacity: 0; }
+            68%     { opacity: 1; }
+            88%, 100% { left: 135%; opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-content > *,
+            .hero-tag::before,
+            .hero-tag::after,
+            .hero-primary,
+            .hero-secondary::after {
+                animation: none !important;
+            }
+        }
+
+
+        /* PVRAJCMS GROUP RUNNING NEWS TICKER */
+        .group-news-ticker {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            color: #f7fbff;
+            background:
+                radial-gradient(ellipse at 50% -100%, rgba(0,190,255,.22), transparent 65%),
+                linear-gradient(90deg, #03142f, #08254b 50%, #03142f);
+            border-top: 2px solid #08bff0;
+            border-bottom: 2px solid #d9a928;
+            box-shadow: 0 8px 22px rgba(0,12,35,.2);
+        }
+
+        .group-news-ticker::before,
+        .group-news-ticker::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            pointer-events: none;
+            background: repeating-linear-gradient(90deg, rgba(0,194,255,.75) 0 12px, transparent 12px 23px, rgba(255,196,54,.65) 23px 30px, transparent 30px 42px);
+            opacity: .65;
+        }
+
+        .group-news-ticker::before { top: 5px; }
+        .group-news-ticker::after { bottom: 5px; }
+
+        .ticker-label {
+            position: relative;
+            z-index: 2;
+            flex: 0 0 auto;
+            align-self: stretch;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            color: #071d3b;
+            background: linear-gradient(135deg, #ffe477, #ffb000);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            box-shadow: 5px 0 16px rgba(0,0,0,.18);
+        }
+
+        .ticker-window {
+            min-width: 0;
+            flex: 1;
+            overflow: hidden;
+            padding: 0 0;
+        }
+
+        .ticker-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: pvTickerScroll 42s linear infinite;
+            will-change: transform;
+        }
+
+        .ticker-window:hover .ticker-track {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+            padding: 0 18px;
+            color: #e8f3ff;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: .25px;
+        }
+
+        .ticker-item strong {
+            color: #ffd15a;
+            font-weight: 800;
+            margin-right: 6px;
+        }
+
+        .ticker-separator {
+            color: #08c5f4;
+            font-size: 17px;
+            margin-left: 25px;
+        }
+
+        @keyframes pvTickerScroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 700px) {
+            .group-news-ticker { min-height: 40px; }
+            .ticker-label { padding: 0 10px; font-size: 9px; letter-spacing: .7px; }
+            .ticker-item { padding: 0 16px; font-size: 11px; }
+            .ticker-separator { margin-left: 15px; }
+            .ticker-track { animation-duration: 34s; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ticker-track { animation: none; }
         }
 
         /* COMMON SECTION */
@@ -359,6 +661,68 @@
             margin: 0;
         }
 
+        /* LEADERSHIP & MANAGEMENT */
+        .leadership-section {
+            background: linear-gradient(180deg, #071d3b 0%, #0a2447 100%);
+            border-top: 1px solid rgba(0,191,255,.25);
+            border-bottom: 1px solid rgba(0,191,255,.25);
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .leader-card {
+            min-width: 0;
+            padding: 28px 24px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #10345e, #071a35);
+            border: 1px solid #1b659b;
+            box-shadow: 0 12px 28px rgba(0,0,0,.16);
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffc329;
+            box-shadow: 0 16px 32px rgba(0,0,0,.22);
+        }
+
+        .leader-role {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #ffd15a;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.15px;
+            text-transform: uppercase;
+        }
+
+        .leader-card h3 {
+            margin: 0 0 9px;
+            color: #fff;
+            font-size: 21px;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        .leader-card p {
+            margin: 0;
+            color: #cbd9ec;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .leader-accent {
+            width: 46px;
+            height: 3px;
+            margin-bottom: 18px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #00c8f4, #ffc329);
+        }
+
         /* EXPERTISE */
         .expertise-section {
             background: #0a2447;
@@ -448,12 +812,14 @@
 
         /* VISION MISSION VALUES */
         .values-section {
-            background: #fff;
-            color: #09264d;
+            background: linear-gradient(145deg, #061a38 0%, #0a2a50 55%, #061a38 100%);
+            color: #f7fbff;
+            border-top: 2px solid #08bff0;
+            border-bottom: 1px solid rgba(0,194,255,.25);
         }
 
         .values-section .section-heading p {
-            color: #52647c;
+            color: #cbd9ec;
         }
 
         .values-grid {
@@ -465,15 +831,22 @@
         .value-card {
             padding: 28px;
             border-radius: 12px;
-            background: #f5f8fc;
-            border-top: 4px solid #e9aa12;
-            box-shadow: 0 5px 18px rgba(0,0,0,.07);
+            background: linear-gradient(145deg, rgba(18,55,94,.96), rgba(5,25,53,.98));
+            border: 1px solid rgba(0,194,255,.38);
+            border-top: 3px solid #ffc329;
+            box-shadow: 0 10px 26px rgba(0,0,0,.18);
+            color: #e8f1fc;
         }
 
         .value-card h3 {
             font-size: 21px;
             margin-bottom: 12px;
-            color: #092b5d;
+            color: #ffffff;
+        }
+
+        .value-card p {
+            color: #cbd9ec;
+            line-height: 1.7;
         }
 
         .value-card p {
@@ -529,9 +902,10 @@
                 padding: 0 2%;
             }
 
-            .brand-logo {
-                width: 165px;
-            }
+            .logo { min-width: 230px; gap: 8px; }
+            .brand-logo { width: 54px; height: 54px; flex-basis: 54px; }
+            .brand-name { font-size: 18px; }
+            .brand-slogan { font-size: 8px; letter-spacing: .8px; }
 
             .header nav {
                 gap: 11px;
@@ -550,10 +924,19 @@
             .division-grid {
                 grid-template-columns: repeat(2,1fr);
             }
+
+            .leadership-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         /* MOBILE */
         @media (max-width:750px) {
+            .logo { min-width: 0; gap: 7px; }
+            .brand-logo { width: 46px; height: 46px; flex-basis: 46px; }
+            .brand-name { font-size: 16px; }
+            .brand-slogan { font-size: 7px; letter-spacing: .55px; margin-top: 4px; }
+
             .topbar {
                 justify-content: center;
                 text-align: center;
@@ -573,8 +956,9 @@
             }
 
             .brand-logo {
-                width: 190px;
-                height: 62px;
+                width: 46px;
+                height: 46px;
+                flex-basis: 46px;
             }
 
             .menu-toggle {
@@ -588,7 +972,8 @@
                 left: 0;
                 width: 100%;
                 padding: 12px 5%;
-                background: #fff;
+                background: #061a38;
+                border-top: 1px solid rgba(0,194,255,.45);
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 0;
@@ -603,7 +988,8 @@
                 width: 100%;
                 padding: 10px 0;
                 font-size: 13px;
-                border-bottom: 1px solid #edf0f5;
+                color: #f4f8ff;
+                border-bottom: 1px solid rgba(255,255,255,.12);
             }
 
             .header nav a.active::after {
@@ -615,26 +1001,78 @@
             }
 
             /* MOBILE HERO */
+
             .about-hero {
-                min-height: 250px;
-                padding: 30px 6%;
-                background-position: center 25%;
+                min-height: 650px;
+                height: auto;
+                padding: 42px 6% 34px;
+                align-items: flex-start;
+                justify-content: flex-start;
+                background-image:
+                    linear-gradient(180deg, rgba(0,16,43,.98) 0%, rgba(0,22,52,.88) 34%, rgba(0,22,52,.20) 100%),
+                    url("images/hero-building.jpg");
+                background-size: 100% 100%, 118% auto;
+                background-position: center, center 78%;
+                background-repeat: no-repeat;
+                animation: heroBuildingMotionMobile 22s ease-in-out infinite alternate;
+            }
+
+            @keyframes heroBuildingMotionMobile {
+                0% {
+                    background-size: 100% 100%, 118% auto;
+                    background-position: center, center 78%;
+                }
+                100% {
+                    background-size: 100% 100%, 124% auto;
+                    background-position: center, center 72%;
+                }
+            }
+
+            .hero-content {
+                width: 100%;
+                max-width: 560px;
+                padding: 0;
+                margin: 0;
             }
 
             .hero-tag {
-                font-size: 12px;
-                margin-bottom: 8px;
+                font-size: 10px;
+                letter-spacing: 1.2px;
+                gap: 7px;
+                margin-bottom: 13px;
+            }
+
+            .hero-tag::before,
+            .hero-tag::after {
+                width: 18px;
             }
 
             .about-hero h1 {
-                font-size: clamp(29px,8vw,36px);
-                line-height: 1.2;
-                margin-bottom: 12px;
+                font-size: clamp(32px,8vw,42px);
+                line-height: 1.12;
+                letter-spacing: -.6px;
+                margin-bottom: 13px;
+            }
+
+            .hero-tagline {
+                font-size: 15px;
+                margin-bottom: 13px;
             }
 
             .about-hero p {
                 font-size: 13px;
-                line-height: 1.5;
+                line-height: 1.55;
+            }
+
+            .hero-actions {
+                gap: 9px;
+                margin-top: 18px;
+            }
+
+            .hero-actions a {
+                min-height: 41px;
+                padding: 0 15px;
+                font-size: 12px;
             }
 
             .section {
@@ -657,8 +1095,17 @@
 
             .expertise-grid,
             .division-grid,
-            .values-grid {
+            .values-grid,
+            .leadership-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .leader-card {
+                padding: 23px 20px;
+            }
+
+            .leader-card h3 {
+                font-size: 19px;
             }
 
             .section-heading h2 {
@@ -667,8 +1114,18 @@
         }
 
         @media (max-width:400px) {
+            .leadership-grid {
+                gap: 14px;
+            }
+
+            .leader-card {
+                padding: 20px 17px;
+            }
+
             .brand-logo {
-                width: 175px;
+                width: 46px;
+                height: 46px;
+                flex-basis: 46px;
             }
 
             .topbar {
@@ -676,8 +1133,11 @@
             }
 
             .about-hero {
-                min-height: 235px;
-                padding: 28px 6%;
+                min-height: 620px;
+                padding: 36px 6% 30px;
+                background-size: 100% 100%, 118% auto;
+                background-position: center, center 78%;
+                animation: heroBuildingMotionMobile 22s ease-in-out infinite alternate;
             }
 
             .about-hero h1 {
@@ -700,11 +1160,15 @@
     <!-- MAIN HEADER -->
     <header class="header">
 
-        <a href="index.html" class="logo">
+        <a href="index.html" class="logo" aria-label="PVrajCMS Group Home">
             <img
                 src="images/pvrajcms-horizontal-logo.png"
-                alt="PVrajCMS Group Logo"
+                alt="PVrajCMS Group Symbol"
                 class="brand-logo">
+            <span class="brand-copy">
+                <span class="brand-name">PVraj<span class="brand-cms">CMS</span> <span class="brand-group">GROUP</span></span>
+                <span class="brand-slogan">FAMILY UNITED – CMS POWERED</span>
+            </span>
         </a>
 
         <button
@@ -735,27 +1199,52 @@
     <!-- ABOUT HERO -->
     <section class="about-hero">
         <div class="hero-content">
-
-            <div class="hero-tag">
-                WELCOME TO PVRAJCMS GROUP
-            </div>
+            <div class="hero-tag">WELCOME TO PVRAJCMS GROUP</div>
 
             <h1>
                 Building Businesses.<br>
                 Creating <span>Opportunities.</span>
             </h1>
 
+
             <p>
-                A Multi-Division Company Driving Innovation
-                Across Software, Technology, Finance,
-                Healthcare, Education and Commerce.
+                A Multi-Division Company Driving Innovation Across
+                Software, Technology, Finance, Healthcare,
+                Education and Commerce.
             </p>
 
+            <div class="hero-actions">
+                <a class="hero-primary" href="businesses.html">Our Businesses <span>→</span></a>
+                <a class="hero-secondary" href="#who-we-are">Know About Us <span>▶</span></a>
+            </div>
+        </div>
+
+
+    </section>
+
+    <section class="group-news-ticker" aria-label="PVrajCMS Group company news ticker">
+        <div class="ticker-label">PVrajCMS Updates</div>
+        <div class="ticker-window">
+            <div class="ticker-track">
+                <div class="ticker-item"><strong>PVrajCMS GROUP</strong> A Multi-Division Business Group <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>CMS Soft &amp; Tech</strong> Website Development, Software &amp; IT Solutions <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>CMS FinTech</strong> Finance, Market Tools &amp; Financial Technology <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>PV Education</strong> Learning, Courses &amp; Exam Preparation <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>PV Health Care</strong> Healthcare &amp; Wellness Solutions <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>PV Mart</strong> Shopping &amp; Everyday Essentials <span class="ticker-separator">◆</span></div>
+
+                <div class="ticker-item"><strong>PVrajCMS GROUP</strong> A Multi-Division Business Group <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>CMS Soft &amp; Tech</strong> Website Development, Software &amp; IT Solutions <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>CMS FinTech</strong> Finance, Market Tools &amp; Financial Technology <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>PV Education</strong> Learning, Courses &amp; Exam Preparation <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>PV Health Care</strong> Healthcare &amp; Wellness Solutions <span class="ticker-separator">◆</span></div>
+                <div class="ticker-item"><strong>PV Mart</strong> Shopping &amp; Everyday Essentials <span class="ticker-separator">◆</span></div>
+            </div>
         </div>
     </section>
 
     <!-- WHO WE ARE -->
-    <section class="section company-profile">
+    <section class="section company-profile" id="who-we-are">
 
         <div class="about-intro">
 
@@ -790,12 +1279,6 @@
                     develop useful solutions and build long-term
                     value through quality, trust and innovation.
                 </p>
-
-                <div class="founder-info">
-                    <span class="founder-label">FOUNDER & CEO</span>
-                    <h3>Er. Ajay Kumar (IT)</h3>
-                    <p>Founder – PVrajCMS Group</p>
-                </div>
 
             </div>
 
@@ -838,14 +1321,46 @@
             <div class="fact-card">
                 <span class="fact-icon">♙</span>
                 <div>
-                    <small>FOUNDER & CEO</small>
-                    <h3>Er. Ajay Kumar</h3>
-                    <p>Information Technology</p>
+                    <small>LEADERSHIP</small>
+                    <h3>Three Key Leaders</h3>
+                    <p>Founder • MD • CEO</p>
                 </div>
             </div>
 
         </div>
 
+    </section>
+
+    <!-- LEADERSHIP & MANAGEMENT -->
+    <section class="section leadership-section" id="leadership">
+        <div class="section-heading">
+            <span>LEADERSHIP &amp; MANAGEMENT</span>
+            <h2>Guided by Leadership. Driven by Vision.</h2>
+            <p>The leadership team guiding PVrajCMS Group and its business divisions.</p>
+        </div>
+
+        <div class="leadership-grid">
+            <article class="leader-card">
+                <div class="leader-accent"></div>
+                <span class="leader-role">Founder &amp; Chairman</span>
+                <h3>Mr. Mukhram Yadav</h3>
+                <p>Provides founding leadership and strategic direction for PVrajCMS Group.</p>
+            </article>
+
+            <article class="leader-card">
+                <div class="leader-accent"></div>
+                <span class="leader-role">Managing Director (MD)</span>
+                <h3>Mr. Jangbahadur Yadav</h3>
+                <p>Oversees management priorities and the coordination of Group operations.</p>
+            </article>
+
+            <article class="leader-card">
+                <div class="leader-accent"></div>
+                <span class="leader-role">Chief Executive Officer (CEO)</span>
+                <h3>Er. Aju.J (IT)</h3>
+                <p>Leads executive implementation and technology-led business initiatives.</p>
+            </article>
+        </div>
     </section>
 
     <!-- OUR EXPERTISE -->
