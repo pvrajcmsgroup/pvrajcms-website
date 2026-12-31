@@ -385,6 +385,8 @@ h1 span {
     const replay = document.getElementById("replay");
 
     let rain;
+    let redirectTimer;
+    let cuttingTimer;
 
     function shower() {
 
@@ -427,7 +429,10 @@ h1 span {
 
     function runCeremony() {
 
+        // पुराने टाइमर बंद करें ताकि दोबारा शुरू करने पर गड़बड़ी न हो
         clearInterval(rain);
+        clearTimeout(redirectTimer);
+        clearTimeout(cuttingTimer);
 
         panel.classList.remove("cut", "cutting");
 
@@ -438,15 +443,20 @@ h1 span {
 
         rain = setInterval(shower, 1800);
 
-        setTimeout(() => {
+        cuttingTimer = setTimeout(() => {
             panel.classList.add("cutting");
         }, 700);
 
-        setTimeout(() => {
+        cuttingTimer = setTimeout(() => {
 
             panel.classList.add("cut");
 
             replay.style.display = "inline-block";
+
+            // रिबन कटने के 20 सेकंड बाद मुख्य वेबसाइट खुलेगी
+            redirectTimer = setTimeout(() => {
+                window.location.href = "../index.html";
+            }, 20000);
 
         }, 2300);
     }
