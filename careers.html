@@ -3,734 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore career and internship opportunities with PVrajCMS Group. Connect with our team and grow with technology, education, fintech and digital commerce.">
 <title>Careers | PVrajCMS Group</title>
-<meta name="description" content="Explore career opportunities at PVrajCMS Group. Grow with our business divisions in technology, fintech, education, healthcare and commerce.">
-
 <style>
-:root {
-    --navy: #061b38;
-    --navy2: #0b315b;
-    --gold: #ffb900;
-    --white: #ffffff;
-    --light: #f3f6fb;
-    --text: #172b46;
-    --muted: #66758a;
-}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#06172f;color:#eaf2fc}a{text-decoration:none}
+/* APPROVED PVRAJCMS GROUP HEADER */
+.pp-sticky-header{position:sticky;top:0;z-index:1000;background:#06172f}.pp-topbar{min-height:30px;padding:5px 3.2%;background:#020d20;color:#f4f7fb;display:flex;justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:10px;font-weight:600}.pp-header{min-height:64px;padding:7px 3.2%;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(105deg,#071a36,#0b2345);border-bottom:3px solid #00c9e8}.pp-logo{display:flex;align-items:center;gap:11px;flex:0 0 auto;min-width:250px}.pp-logo img{width:58px;height:58px;object-fit:contain;display:block}.pp-brand-copy{display:flex;flex-direction:column;line-height:1.1}.pp-brand-copy strong{font-size:21px;font-weight:800;letter-spacing:-.5px;color:#fff;white-space:nowrap}.brand-cms{color:#24c8e8}.brand-group{color:#f5bd32}.pp-brand-copy small{margin-top:5px;color:#f5cf62;font-size:9px;font-weight:800;letter-spacing:1.1px;white-space:nowrap}.pp-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.45vw,22px);margin-left:auto}.pp-nav a{color:#f2f6fc;font-size:12px;font-weight:700;white-space:nowrap;transition:color .2s}.pp-nav a:hover,.pp-nav a.active{color:#f5bd32}.pp-contact-btn{padding:11px 19px;border-radius:25px;background:linear-gradient(110deg,#ffe17c,#ffb900);color:#10213a;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(245,189,50,.15)}.pp-menu-btn{display:none;border:1px solid rgba(255,255,255,.25);background:transparent;color:white;border-radius:6px;padding:6px 11px;font-size:22px;cursor:pointer;line-height:1}
+/* CAREERS HERO — SAME APPROVED BUILDING IMAGE */
+.career-hero{position:relative;min-height:470px;padding:70px 8%;display:flex;align-items:center;overflow:hidden;background-color:#06172f;background-image:linear-gradient(90deg,rgba(4,17,39,.97) 0%,rgba(5,25,53,.86) 43%,rgba(5,25,53,.28) 100%),url("images/hero-building.jpg");background-size:100% 100%;background-position:center;background-repeat:no-repeat;color:#fff;animation:buildingBreath 26s ease-in-out infinite alternate}.career-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 72% 28%,rgba(41,205,255,.18) 0 1px,transparent 2px),radial-gradient(circle at 84% 52%,rgba(41,205,255,.16) 0 1px,transparent 2px),linear-gradient(120deg,transparent 35%,rgba(39,190,255,.08) 49%,transparent 62%);background-size:110px 110px,145px 145px,220% 100%;mix-blend-mode:screen;opacity:.65;animation:networkDrift 18s linear infinite}.career-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(108deg,transparent 42%,rgba(52,204,255,.10) 49%,rgba(245,189,50,.07) 51%,transparent 58%);transform:translateX(-100%);animation:lightSweep 11s ease-in-out infinite}.career-hero-content{position:relative;z-index:2;max-width:690px}.career-eyebrow{color:#f5bd32;font-size:12px;font-weight:800;letter-spacing:3px}.career-hero h1{font-size:clamp(35px,4.6vw,55px);line-height:1.12;margin:16px 0}.career-hero h1 span{color:#f5bd32}.career-hero p{max-width:590px;color:#d7e3f1;font-size:15px;line-height:1.75;margin:0}.career-btn{display:inline-block;margin-top:22px;padding:13px 23px;border-radius:5px;background:linear-gradient(110deg,#ffdc6c,#f5b51f);color:#12233c;font-size:13px;font-weight:800;box-shadow:0 7px 20px rgba(245,189,50,.16)}@keyframes buildingBreath{0%{background-size:100% 100%;background-position:center center}100%{background-size:105% 105%;background-position:52% 48%}}@keyframes networkDrift{from{background-position:0 0,0 0,0 0}to{background-position:110px 55px,-145px 72px,220% 0}}@keyframes lightSweep{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* PVRAJCMS NEWS TICKER — BELOW HERO */
+.career-news{height:35px;display:flex;align-items:center;overflow:hidden;background:#06172f;border-bottom:2px solid #e9b72e;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.career-news-label{height:100%;flex:0 0 auto;display:flex;align-items:center;padding:0 15px;background:#f5bd32;color:#06172f;font-size:10px;font-weight:900;letter-spacing:1px;z-index:2;white-space:nowrap}
+.career-news-window{flex:1;min-width:0;overflow:hidden}
+.career-news-track{display:flex;align-items:center;width:max-content;gap:32px;white-space:nowrap;animation:careerNewsMove 32s linear infinite;color:#f2f6fc;font-size:11px;font-weight:700}
+.career-news-track span{display:inline-block}
+.career-news-track .news-career{color:#58d9f2}
+.career-news-track .news-partner{color:#f5c344}
+.career-news-track .news-dot{color:#00c9e8}
+.career-news-track:hover{animation-play-state:paused}
+@keyframes careerNewsMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-html { scroll-behavior: smooth; }
+/* CAREER CONTENT */
+.career-section{padding:62px 6%;background:radial-gradient(circle at 15% 0%,#12345b 0%,#091f3c 42%,#06172f 100%);position:relative;overflow:hidden}.career-wrap{max-width:1120px;margin:auto}.career-heading{text-align:center;max-width:760px;margin:0 auto 34px}.career-heading span{color:#f5c344;font-size:11px;font-weight:800;letter-spacing:2.5px}.career-heading h2{color:#fff;font-size:clamp(26px,3vw,35px);margin:10px 0}.career-heading p{color:#bdcde0;font-size:14px;line-height:1.75;margin:0}.career-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.career-card{position:relative;padding:24px 21px;border-radius:13px;background:linear-gradient(145deg,rgba(22,58,94,.94),rgba(7,27,53,.96));border:1px solid rgba(0,201,232,.32);box-shadow:0 10px 26px rgba(0,0,0,.16);transition:.25s;overflow:hidden}.career-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#00c9e8,#f5bd32)}.career-card:hover{transform:translateY(-5px);border-color:#00c9e8;box-shadow:0 14px 28px rgba(0,201,232,.12)}.career-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#ffe17c,#f5b51f);color:#071b38;font-size:21px;font-weight:800;margin-bottom:15px}.career-card h3{color:#fff;font-size:17px;margin:0 0 9px}.career-card p{color:#c2d2e5;font-size:13px;line-height:1.7;margin:0}.career-note{margin-top:26px;padding:22px 24px;border:1px solid rgba(245,189,50,.35);border-radius:12px;background:linear-gradient(120deg,rgba(35,55,79,.9),rgba(8,29,55,.94));display:flex;align-items:center;justify-content:space-between;gap:22px}.career-note h3{margin:0 0 7px;color:#fff;font-size:18px}.career-note p{margin:0;color:#c2d2e5;font-size:13px;line-height:1.65}.career-note a{flex:0 0 auto;padding:12px 17px;border-radius:5px;background:linear-gradient(110deg,#ffdc6c,#f5b51f);color:#10213a;font-size:12px;font-weight:800}.openings{padding:55px 6%;background:linear-gradient(135deg,#071a34,#0b294b 55%,#06172f);border-top:1px solid rgba(0,201,232,.2)}.opening-panel{max-width:900px;margin:auto;text-align:center;padding:32px 26px;border:1px solid rgba(0,201,232,.35);border-radius:14px;background:linear-gradient(145deg,rgba(20,54,88,.92),rgba(8,29,55,.98));box-shadow:0 12px 30px rgba(0,0,0,.18)}.opening-status{display:inline-block;padding:7px 12px;border-radius:20px;background:rgba(245,189,50,.12);border:1px solid rgba(245,189,50,.35);color:#ffdc78;font-size:10px;font-weight:800;letter-spacing:.8px}.opening-panel h2{margin:14px 0 10px;color:#fff;font-size:clamp(23px,3vw,30px)}.opening-panel p{max-width:650px;margin:0 auto;color:#c2d2e5;font-size:13px;line-height:1.8}.opening-panel a{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:5px;background:linear-gradient(110deg,#ffdc6c,#f5b51f);color:#10213a;font-size:12px;font-weight:800}
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
-    background: var(--white);
-    line-height: 1.6;
-}
-
-a { text-decoration: none; }
-
-/* TOP BAR */
-.topbar {
-    background: #03142c;
-    color: white;
-    padding: 7px 4%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 11px;
-    flex-wrap: wrap;
-}
-
-.topbar a { color: white; }
-
-/* HEADER */
-header {
-    background: white;
-    border-bottom: 2px solid var(--gold);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.navbar {
-    min-height: 64px;
-    padding: 8px 3.5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.logo img {
-    width: 165px;
-    max-height: 52px;
-    object-fit: contain;
-    display: block;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.nav-links a {
-    color: #101b2d;
-    font-size: 13px;
-    font-weight: 600;
-    transition: .3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #d99500;
-}
-
-.nav-links a.active {
-    border-bottom: 2px solid var(--gold);
-    padding-bottom: 7px;
-}
-
-.nav-btn {
-    background: linear-gradient(135deg, #ffdb69, #ffad00);
-    color: #071b37;
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.menu-toggle {
-    display: none;
-    background: var(--navy);
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    font-size: 22px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-/* HERO */
-.hero {
-    min-height: 390px;
-    padding: 85px 8%;
-    color: white;
-    background:
-    radial-gradient(circle at 85% 20%, rgba(42,110,170,.45), transparent 35%),
-    linear-gradient(115deg, #03152f, #0c3a69);
-    border-bottom: 3px solid var(--gold);
-    display: flex;
-    align-items: center;
-}
-
-.hero-content { max-width: 750px; }
-
-.eyebrow {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 2px;
-    font-weight: bold;
-    text-transform: uppercase;
-    margin-bottom: 17px;
-}
-
-.hero h1 {
-    font-size: clamp(38px, 5vw, 58px);
-    line-height: 1.12;
-    margin-bottom: 22px;
-}
-
-.hero h1 span { color: var(--gold); }
-
-.hero p {
-    font-size: 16px;
-    color: #e0e9f5;
-    max-width: 650px;
-    margin-bottom: 28px;
-}
-
-.gold-btn {
-    display: inline-block;
-    padding: 13px 25px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #ffdc71, #ffae00);
-    color: #071b37;
-    font-size: 13px;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.gold-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px #0003;
-}
-
-/* SECTION COMMON */
-.section {
-    padding: 75px 7%;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 42px;
-}
-
-.section-heading .eyebrow { color: #c58b00; }
-
-.section-heading h2 {
-    font-size: 34px;
-    color: var(--navy);
-    margin-bottom: 12px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 15px;
-}
-
-/* WHY US */
-.why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.why-card {
-    background: white;
-    padding: 28px;
-    border: 1px solid #e5eaf1;
-    border-radius: 12px;
-    box-shadow: 0 5px 22px #0b25400a;
-    transition: .3s;
-}
-
-.why-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--gold);
-    box-shadow: 0 12px 28px #0b254015;
-}
-
-.icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    background: #fff5d9;
-    color: #a36d00;
-    border-radius: 10px;
-    font-size: 23px;
-    margin-bottom: 18px;
-}
-
-.why-card h3 {
-    color: var(--navy);
-    font-size: 18px;
-    margin-bottom: 10px;
-}
-
-.why-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* BUSINESS DIVISIONS */
-.divisions {
-    background: var(--light);
-}
-
-.division-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
-}
-
-.division-card {
-    background: white;
-    padding: 24px 15px;
-    border-radius: 10px;
-    text-align: center;
-    border-bottom: 3px solid var(--gold);
-    box-shadow: 0 4px 15px #00000008;
-}
-
-.division-card h3 {
-    color: var(--navy);
-    font-size: 15px;
-    margin-bottom: 8px;
-}
-
-.division-card p {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* OPPORTUNITIES */
-.opportunity-box {
-    max-width: 900px;
-    margin: auto;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 8px 28px #0000000b;
-}
-
-.opportunity-title {
-    background: var(--navy);
-    color: white;
-    padding: 22px 28px;
-    font-size: 19px;
-    font-weight: bold;
-}
-
-.opportunity-row {
-    padding: 20px 28px;
-    border-bottom: 1px solid #e9edf2;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
-
-.opportunity-row:last-child { border-bottom: none; }
-
-.opportunity-row h3 {
-    color: var(--navy);
-    font-size: 16px;
-}
-
-.opportunity-row p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-top: 4px;
-}
-
-.opportunity-row span {
-    color: #9a6b00;
-    background: #fff5d9;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-/* APPLY */
-.apply-section {
-    background: linear-gradient(115deg, #03152f, #0d3a68);
-    text-align: center;
-    color: white;
-    padding: 70px 7%;
-    border-top: 3px solid var(--gold);
-}
-
-.apply-section h2 {
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-.apply-section p {
-    color: #d8e4f1;
-    margin-bottom: 25px;
-}
+/* PARTNER WITH US */
+.partner-section{position:relative;overflow:hidden;padding:68px 6%;background:radial-gradient(circle at 82% 20%,rgba(0,201,232,.13),transparent 30%),linear-gradient(120deg,#06172f,#0c2b50 58%,#071a34);border-top:1px solid rgba(0,201,232,.22);border-bottom:1px solid rgba(245,189,50,.2)}.partner-wrap{max-width:1120px;margin:auto}.partner-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:clamp(26px,4vw,48px);border:1px solid rgba(0,201,232,.42);border-radius:18px;background:linear-gradient(130deg,rgba(14,45,78,.96),rgba(5,22,45,.98));box-shadow:0 18px 42px rgba(0,0,0,.24)}.partner-panel:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#00c9e8,#f5bd32)}.partner-copy,.partner-side{position:relative;z-index:1}.partner-kicker{display:inline-block;color:#f5c344;font-size:11px;font-weight:800;letter-spacing:2.4px}.partner-copy h2{margin:12px 0;color:#fff;font-size:clamp(27px,3.4vw,40px);line-height:1.16}.partner-copy h2 span{color:#f5bd32}.partner-copy p{max-width:620px;margin:0;color:#c6d5e7;font-size:14px;line-height:1.8}.partner-tags{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 0}.partner-tags span{padding:8px 11px;border:1px solid rgba(0,201,232,.3);border-radius:20px;background:rgba(0,201,232,.07);color:#dceaf8;font-size:11px;font-weight:700}.partner-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.partner-primary,.partner-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 17px;border-radius:6px;font-size:12px;font-weight:800}.partner-primary{background:linear-gradient(110deg,#ffdf75,#f5b51f);color:#10213a}.partner-secondary{border:1px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.04)}.partner-side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.partner-type{min-height:104px;padding:17px 14px;border-radius:12px;border:1px solid rgba(0,201,232,.28);background:linear-gradient(145deg,rgba(19,61,96,.9),rgba(7,27,53,.94));display:flex;flex-direction:column;justify-content:center;gap:8px}.partner-type b{color:#f5c344;font-size:13px}.partner-type span{color:#c4d4e6;font-size:11px;line-height:1.5}.partner-footnote{margin:16px 0 0;color:#8fa6bf;font-size:10px;line-height:1.6}@media(max-width:760px){.partner-section{padding:42px 5%}.partner-panel{grid-template-columns:1fr;gap:22px;padding:25px 20px}.partner-copy h2{font-size:29px}.partner-copy p{font-size:13px}.partner-side{gap:9px}.partner-type{min-height:90px;padding:13px 11px}.partner-actions a{flex:1 1 100%}}
 
 /* FOOTER */
-footer {
-    background: #03142c;
-    color: #d3dce8;
-    padding: 48px 7% 18px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 35px;
-    margin-bottom: 30px;
-}
-
-.footer-logo {
-    width: 165px;
-    background: white;
-    padding: 5px;
-    border-radius: 5px;
-    margin-bottom: 15px;
-}
-
-footer h3 {
-    color: var(--gold);
-    font-size: 16px;
-    margin-bottom: 15px;
-}
-
-footer p, footer a {
-    color: #c5d0df;
-    font-size: 13px;
-}
-
-footer a {
-    display: block;
-    margin-bottom: 9px;
-}
-
-footer a:hover { color: var(--gold); }
-
-.footer-bottom {
-    border-top: 1px solid #ffffff25;
-    text-align: center;
-    padding-top: 18px;
-    font-size: 12px;
-    color: #9baabd;
-}
-
-/* MOBILE */
-@media (max-width: 950px) {
-    .nav-links { gap: 12px; }
-    .nav-links a { font-size: 11px; }
-    .nav-btn { display: none; }
-    .division-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 700px) {
-    .topbar {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .navbar { min-height: 65px; }
-
-    .logo img { width: 145px; }
-
-    .menu-toggle { display: block; }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: white;
-        padding: 18px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 17px;
-        box-shadow: 0 8px 15px #0002;
-    }
-
-    .nav-links.show { display: flex; }
-
-    .nav-links a { font-size: 14px; }
-
-    .hero {
-        min-height: 340px;
-        padding: 65px 7%;
-    }
-
-    .hero p { font-size: 14px; }
-
-    .section { padding: 55px 6%; }
-
-    .section-heading h2,
-    .apply-section h2 { font-size: 27px; }
-
-    .why-grid { grid-template-columns: 1fr; }
-
-    .division-grid { grid-template-columns: 1fr 1fr; }
-
-    .opportunity-row {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 18px;
-    }
-
-    .footer-grid { grid-template-columns: 1fr; gap: 25px; }
-}
+.pp-footer{background:#041329;color:white;padding:42px 7% 18px}.pp-footer-content{max-width:1150px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:55px;align-items:start}.pp-footer-brand{max-width:360px}.pp-footer-logo{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;background:white;border-radius:5px;margin-bottom:13px}.pp-footer-logo img{display:block;width:190px;max-height:55px;object-fit:contain}.pp-footer-tagline{color:#f5c344!important;font-size:13px!important;font-weight:700;margin:0 0 8px!important}.pp-footer-description{max-width:330px;color:#b7c5d6;font-size:13px;line-height:1.8;margin:0}.pp-footer-column{padding-top:4px}.pp-footer-column h3{color:#f5c344;font-size:15px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(245,195,68,.25)}.pp-footer-column a{display:block;width:fit-content;margin:0 0 11px;color:#c4d0df;font-size:12px;line-height:1.5}.pp-footer-column a:hover{color:#f5c344;padding-left:4px}.pp-footer-bottom{max-width:1150px;margin:30px auto 0;padding-top:16px;border-top:1px solid #263951;color:#aebdd0;text-align:center;font-size:11px}
+/* RESPONSIVE */
+@media(max-width:1050px){.pp-header{gap:12px;padding-left:2.5%;padding-right:2.5%}.pp-logo{min-width:220px;gap:8px}.pp-logo img{width:52px;height:52px}.pp-brand-copy strong{font-size:18px}.pp-brand-copy small{font-size:8px}.pp-nav{gap:10px}.pp-nav a{font-size:10px}.pp-contact-btn{padding:9px 13px;font-size:11px}.pp-footer-content{gap:35px}}
+@media(max-width:760px){.career-news{height:32px}.career-news-label{font-size:9px;padding:0 9px}.career-news-track{font-size:10px;gap:20px;animation-duration:28s}.pp-topbar{justify-content:center;text-align:center;font-size:9px;padding:5px 8px;gap:4px 12px}.pp-header{min-height:68px;padding:5px 4%;flex-wrap:wrap;gap:8px}.pp-logo{min-width:0;gap:8px}.pp-logo img{width:48px;height:48px}.pp-brand-copy strong{font-size:17px}.pp-brand-copy small{font-size:7px;letter-spacing:.7px}.pp-menu-btn{display:block;margin-left:auto}.pp-contact-btn{display:none}.pp-nav{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:5px 0 8px}.pp-nav.show{display:flex}.pp-nav a{width:100%;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px}.career-hero{min-height:400px;padding:48px 7%;background-size:auto 100%;background-position:66% center}.career-hero h1{font-size:clamp(30px,7.5vw,40px)}.career-hero p{font-size:13px;line-height:1.65}.career-section{padding:42px 5%}.career-grid{grid-template-columns:1fr;gap:13px}.career-card{padding:20px}.career-note{align-items:flex-start;flex-direction:column;padding:20px}.career-note a{width:100%;text-align:center}.openings{padding:42px 5%}.opening-panel{padding:26px 19px}.pp-footer{padding:35px 7% 17px}.pp-footer-content{grid-template-columns:1fr;gap:25px;text-align:center}.pp-footer-brand{max-width:100%;margin:0 auto}.pp-footer-logo{margin-bottom:12px}.pp-footer-description{max-width:340px;margin:0 auto}.pp-footer-column{width:100%;padding-top:0}.pp-footer-column h3{margin-bottom:13px}.pp-footer-column a{width:100%;margin:0 0 11px}.pp-footer-bottom{margin-top:23px;line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.career-news-track{animation:none}.career-hero,.career-hero:before,.career-hero:after{animation:none}.career-card{transition:none}}
 </style>
 </head>
-
 <body>
-
-<!-- TOP BAR -->
-<div class="topbar">
-    <span>✉ info@pvrajcms.com</span>
-    <span>☎ +91-8881022123</span>
-    <span>📍 Lucknow, Uttar Pradesh, India</span>
-    <span>Follow Us : YouTube | Facebook | LinkedIn</span>
+<div class="pp-sticky-header">
+ <div class="pp-topbar"><span>✉ info@pvrajcms.com</span><span>☎ +91-8881022123</span><span>📍 India</span><span>Follow Us : YouTube | Facebook | LinkedIn</span></div>
+ <header class="pp-header">
+  <a href="index.html" class="pp-logo" aria-label="PVrajCMS Group Home"><img src="images/pvrajcms-horizontal-logo.png" alt="PVrajCMS Group Logo"><span class="pp-brand-copy"><strong><span>PVraj</span><span class="brand-cms">CMS</span> <span class="brand-group">GROUP</span></strong><small>FAMILY UNITED – CMS POWERED</small></span></a>
+  <nav class="pp-nav" id="ppNavigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="businesses.html">Our Businesses</a><a href="products.html">Products & Projects</a><a href="careers.html" class="active">Careers</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a></nav>
+  <a href="contact.html" class="pp-contact-btn">Get in Touch →</a><button class="pp-menu-btn" onclick="togglePPMenu()" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+ </header>
 </div>
+<main>
+ <section class="career-hero">
+  <div class="career-hero-content"><span class="career-eyebrow">PVRAJCMS GROUP · CAREERS</span><h1>Build Your Future.<br><span>Grow With Us.</span></h1><p>Be part of a group bringing together technology, financial innovation, education, healthcare and digital commerce. Explore ways to learn, contribute and grow with PVrajCMS Group.</p><a class="career-btn" href="#opportunities">Explore Opportunities →</a></div>
+ </section>
+ <div class="career-news" aria-label="PVrajCMS Group updates">
+  <div class="career-news-label">PVRAJCMS UPDATES</div>
+  <div class="career-news-window">
+   <div class="career-news-track">
+    <span class="news-career">CAREERS · Web Developer – Future Hiring Opportunity</span><span class="news-dot">◆</span>
+    <span class="news-partner">PARTNERSHIP · Become a PVrajCMS Group Partner</span><span class="news-dot">◆</span>
+    <span class="news-career">CAREERS · Web Developer – Future Hiring Opportunity</span><span class="news-dot">◆</span>
+    <span class="news-partner">PARTNERSHIP · Become a PVrajCMS Group Partner</span><span class="news-dot">◆</span>
+   </div>
+  </div>
+ </div>
+ <section class="career-section" id="opportunities">
+  <div class="career-wrap"><div class="career-heading"><span>GROW WITH PVRAJCMS GROUP</span><h2>Find Your Place. Make an Impact.</h2><p>We welcome curious minds, responsible contributors and people who are ready to learn, solve problems and build meaningful solutions.</p></div>
+   <div class="career-grid">
+    <article class="career-card"><div class="career-icon">✦</div><h3>Technology & Software</h3><p>Explore opportunities related to web development, software solutions, IT support, automation and emerging technologies.</p></article>
+    <article class="career-card"><div class="career-icon">↗</div><h3>Finance & FinTech</h3><p>Contribute to finance-focused products, digital tools, research, operations and technology-led financial solutions.</p></article>
+    <article class="career-card"><div class="career-icon">▤</div><h3>Education & Learning</h3><p>Support digital learning platforms, online examination initiatives, educational content and learner-focused services.</p></article>
+    <article class="career-card"><div class="career-icon">✚</div><h3>Health & Wellness</h3><p>Explore future opportunities around healthcare services, wellness initiatives and health technology projects.</p></article>
+    <article class="career-card"><div class="career-icon">▣</div><h3>Digital Commerce</h3><p>Be part of e-commerce, customer experience, digital operations and everyday shopping solutions.</p></article>
+    <article class="career-card"><div class="career-icon">◎</div><h3>Internships & Learning</h3><p>Build practical experience, strengthen your skills and learn through guided projects when internship opportunities are available.</p></article>
+   </div>
+   <div class="career-note"><div><h3>Want to work with PVrajCMS Group?</h3><p>Share your area of interest and a short introduction. Our team can review your message when suitable opportunities arise.</p></div><a href="mailto:info@pvrajcms.com?subject=Career%20Enquiry%20-%20PVrajCMS%20Group">Send Your Interest →</a></div>
+  </div>
+ </section>
 
-<!-- HEADER -->
-<header>
-<nav class="navbar">
-
-    <a href="index.html" class="logo">
-        <img src="images/pvrajcms-horizontal-logo.png"
-             alt="PVrajCMS Group Logo">
-    </a>
-
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="Open navigation" aria-expanded="false">
-        ☰
-    </button>
-
-    <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="businesses.html">Our Businesses</a>
-        <a href="products.html">Products &amp; Projects</a>
-        <a href="careers.html" class="active">Careers</a>
-        <a href="blog.html">Blog</a>
-        <a href="contact.html">Contact Us</a>
+ <section class="partner-section" id="become-a-partner">
+  <div class="partner-wrap">
+   <div class="partner-panel">
+    <div class="partner-copy">
+     <span class="partner-kicker">GROW TOGETHER · BUILD THE FUTURE</span>
+     <h2>Become a <span>PVrajCMS Partner.</span></h2>
+     <p>Partner with PVrajCMS Group to explore meaningful business opportunities, collaborate on ideas and build solutions together. We welcome genuine collaboration across our group divisions.</p>
+     <div class="partner-tags"><span>Business Collaboration</span><span>Technology Alliances</span><span>Growth Opportunities</span></div>
+     <div class="partner-actions"><a class="partner-primary" href="mailto:info@pvrajcms.com?subject=Partnership%20Enquiry%20-%20PVrajCMS%20Group">Become Our Partner →</a><a class="partner-secondary" href="contact.html">Contact Our Team</a></div>
+     <p class="partner-footnote">Partnership enquiries are reviewed individually. Sending an enquiry does not guarantee approval, a commercial agreement or a business opportunity.</p>
     </div>
-
-    <a href="contact.html" class="nav-btn">Get in Touch →</a>
-
-</nav>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-    <div class="hero-content">
-        <div class="eyebrow">CAREERS AT PVRAJCMS GROUP</div>
-
-        <h1>Build Your Future.<br>
-            <span>Grow With Us.</span>
-        </h1>
-
-        <p>
-            Be part of a growing business group working across technology,
-            finance, education, healthcare and commerce. Explore opportunities
-            to learn, contribute and grow with PVrajCMS Group.
-        </p>
-
-        <a href="#opportunities" class="gold-btn">
-            Explore Opportunities →
-        </a>
+    <div class="partner-side" aria-label="Partnership areas">
+     <div class="partner-type"><b>01 · Business Partners</b><span>Explore business collaboration and growth.</span></div>
+     <div class="partner-type"><b>02 · Technology Partners</b><span>Work together on digital and IT solutions.</span></div>
+     <div class="partner-type"><b>03 · Education Partners</b><span>Support learning and education initiatives.</span></div>
+     <div class="partner-type"><b>04 · Marketing Partners</b><span>Build outreach and customer connections.</span></div>
     </div>
-</section>
-
-<!-- WHY JOIN US -->
-<section class="section">
-    <div class="section-heading">
-        <div class="eyebrow">YOUR NEXT CHAPTER</div>
-        <h2>Why Build Your Career With Us?</h2>
-        <p>
-            We believe in ideas, dedication and people who want to make
-            a meaningful contribution.
-        </p>
-    </div>
-
-    <div class="why-grid">
-
-        <div class="why-card">
-            <div class="icon">✦</div>
-            <h3>Growth & Learning</h3>
-            <p>
-                Opportunities to develop your knowledge, skills
-                and professional experience.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">◎</div>
-            <h3>Multiple Business Fields</h3>
-            <p>
-                Explore work across technology, fintech, education,
-                healthcare and commerce.
-            </p>
-        </div>
-
-        <div class="why-card">
-            <div class="icon">↗</div>
-            <h3>Ideas & Innovation</h3>
-            <p>
-                Bring your ideas, take responsibility and contribute
-                to new projects and solutions.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<!-- DIVISIONS -->
-<section class="section divisions">
-    <div class="section-heading">
-        <div class="eyebrow">EXPLORE OUR BUSINESS AREAS</div>
-        <h2>Find Your Area of Interest</h2>
-        <p>
-            Discover the different business divisions of PVrajCMS Group.
-        </p>
-    </div>
-
-    <div class="division-grid">
-
-        <div class="division-card">
-            <h3>CMS Soft &amp; Tech</h3>
-            <p>Software, Websites, IT Solutions &amp; Automation</p>
-        </div>
-
-        <div class="division-card">
-            <h3>CMS FinTech</h3>
-            <p>Financial Technology &amp; Digital Solutions</p>
-        </div>
-
-        <div class="division-card">
-            <h3>PV Education</h3>
-            <p>Education &amp; Learning Initiatives</p>
-        </div>
-
-        <div class="division-card">
-            <h3>PV Health Care</h3>
-            <p>Healthcare &amp; Wellness Initiatives</p>
-        </div>
-
-        <div class="division-card">
-            <h3>PV Mart</h3>
-            <p>Commerce &amp; Business Opportunities</p>
-        </div>
-
-    </div>
-</section>
-
-<!-- OPPORTUNITIES -->
-<section class="section" id="opportunities">
-
-    <div class="section-heading">
-        <div class="eyebrow">CAREER OPPORTUNITIES</div>
-        <h2>Explore Your Possibilities</h2>
-        <p>
-            Interested in working with us? Share your profile and
-            area of interest with our team.
-        </p>
-    </div>
-
-    <div class="opportunity-box">
-
-        <div class="opportunity-title">
-            Areas We Welcome Applications For
-        </div>
-
-        <div class="opportunity-row">
-            <div>
-                <h3>Web Development &amp; IT</h3>
-                <p>Websites, software development and technical support.</p>
-            </div>
-            <span>Technology</span>
-        </div>
-
-        <div class="opportunity-row">
-            <div>
-                <h3>Digital Marketing &amp; Business</h3>
-                <p>Digital communication, marketing and business development.</p>
-            </div>
-            <span>Business</span>
-        </div>
-
-        <div class="opportunity-row">
-            <div>
-                <h3>Education &amp; Content</h3>
-                <p>Learning support, educational content and coordination.</p>
-            </div>
-            <span>Education</span>
-        </div>
-
-        <div class="opportunity-row">
-            <div>
-                <h3>Operations &amp; Administration</h3>
-                <p>Business operations, coordination and administration.</p>
-            </div>
-            <span>Operations</span>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- APPLY -->
-<section class="apply-section">
-    <div class="eyebrow">LET'S CONNECT</div>
-    <h2>Ready to Take the Next Step?</h2>
-    <p>
-        Send us your resume along with your area of interest.
-        We would be happy to hear from you.
-    </p>
-
-    <a class="gold-btn"
-       href="mailto:pvrajcmsgroup@gmail.com?subject=Career%20Enquiry%20-%20PVrajCMS%20Group">
-        Send Your Resume →
-    </a>
-</section>
-
-<!-- FOOTER -->
-<footer>
-
-    <div class="footer-grid">
-
-        <div>
-            <img class="footer-logo"
-                 src="images/pvrajcms-horizontal-logo.png"
-                 alt="PVrajCMS Group">
-
-            <p>
-                PVrajCMS Group is focused on building business
-                opportunities through technology, innovation
-                and diversified initiatives.
-            </p>
-        </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="businesses.html">Our Businesses</a>
-            <a href="products.html">Products &amp; Projects</a>
-            <a href="careers.html">Careers</a>
-        </div>
-
-        <div>
-            <h3>Contact Information</h3>
-            <a href="mailto:pvrajcmsgroup@gmail.com">
-                pvrajcmsgroup@gmail.com
-            </a>
-            <p>+91-8881022123</p>
-            <p>Lucknow, Uttar Pradesh, India</p>
-            <a href="contact.html">Contact Us →</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        © 2026 PVrajCMS Group. All Rights Reserved.
-        <br>
-        A UNIT OF PVRAJCMS GROUP
-    </div>
-
-</footer>
-
-<script>
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function () {
-    const isOpen = navLinks.classList.toggle("show");
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-navLinks.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-        navLinks.classList.remove("show");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.textContent = "☰";
-    });
-});
-</script>
-
+   </div>
+  </div>
+ </section>
+ <section class="openings"><div class="opening-panel"><span class="opening-status">CAREER UPDATES</span><h2>Current Openings</h2><p>There are no verified job openings listed on this page at the moment. Please check back for future updates. You may also send your career interest by email; submitting an enquiry does not guarantee a vacancy or selection.</p><a href="mailto:info@pvrajcms.com?subject=Career%20Enquiry%20-%20PVrajCMS%20Group">Contact Our Team →</a></div></section>
+</main>
+<footer class="pp-footer"><div class="pp-footer-content"><div class="pp-footer-brand"><a href="index.html" class="pp-footer-logo"><img src="images/pvrajcms-horizontal-logo.png" alt="PVrajCMS Group Logo"></a><p class="pp-footer-tagline">Family United • CMS Powered</p><p class="pp-footer-description">Building businesses, developing technology and creating opportunities.</p></div><div class="pp-footer-column"><h3>Quick Links</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="businesses.html">Our Businesses</a><a href="products.html">Products & Projects</a><a href="careers.html">Careers</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a></div><div class="pp-footer-column"><h3>Our Divisions</h3><a href="businesses.html">CMS Soft & Tech</a><a href="businesses.html">CMS FinTech</a><a href="businesses.html">PV Education</a><a href="businesses.html">PV Health Care</a><a href="businesses.html">PV Mart</a></div></div><div class="pp-footer-bottom">© 2026 PVrajCMS Group. All Rights Reserved.</div></footer>
+<script>function togglePPMenu(){const nav=document.getElementById('ppNavigation');const button=document.querySelector('.pp-menu-btn');const isOpen=nav.classList.toggle('show');button.setAttribute('aria-expanded',String(isOpen));button.textContent=isOpen?'✕':'☰';}</script>
 </body>
 </html>
