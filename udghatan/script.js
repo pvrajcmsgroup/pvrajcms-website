@@ -26,6 +26,7 @@ const backgroundMusic = document.getElementById("backgroundMusic");
 let ceremonyStarted = false;
 let sceneTimer = null;
 let musicURL = null;
+let effectTimers = [];
 
 /* ==========================================
    SCENE TIMINGS
@@ -50,27 +51,20 @@ console.log(
   "seconds"
 );
 
-
 /* ==========================================
    BACKGROUND MUSIC
 ========================================== */
 
 if (musicUpload && backgroundMusic) {
-
   musicUpload.addEventListener("change", function () {
-
     const file = this.files[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("audio/")) {
-
       alert("कृपया MP3 या WAV Audio File चुनें।");
-
       this.value = "";
-
       return;
-
     }
 
     if (musicURL) {
@@ -78,90 +72,58 @@ if (musicUpload && backgroundMusic) {
     }
 
     musicURL = URL.createObjectURL(file);
-
     backgroundMusic.src = musicURL;
-
     backgroundMusic.loop = true;
-
     backgroundMusic.load();
 
     console.log("Background music selected:", file.name);
-
     alert("Background Music सफलतापूर्वक चुन लिया गया है।");
-
   });
-
 }
-
 
 async function playMusic() {
-
-  if (!backgroundMusic || !backgroundMusic.src) {
-    return;
-  }
+  if (!backgroundMusic || !backgroundMusic.src) return;
 
   try {
-
     await backgroundMusic.play();
-
   } catch (error) {
-
-    console.warn(
-      "Music playback could not start:",
-      error
-    );
-
+    console.warn("Music playback could not start:", error);
   }
-
 }
-
 
 /* ==========================================
    SCENE MANAGEMENT
 ========================================== */
 
 function clearSceneTimer() {
-
   if (sceneTimer !== null) {
-
     clearTimeout(sceneTimer);
-
     sceneTimer = null;
-
   }
-
 }
 
+function clearEffectTimers() {
+  effectTimers.forEach(timer => clearTimeout(timer));
+  effectTimers = [];
+}
 
 function hideAllScenes() {
-
   if (welcomeScreen) {
     welcomeScreen.hidden = true;
   }
 
   Object.values(scenes).forEach(scene => {
-
-    if (scene) {
-      scene.hidden = true;
-    }
-
+    if (scene) scene.hidden = true;
   });
-
 }
 
-
 function showScene(scene) {
-
   if (!scene) {
-
     console.error("Scene element not found.");
-
     return false;
-
   }
 
   clearSceneTimer();
-
   hideAllScenes();
 
   scene.hidden = false;
@@ -172,49 +134,37 @@ function showScene(scene) {
   });
 
   return true;
-
 }
 
-
 function scheduleNext(callback, seconds) {
-
   clearSceneTimer();
 
   sceneTimer = setTimeout(() => {
-
     sceneTimer = null;
-
     callback();
-
   }, seconds * 1000);
-
 }
 
-
 /* ==========================================
-   SCENE 1 - WELCOME
+   SCENE 1 - WELCOME / HAVAN
 ========================================== */
 
 function startWelcomeScene() {
-
   if (!showScene(scenes.welcome)) return;
 
-  console.log("Scene 1: Welcome");
+  console.log("Scene 1: Welcome and Havan");
 
   scheduleNext(
     startFamilyScene,
     timings.welcome
   );
-
 }
-
 
 /* ==========================================
    SCENE 2 - FAMILY ARRIVAL
 ========================================== */
 
 function startFamilyScene() {
-
   if (!showScene(scenes.family)) return;
 
   console.log("Scene 2: Family Arrival");
@@ -224,48 +174,40 @@ function startFamilyScene() {
   );
 
   cards.forEach(card => {
-
     card.style.animation = "none";
-
     void card.offsetWidth;
-
     card.style.animation = "";
-
   });
 
   scheduleNext(
     startRemembranceScene,
     timings.family
   );
-
 }
 
-
 /* ==========================================
-   SCENE 3 - FAMILY REMEMBRANCE
+   SCENE 3 - SEVEN FAMILY REMEMBRANCE PHOTOS
+
+   GitHub folder:
+   udghatan/assets/
+
+   Confirmed image names:
+   demo-female-01.jpg
+   demo-female-02.jpg
+   demo-male-01.jpg to demo-male-05.jpg
 ========================================== */
 
 const remembrancePortraits = [
-
-  "assets/family/demo-female-01.png",
-
-  "assets/family/demo-female-02.png",
-
-  "assets/family/demo-male-01.png",
-
-  "assets/family/demo-male-02.png",
-
-  "assets/family/demo-male-03.png",
-
-  "assets/family/demo-male-04.png",
-
-  "assets/family/demo-male-05.png"
-
+  "assets/demo-female-01.jpg",
+  "assets/demo-female-02.jpg",
+  "assets/demo-male-01.jpg",
+  "assets/demo-male-02.jpg",
+  "assets/demo-male-03.jpg",
+  "assets/demo-male-04.jpg",
+  "assets/demo-male-05.jpg"
 ];
 
-
 function playRemembranceSequence() {
-
   const stage = scenes.remembrance;
 
   const gallery = stage
@@ -277,70 +219,43 @@ function playRemembranceSequence() {
     : null;
 
   if (!gallery || !livingBlock) {
-
-    console.error(
-      "Scene 3 containers missing:",
-      {
-        galleryFound: !!gallery,
-        livingBlockFound: !!livingBlock
-      }
-    );
-
+    console.error("Remembrance containers missing.");
     return;
-
   }
 
+  clearEffectTimers();
+
   gallery.innerHTML = "";
-
   livingBlock.hidden = true;
-
-  livingBlock.classList.remove(
-    "living-family-reveal"
-  );
+  livingBlock.classList.remove("living-family-reveal");
 
   remembrancePortraits.forEach((src, index) => {
-
     const card = document.createElement("figure");
-
     card.className = "remembrance-person";
 
     const glow = document.createElement("div");
-
     glow.className = "remembrance-divine-glow";
 
     const rays = document.createElement("div");
-
     rays.className = "remembrance-light-rays";
 
     const img = document.createElement("img");
-
     img.className = "remembrance-person-photo";
-
     img.src = src;
-
-    img.alt =
-      "परिवार के दिवंगत सदस्य " + (index + 1);
-
+    img.alt = "परिवार के दिवंगत सदस्य " + (index + 1);
     img.loading = "eager";
 
     img.onerror = function () {
-
       console.error("PHOTO NOT FOUND:", img.src);
-
       card.classList.add("photo-error");
-
       img.alt = "फोटो नहीं मिली: " + src;
-
     };
 
     const petals = document.createElement("div");
-
     petals.className = "remembrance-petals";
 
     for (let i = 0; i < 12; i++) {
-
       const petal = document.createElement("span");
-
       petal.textContent = "🌸";
 
       petal.style.setProperty(
@@ -359,53 +274,38 @@ function playRemembranceSequence() {
       );
 
       petals.appendChild(petal);
-
     }
 
     card.appendChild(glow);
-
     card.appendChild(rays);
-
     card.appendChild(img);
-
     card.appendChild(petals);
 
     gallery.appendChild(card);
 
-    setTimeout(() => {
-
+    const revealTimer = setTimeout(() => {
       card.classList.add("portrait-visible");
-
     }, index * 1700 + 250);
 
+    effectTimers.push(revealTimer);
   });
 
-
-  setTimeout(() => {
-
+  const livingTimer = setTimeout(() => {
     livingBlock.hidden = false;
 
     requestAnimationFrame(() => {
-
-      livingBlock.classList.add(
-        "living-family-reveal"
-      );
-
+      livingBlock.classList.add("living-family-reveal");
     });
 
     console.log("Living family photo revealed.");
-
   }, 13500);
 
-  console.log(
-    "Scene 3: Seven remembrance photos started."
-  );
+  effectTimers.push(livingTimer);
 
+  console.log("Scene 3: Seven remembrance photos started.");
 }
 
-
 function startRemembranceScene() {
-
   if (!showScene(scenes.remembrance)) return;
 
   console.log("Scene 3: Family Remembrance");
@@ -416,28 +316,21 @@ function startRemembranceScene() {
     startRibbonScene,
     timings.remembrance
   );
-
 }
-
 
 /* ==========================================
    FLOWER PETAL EFFECT
 ========================================== */
 
 function createPetals() {
-
   const stage = scenes.ribbon;
-
   if (!stage) return;
 
   const oldLayer = stage.querySelector(".petal-layer");
 
-  if (oldLayer) {
-    oldLayer.remove();
-  }
+  if (oldLayer) oldLayer.remove();
 
   const layer = document.createElement("div");
-
   layer.className = "petal-layer";
 
   layer.style.cssText = `
@@ -460,15 +353,11 @@ function createPetals() {
   ];
 
   for (let i = 0; i < 90; i++) {
-
     const petal = document.createElement("span");
 
     const size = 8 + Math.random() * 13;
-
     const duration = 3.5 + Math.random() * 3.5;
-
     const delay = Math.random() * 2.5;
-
     const horizontal = -100 + Math.random() * 200;
 
     petal.style.cssText = `
@@ -486,30 +375,22 @@ function createPetals() {
     `;
 
     layer.appendChild(petal);
-
   }
-
 }
-
 
 /* ==========================================
    GOLDEN FIREWORKS
 ========================================== */
 
 function createFireworks() {
-
   const stage = scenes.ribbon;
-
   if (!stage) return;
 
   const oldLayer = stage.querySelector(".firework-layer");
 
-  if (oldLayer) {
-    oldLayer.remove();
-  }
+  if (oldLayer) oldLayer.remove();
 
   const layer = document.createElement("div");
-
   layer.className = "firework-layer";
 
   layer.style.cssText = `
@@ -523,7 +404,6 @@ function createFireworks() {
   stage.appendChild(layer);
 
   for (let i = 0; i < 18; i++) {
-
     const spark = document.createElement("span");
 
     spark.textContent = "✦";
@@ -539,40 +419,32 @@ function createFireworks() {
     `;
 
     layer.appendChild(spark);
-
   }
-
 }
-
 
 /* ==========================================
    SCENE 4 - GRAND INAUGURATION
 ========================================== */
 
 function startRibbonScene() {
-
   if (!showScene(scenes.ribbon)) return;
 
   console.log("Scene 4: Grand Inauguration Started");
 
   createPetals();
-
   createFireworks();
 
   scheduleNext(
     startServicesScene,
     timings.ribbon
   );
-
 }
-
 
 /* ==========================================
    SCENE 5 - SERVICES REVEAL
 ========================================== */
 
 function startServicesScene() {
-
   if (!showScene(scenes.services)) return;
 
   console.log("Scene 5: PVrajCMS Services Reveal");
@@ -582,29 +454,22 @@ function startServicesScene() {
   );
 
   cards.forEach(card => {
-
     card.style.animation = "none";
-
     void card.offsetWidth;
-
     card.style.animation = "";
-
   });
 
   scheduleNext(
     startFinalScene,
     timings.services
   );
-
 }
-
 
 /* ==========================================
    SCENE 6 - FINAL FAMILY MESSAGE
 ========================================== */
 
 function startFinalScene() {
-
   if (!showScene(scenes.final)) return;
 
   console.log("Scene 6: Final Family Message");
@@ -613,16 +478,13 @@ function startFinalScene() {
     startThankYouScene,
     timings.final
   );
-
 }
-
 
 /* ==========================================
    SCENE 7 - THANK YOU
 ========================================== */
 
 function startThankYouScene() {
-
   if (!showScene(scenes.thanks)) return;
 
   console.log("Scene 7: Thank You");
@@ -631,57 +493,37 @@ function startThankYouScene() {
     finishCeremony,
     timings.thanks
   );
-
 }
-
 
 function finishCeremony() {
-
   clearSceneTimer();
 
-  console.log(
-    "PVrajCMS Digital Inauguration Completed"
-  );
+  console.log("PVrajCMS Digital Inauguration Completed");
 
   console.log(
-    "Total duration: 450 seconds (7 minutes 30 seconds)"
+    "Total duration: " + totalCeremonySeconds + " seconds"
   );
-
 }
-
 
 /* ==========================================
    START CEREMONY
 ========================================== */
 
 if (startButton) {
+  startButton.addEventListener("click", async function () {
+    if (ceremonyStarted) return;
 
-  startButton.addEventListener(
-    "click",
-    async function () {
+    ceremonyStarted = true;
+    startButton.disabled = true;
+    startButton.textContent = "समारोह शुरू हो रहा है...";
 
-      if (ceremonyStarted) return;
+    await playMusic();
 
-      ceremonyStarted = true;
-
-      startButton.disabled = true;
-
-      startButton.textContent =
-        "समारोह शुरू हो रहा है...";
-
-      await playMusic();
-
-      startWelcomeScene();
-
-    }
-  );
-
+    startWelcomeScene();
+  });
 } else {
-
   console.error("Start Ceremony button not found.");
-
 }
-
 
 /* ==========================================
    DYNAMIC ANIMATION CSS
@@ -692,7 +534,6 @@ const animationStyle = document.createElement("style");
 animationStyle.textContent = `
 
 @keyframes pvPetalFall {
-
   0% {
     transform:translate3d(0,-30px,0) rotate(0deg);
     opacity:0;
@@ -706,11 +547,9 @@ animationStyle.textContent = `
     transform:translate3d(var(--petal-x),110vh,0) rotate(720deg);
     opacity:.15;
   }
-
 }
 
 @keyframes pvFirework {
-
   0%, 100% {
     opacity:0;
     transform:scale(.3) rotate(0deg);
@@ -720,7 +559,6 @@ animationStyle.textContent = `
     opacity:1;
     transform:scale(1.5) rotate(90deg);
   }
-
 }
 
 .ribbon-left,
@@ -733,41 +571,36 @@ animationStyle.textContent = `
 
 document.head.appendChild(animationStyle);
 
-
 /* ==========================================
    CLEANUP
 ========================================== */
 
 window.addEventListener("beforeunload", function () {
-
   clearSceneTimer();
+  clearEffectTimers();
 
   if (musicURL) {
     URL.revokeObjectURL(musicURL);
   }
-
 });
-
 
 /* ==========================================
    PROJECT READY
 ========================================== */
 
-console.log(
-  "PVrajCMS Digital Inauguration Ready"
-);
+console.log("PVrajCMS Digital Inauguration Ready");
 
 console.log(
-  "Seven scenes configured for 450 seconds (7 minutes 30 seconds)."
+  "Seven scenes configured for " +
+  totalCeremonySeconds +
+  " seconds."
 );
-
 
 /* ==========================================
    CONTINUOUS FLOWER RAIN
 ========================================== */
 
 (function startGlobalFlowerRain() {
-
   const flowerLayer = document.createElement("div");
 
   flowerLayer.id = "pvGlobalFlowerRain";
@@ -793,16 +626,13 @@ console.log(
   ];
 
   function createFlower() {
-
     const flower = document.createElement("span");
 
     flower.textContent =
       flowers[Math.floor(Math.random() * flowers.length)];
 
     const size = 13 + Math.random() * 17;
-
     const duration = 6 + Math.random() * 7;
-
     const horizontal = -100 + Math.random() * 200;
 
     flower.style.cssText = `
@@ -819,11 +649,8 @@ console.log(
     flowerLayer.appendChild(flower);
 
     setTimeout(() => {
-
       flower.remove();
-
     }, duration * 1000 + 500);
-
   }
 
   const flowerStyle = document.createElement("style");
@@ -831,7 +658,6 @@ console.log(
   flowerStyle.textContent = `
 
     @keyframes pvGlobalFlowerFall {
-
       0% {
         transform:translate3d(0,-20px,0) rotate(0deg);
         opacity:0;
@@ -857,7 +683,6 @@ console.log(
         ) rotate(360deg);
         opacity:0;
       }
-
     }
 
   `;
@@ -865,15 +690,11 @@ console.log(
   document.head.appendChild(flowerStyle);
 
   for (let i = 0; i < 22; i++) {
-
     setTimeout(createFlower, i * 250);
-
   }
 
   setInterval(createFlower, 420);
 
-  console.log(
-    "PVrajCMS: Continuous flower rain enabled."
-  );
+  console.log("PVrajCMS: Continuous flower rain enabled.");
 
 })();
