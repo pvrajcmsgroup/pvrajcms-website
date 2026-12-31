@@ -4057,3 +4057,31 @@ img {
 @media (max-width: 480px) {
   .havan-family-demo-wrap { width: 97vw !important; max-height: 39svh !important; }
 }
+
+/* FINAL HOTFIX 2027-01-01: keep every floating mantra fully visible */
+.havan-mantra-layer { overflow: hidden; contain: paint; }
+.havan-mantra {
+  left: clamp(4%, var(--mantra-left), 55%);
+  width: min(42vw, 420px);
+  max-width: calc(100vw - 24px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-align: center;
+  padding: 2px 5px;
+  line-height: 1.65;
+}
+.havan-mantra.om { width: auto; max-width: calc(100vw - 24px); white-space: nowrap; }
+@media (max-width: 800px) {
+  .havan-mantra {
+    left: clamp(3%, var(--mantra-left), 18%);
+    width: 76vw;
+    max-width: 76vw;
+    font-size: clamp(13px, 3.4vw, 19px);
+    line-height: 1.55;
+  }
+  .havan-mantra.om { width: auto; font-size: 30px; }
+}
+@media (max-width: 480px) {
+  .havan-mantra { width: 82vw; max-width: 82vw; font-size: 13px; }
+}
