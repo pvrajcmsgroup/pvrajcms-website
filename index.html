@@ -1,469 +1,1239 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#03152d">
-<title>PVrajCMS Group | Digital Inauguration 2027</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    box-sizing: border-box;
+    <title>PVrajCMS Group | Building Businesses. Creating Opportunities.</title>
+
+    <meta name="description" content="PVrajCMS Group - Engineering, Technology, FinTech, Education, Healthcare and Commerce.">
+
+    <link rel="stylesheet" href="style.css">
+<style id="pv-brand-lockup-style">
+/* Header brand lockup: emblem + company name + bold descriptor */
+#mainHeader .pv-brand-lockup{display:flex;align-items:center;gap:10px;width:auto;min-width:0;text-decoration:none;flex:0 0 auto;}
+#mainHeader .pv-brand-lockup .brand-logo{display:block;width:62px;height:62px;max-width:62px;object-fit:contain;flex:0 0 62px;}
+#mainHeader .pv-brand-copy{display:flex;flex-direction:column;justify-content:center;gap:4px;white-space:nowrap;line-height:1.05;}
+#mainHeader .pv-brand-copy strong{display:block;font-size:21px;font-weight:900;letter-spacing:-.45px;color:#092b60;text-shadow:0 1px 0 rgba(255,255,255,.6);}
+#mainHeader .pv-brand-copy .brand-pvraj{color:#092b60;}
+#mainHeader .pv-brand-copy .brand-cms{color:#00a9d6;}
+#mainHeader .pv-brand-copy .brand-group{color:#b78313;}
+#mainHeader .pv-brand-copy small{font-size:10px;font-weight:900;letter-spacing:.8px;color:#b78313;text-transform:uppercase;}
+@media(max-width:760px){#mainHeader .pv-brand-lockup{gap:7px;}#mainHeader .pv-brand-lockup .brand-logo{width:52px;height:52px;max-width:52px;flex-basis:52px;}#mainHeader .pv-brand-copy strong{font-size:16px;}#mainHeader .pv-brand-copy small{font-size:8px;letter-spacing:.45px;}}
+</style>
+
+
+<style id="pvrajcms-navy-header-theme">
+/* Match the existing Hero's midnight-navy and cyan visual language. */
+#mainHeader{
+  background:linear-gradient(105deg,#03152d 0%,#06264a 58%,#07345a 100%) !important;
+  color:#f7fbff !important;
+  border-bottom:2px solid #00c8e8 !important;
+  box-shadow:0 5px 22px rgba(0,10,28,.38), inset 0 -1px 0 rgba(0,220,255,.22) !important;
 }
-
-html, body {
-    margin: 0;
-    min-height: 100%;
-    font-family: Arial, "Noto Sans Devanagari", sans-serif;
+#mainHeader nav a,
+#mainHeader .nav a,
+#mainHeader a:not(.pv-brand-lockup):not(.get-in-touch):not(.contact-btn){
+  color:#f4f9ff !important;
 }
-
-body {
-    min-height: 100vh;
-    color: #f7fbff;
-    background: radial-gradient(
-        ellipse at 50% 20%,
-        #0b4771,
-        #062747 48%,
-        #020d20
-    );
-    overflow-x: hidden;
+#mainHeader nav a:hover,
+#mainHeader .nav a:hover,
+#mainHeader a:not(.pv-brand-lockup):not(.get-in-touch):not(.contact-btn):hover{
+  color:#27d9f2 !important;
 }
-
-.top-line {
-    height: 5px;
-    background: linear-gradient(
-        90deg,
-        #08c9ee,
-        #ffc43d,
-        #08c9ee
-    );
+#mainHeader .pv-brand-copy strong{
+  text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 12px rgba(0,205,240,.12) !important;
 }
-
-header {
-    min-height: 76px;
-    padding: 12px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 1px solid #08c9ee66;
-    background: #03152ddd;
-}
-
-.brand {
-    font-size: clamp(17px, 2.4vw, 25px);
-    font-weight: 900;
-    letter-spacing: -.5px;
-}
-
-.brand b {
-    color: #08c9ee;
-}
-
-.brand span {
-    color: #ffc43d;
-}
-
-.home-link {
-    color: #dff8ff;
-    text-decoration: none;
-    border: 1px solid #1b9fca;
-    border-radius: 30px;
-    padding: 10px 16px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-main {
-    min-height: calc(100vh - 81px);
-    display: grid;
-    place-items: center;
-    padding: 35px 16px;
-}
-
-.panel {
-    width: min(920px, 96vw);
-    text-align: center;
-    padding: clamp(22px, 5vw, 52px) 18px;
-    border: 1px solid #1c6a91;
-    border-radius: 26px;
-    background: linear-gradient(
-        145deg,
-        #08294bdb,
-        #03162fef
-    );
-    box-shadow:
-        0 24px 70px #0007,
-        inset 0 0 40px #08c9ee0c;
-    position: relative;
-    overflow: hidden;
-}
-
-.om {
-    font-size: clamp(38px, 6vw, 64px);
-    color: #ffc43d;
-    text-shadow: 0 0 24px #ffc43d66;
-}
-
-.eyebrow {
-    margin-top: 8px;
-    color: #4be5f5;
-    font-weight: 900;
-    letter-spacing: 3px;
-    font-size: clamp(10px, 1.6vw, 14px);
-}
-
-h1 {
-    font-size: clamp(32px, 6.4vw, 68px);
-    line-height: 1.08;
-    margin: 18px 0 8px;
-    font-weight: 950;
-    text-shadow: 0 5px 22px #0008;
-}
-
-h1 span {
-    color: #ffc43d;
-}
-
-.year {
-    font-size: clamp(19px, 3vw, 30px);
-    color: #d9edff;
-    font-weight: 800;
-    margin: 12px 0 22px;
-}
-
-/* RIBBON CUTTING AREA */
-
-.stage {
-    height: clamp(105px, 17vw, 165px);
-    width: min(700px, 88%);
-    margin: 0 auto;
-    position: relative;
-    display: grid;
-    place-items: center;
-}
-
-.ribbon {
-    position: absolute;
-    left: -12%;
-    right: -12%;
-    top: 50%;
-    height: clamp(23px, 4vw, 37px);
-    transform: translateY(-50%);
-    background: linear-gradient(
-        #ff7a88,
-        #d9002d 48%,
-        #8e001b
-    );
-    box-shadow:
-        0 5px 15px #0008,
-        0 0 18px #ff335566;
-    transition: transform 1s, opacity 1s;
-}
-
-.bow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-56%);
-    font-size: clamp(48px, 8vw, 75px);
-    z-index: 2;
-    filter: drop-shadow(0 5px 7px #0008);
-    transition: opacity .7s, transform .7s;
-}
-
-.scissors {
-    position: absolute;
-    left: 8%;
-    top: 4%;
-    font-size: clamp(45px, 7vw, 65px);
-    z-index: 4;
-    opacity: 0;
-    transform: translate(-130px, -30px) rotate(-25deg);
-    filter: drop-shadow(0 4px 7px #0009);
-}
-
-.cutting .scissors {
-    opacity: 1;
-    animation: snip 1.5s ease-in-out forwards;
-}
-
-.cut .ribbon {
-    transform: translateY(-50%) scaleX(.01);
-    opacity: 0;
-}
-
-.cut .bow {
-    opacity: 0;
-    transform: translateY(-56%) scale(1.7) rotate(20deg);
-}
-
-@keyframes snip {
-    0% {
-        transform: translate(-130px, -30px) rotate(-25deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    60% {
-        transform: translate(300px, 30px) rotate(8deg);
-    }
-
-    100% {
-        transform: translate(540px, -25px) rotate(-20deg);
-        opacity: 0;
-    }
-}
-
-.caption {
-    color: #ffc43d;
-    letter-spacing: 2px;
-    font-size: 12px;
-    font-weight: 900;
-}
-
-/* BUTTONS */
-
-.start,
-.replay {
-    margin-top: 24px;
-    border: 0;
-    border-radius: 999px;
-    padding: 14px 24px;
-    background: linear-gradient(
-        100deg,
-        #ffe17a,
-        #ffb91f
-    );
-    color: #10233a;
-    font-size: 15px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 9px 25px #ffbd3033;
-}
-
-.replay {
-    display: none;
-    background: linear-gradient(
-        100deg,
-        #19d8f2,
-        #00aee8
-    );
-}
-
-.note {
-    margin-top: 18px;
-    color: #b8d2e6;
-    font-size: 12px;
-}
-
-/* FLOWER RAIN */
-
-.flower {
-    position: fixed;
-    top: -35px;
-    z-index: 20;
-    pointer-events: none;
-    font-size: 24px;
-    animation: fall linear forwards;
-    filter: drop-shadow(0 2px 3px #0007);
-}
-
-@keyframes fall {
-    to {
-        transform:
-            translate3d(var(--drift), 110vh, 0)
-            rotate(680deg);
-        opacity: .15;
-    }
-}
-
-/* MOBILE */
-
-@media(max-width:520px) {
-    header {
-        min-height: 66px;
-        padding: 10px 15px;
-    }
-
-    .home-link {
-        font-size: 11px;
-        padding: 8px 11px;
-    }
-
-    .panel {
-        border-radius: 18px;
-    }
-
-    .stage {
-        width: 94%;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *,
-    *:before,
-    *:after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+#mainHeader .pv-brand-copy .brand-pvraj{color:#f4f8ff !important;}
+#mainHeader .pv-brand-copy .brand-cms{color:#25d7f2 !important;}
+#mainHeader .pv-brand-copy .brand-group{color:#ffc43d !important;}
+#mainHeader .pv-brand-copy small{
+  color:#ffd36a !important;
+  text-shadow:0 1px 8px rgba(255,196,61,.18);
 }
 </style>
+
+
+<style id="pvrajcms-homepage-premium-sections">
+:root{--pv-navy:#041a36;--pv-navy2:#08294c;--pv-cyan:#08c9ee;--pv-gold:#ffc43d;--pv-white:#f5f9ff}
+.business{
+  position:relative;padding:54px 3.2% 46px!important;
+  background:radial-gradient(ellipse at 50% 0%,#0b3762 0%,#061d3b 48%,#03142c 100%)!important;
+  color:var(--pv-white)!important;overflow:hidden;
+}
+.business:before,.pv-why:before,.pv-solutions:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 0 42%,rgba(8,201,238,.055) 50%,transparent 58%);
+}
+.business .section-title{position:relative;text-align:center;margin:0 auto 28px!important}
+.business .section-title h2{color:#fff!important;font-size:clamp(27px,3vw,36px)!important;font-weight:900!important;letter-spacing:-.6px}
+.business .section-title p{color:#c8d9ee!important;font-size:15px!important}
+.business .cards{
+  position:relative;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px!important;max-width:1320px;margin:0 auto!important;
+}
+.business .card{
+  position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;filter:none!important;
+  min-width:0;min-height:220px;padding:24px 17px 21px!important;border-radius:18px!important;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(155deg,rgba(14,57,96,.96),rgba(3,22,46,.98))!important;
+  border:1px solid var(--pv-card-accent,#168cff)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 0 24px rgba(255,255,255,.035),0 0 18px var(--pv-card-glow,transparent)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important;
+}
+.business .card:hover{transform:translateY(-7px)!important;box-shadow:0 18px 36px rgba(0,0,0,.34),0 0 25px var(--pv-card-glow,transparent)!important}
+.business .card.soft{--pv-card-accent:#168cff;--pv-card-glow:#168cff35}
+.business .card.fintech{--pv-card-accent:#00d78a;--pv-card-glow:#00d78a30}
+.business .card.education{--pv-card-accent:#bd63ff;--pv-card-glow:#bd63ff30}
+.business .card.health{--pv-card-accent:#08c9ee;--pv-card-glow:#08c9ee30}
+.business .card.mart{--pv-card-accent:#ffb51b;--pv-card-glow:#ffb51b30}
+.business .card h3{color:#fff!important;font-size:18px!important;font-weight:850!important;margin:12px 0 8px!important}
+.business .card p{color:#d6e4f4!important;font-size:12px!important;line-height:1.55!important;min-height:38px}
+.business .card a{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:9px 17px;border:1px solid var(--pv-card-accent,#168cff);border-radius:999px;color:#fff!important;background:rgba(3,20,42,.55);font-size:12px;font-weight:800;text-decoration:none!important}
+.business .card a:hover{background:var(--pv-card-accent,#168cff);color:#03152d!important}
+.pv-highlights{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
+  padding:25px 4%!important;background:#02142e!important;border-top:1px solid #0b4774;border-bottom:1px solid #0b4774;
+}
+.pv-highlights>div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.pv-highlights strong{font-size:clamp(27px,3vw,36px)!important;line-height:1;color:var(--pv-gold)!important;font-weight:950!important}
+.pv-highlights span{color:#d7e5f6!important;font-size:13px!important;font-weight:700}
+.about{
+  display:grid!important;grid-template-columns:1.15fr .85fr;gap:48px;
+  padding:72px max(6%,calc((100% - 1200px)/2))!important;
+  background:linear-gradient(125deg,#f8fbff,#edf5fc)!important;color:#102c50!important;
+}
+.about .about-content .tag{color:#bd8100!important;font-weight:900!important;letter-spacing:1.2px}
+.about .about-content h2{color:#082b54!important;font-size:clamp(30px,3.5vw,42px)!important;line-height:1.12;font-weight:900!important}
+.about .about-content>p:not(.tag),.about .values p{color:#415875!important;line-height:1.8}
+.about .values{border-left:2px solid #c8d9eb;padding-left:32px}
+.about .values h3{color:#092d56!important;font-weight:900!important;margin:0 0 7px}
+.about .values p{margin:0 0 22px}
+.pv-why,.pv-solutions{position:relative;overflow:hidden;padding:70px 5%;background:linear-gradient(135deg,#041a36,#082b4d 55%,#04172f);color:#fff}
+.pv-section-heading{position:relative;z-index:1;text-align:center;max-width:760px;margin:0 auto 34px}
+.pv-section-heading>span,.pv-home-cta>div>span{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--pv-cyan)}
+.pv-section-heading h2{font-size:clamp(28px,3.2vw,38px);font-weight:950;letter-spacing:-.7px;margin:10px 0;color:#fff}
+.pv-section-heading p{font-size:15px;line-height:1.65;color:#c8d9ee;margin:0}
+.pv-why-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1180px;margin:auto}
+.pv-feature{padding:28px 25px;border:1px solid #1a5278;border-radius:17px;background:linear-gradient(145deg,#0b3155,#061b36);box-shadow:0 14px 32px #0003}
+.pv-feature-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:#061a33;background:linear-gradient(135deg,#10d3ee,#148cff);font-size:24px;font-weight:900}
+.pv-feature h3{margin:18px 0 9px;color:#fff;font-size:18px}
+.pv-feature p{margin:0;color:#c8d9ee;font-size:14px;line-height:1.7}
+.pv-solutions{background:linear-gradient(135deg,#06172f,#092c4d 55%,#04172f)}
+.pv-solutions-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1180px;margin:auto}
+.pv-solution{display:flex;flex-direction:column;gap:10px;min-height:190px;padding:23px;border:1px solid #1d567e;border-radius:15px;background:linear-gradient(145deg,#0c3155,#061b35);text-decoration:none!important;transition:transform .22s,border-color .22s,box-shadow .22s}
+.pv-solution:hover{transform:translateY(-5px);border-color:var(--pv-cyan);box-shadow:0 12px 30px #00c8e822}
+.pv-solution-number{font-size:12px;font-weight:900;color:var(--pv-gold);letter-spacing:1px}
+.pv-solution-title{font-size:17px;font-weight:900;color:#fff}
+.pv-solution-desc{font-size:13px;line-height:1.6;color:#c7d9ec}
+.pv-solution-link{margin-top:auto;font-size:12px;font-weight:850;color:var(--pv-cyan)}
+.pv-home-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:42px max(6%,calc((100% - 1200px)/2));background:linear-gradient(105deg,#07365c,#061c38);border-top:1px solid #0b668d;border-bottom:1px solid #0b668d}
+.pv-home-cta h2{margin:8px 0;color:#fff;font-size:clamp(23px,3vw,32px);font-weight:900}
+.pv-home-cta p{margin:0;color:#d1e2f2;line-height:1.6}
+.pv-home-cta>a{flex:0 0 auto;padding:14px 22px;border-radius:999px;background:linear-gradient(100deg,#ffe17a,#ffb91f);color:#142b45!important;text-decoration:none!important;font-size:14px;font-weight:900;box-shadow:0 8px 22px #ffbe2b30}
+footer{background:#02142e!important;border-top:2px solid #08c9ee!important;color:#dce9f8!important;padding:34px 20px!important;text-align:center}
+@media(max-width:900px){
+ .business .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .about{grid-template-columns:1fr;gap:28px}
+ .about .values{border-left:0;border-top:2px solid #c8d9eb;padding:25px 0 0}
+ .pv-solutions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .business{padding:42px 18px!important}
+ .business .cards{grid-template-columns:1fr;max-width:420px}
+ .business .card{min-height:205px}
+ .pv-highlights{grid-template-columns:repeat(2,minmax(0,1fr));padding:22px 12px!important}
+ .about{padding:48px 22px!important}
+ .pv-why,.pv-solutions{padding:48px 18px}
+ .pv-why-grid,.pv-solutions-grid{grid-template-columns:1fr}
+ .pv-home-cta{padding:35px 22px;align-items:flex-start;flex-direction:column}
+}
+</style>
+
+
+<style id="pvrajcms-lower-homepage-redesign">
+/* Refined corporate layout for sections BELOW the approved Hero. Hero and header are untouched. */
+.business{
+  padding:76px clamp(20px,4vw,64px) 68px!important;
+  background:linear-gradient(180deg,#f4f8fd 0%,#eaf2fb 100%)!important;
+  color:#08264a!important;
+}
+.business:before{content:none!important}
+.business .section-title{margin:0 auto 36px!important;text-align:center}
+.business .section-title h2{color:#082b54!important;font-size:clamp(30px,3.2vw,42px)!important;font-weight:900!important;letter-spacing:-1px!important}
+.business .section-title p{color:#526b88!important;font-size:15px!important}
+.business .cards{max-width:1320px!important;gap:18px!important}
+.business .card{
+  min-height:238px!important;padding:27px 18px 24px!important;border-radius:20px!important;
+  background:linear-gradient(160deg,#fff 0%,#f5f9ff 100%)!important;
+  border:1px solid #d5e2f0!important;border-top:4px solid var(--pv-card-accent,#168cff)!important;
+  box-shadow:0 12px 30px rgba(11,42,78,.09),inset 0 1px 0 #fff!important;
+}
+.business .card:hover{transform:translateY(-8px)!important;box-shadow:0 20px 38px rgba(11,42,78,.15)!important}
+.business .card-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#edf5ff;box-shadow:inset 0 0 0 1px #dce9f7}
+.business .card-icon svg{width:34px;height:34px}
+.business .card h3{color:#092b53!important;font-size:18px!important;margin:15px 0 8px!important}
+.business .card p{color:#526983!important;font-size:12.5px!important;line-height:1.65!important;min-height:42px}
+.business .card a{background:#fff!important;color:#092b53!important;border:1px solid var(--pv-card-accent,#168cff)!important;padding:10px 17px!important;border-radius:999px!important;font-weight:850!important}
+.business .card a:hover{background:var(--pv-card-accent,#168cff)!important;color:#fff!important}
+.pv-highlights{padding:30px clamp(20px,5vw,70px)!important;background:linear-gradient(105deg,#03152d,#082b50 58%,#06375a)!important;border-top:1px solid #14618b!important;border-bottom:1px solid #14618b!important;gap:22px!important}
+.pv-highlights>div{padding:8px 12px;position:relative}
+.pv-highlights>div+div:before{content:"";position:absolute;left:-11px;top:12%;height:76%;width:1px;background:rgba(116,190,225,.25)}
+.pv-highlights strong{font-size:clamp(30px,3.4vw,42px)!important;color:#ffc43d!important}
+.pv-highlights span{font-size:13px!important;color:#dceafb!important;letter-spacing:.2px}
+.about{padding:82px max(6%,calc((100% - 1200px)/2))!important;grid-template-columns:1.1fr .9fr!important;gap:58px!important;background:#fff!important;position:relative}
+.about:before{content:"";position:absolute;left:0;top:0;width:7px;height:100%;background:linear-gradient(#08c9ee,#168cff,#ffc43d)}
+.about .about-content .tag{font-size:12px;letter-spacing:1.8px;color:#b47a00!important}
+.about .about-content h2{font-size:clamp(34px,4vw,48px)!important;letter-spacing:-1.2px!important;color:#082b54!important}
+.about .about-content>p:not(.tag){font-size:15px;color:#526983!important;max-width:650px}
+.about .btn{display:inline-flex;margin-top:12px;padding:13px 23px;border-radius:999px;background:linear-gradient(100deg,#ffe17a,#ffbd28);color:#102b4b!important;font-weight:900;text-decoration:none;box-shadow:0 8px 20px rgba(255,190,40,.2)}
+.about .values{border:1px solid #dce7f2!important;border-left:4px solid #08bddd!important;border-radius:18px;padding:30px 30px 12px!important;background:linear-gradient(145deg,#f8fbff,#edf5fc)!important;box-shadow:0 14px 35px rgba(8,43,84,.07)}
+.about .values h3{font-size:17px!important;color:#082b54!important}
+.about .values p{font-size:14px;color:#526983!important}
+.pv-why{padding:82px 5%!important;background:linear-gradient(180deg,#f1f6fc,#e8f1fa)!important;color:#092b53!important}
+.pv-why:before{background:radial-gradient(circle at 12% 20%,rgba(0,190,225,.10),transparent 28%),radial-gradient(circle at 90% 80%,rgba(255,190,40,.10),transparent 25%)!important}
+.pv-why .pv-section-heading h2{color:#082b54!important}
+.pv-why .pv-section-heading p{color:#536d89!important}
+.pv-why .pv-section-heading>span{color:#008eaf!important}
+.pv-why-grid{max-width:1200px!important;gap:20px!important}
+.pv-feature{padding:30px 28px!important;border:1px solid #d8e5f1!important;border-radius:20px!important;background:#fff!important;box-shadow:0 14px 34px rgba(8,43,84,.08)!important;transition:transform .25s,box-shadow .25s!important}
+.pv-feature:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(8,43,84,.13)!important}
+.pv-feature-icon{width:48px!important;height:48px!important;border-radius:15px!important;box-shadow:0 8px 18px rgba(0,174,220,.18)}
+.pv-feature h3{color:#092b53!important;font-size:18px!important}
+.pv-feature p{color:#536b85!important}
+.pv-solutions{padding:82px 5%!important;background:linear-gradient(135deg,#03172f 0%,#07345a 55%,#041a35 100%)!important}
+.pv-solutions-grid{max-width:1200px!important;gap:18px!important}
+.pv-solution{min-height:205px!important;padding:26px!important;border-radius:18px!important;border:1px solid rgba(70,177,220,.34)!important;background:linear-gradient(145deg,rgba(17,67,105,.82),rgba(4,27,53,.96))!important;box-shadow:0 12px 28px rgba(0,0,0,.16)!important}
+.pv-solution:hover{border-color:#08c9ee!important;box-shadow:0 16px 34px rgba(0,201,238,.14)!important}
+.pv-solution-title{font-size:18px!important;line-height:1.35;color:#fff!important}
+.pv-solution-desc{font-size:13.5px!important;color:#c9dced!important}
+.pv-home-cta{padding:54px max(6%,calc((100% - 1200px)/2))!important;background:linear-gradient(105deg,#07385e,#075278 58%,#063354)!important;border:0!important;position:relative;overflow:hidden}
+.pv-home-cta:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(8,201,238,.25);border-radius:50%;right:8%;top:-190px;box-shadow:0 0 0 28px rgba(8,201,238,.035),0 0 0 58px rgba(8,201,238,.025);pointer-events:none}
+.pv-home-cta>div,.pv-home-cta>a{position:relative;z-index:1}
+.pv-home-cta>div>span{color:#48e5f5!important}
+.pv-home-cta h2{font-size:clamp(25px,3.2vw,36px)!important}
+.pv-home-cta>a{padding:15px 25px!important;transition:transform .2s,box-shadow .2s}
+.pv-home-cta>a:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(255,190,43,.35)!important}
+footer{padding:42px 20px!important;background:linear-gradient(180deg,#02142e,#031d3b)!important;border-top:3px solid #08c9ee!important}
+footer .footer-brand-logo{max-width:88px;max-height:88px;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.28))}
+footer p{color:#d8e8f8!important;font-size:13px;letter-spacing:.2px}
+@media(max-width:900px){
+ .business .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .about{grid-template-columns:1fr!important;gap:32px!important}
+ .about .values{border-left:4px solid #08bddd!important;border-top:1px solid #dce7f2!important;padding:26px 26px 8px!important}
+}
+@media(max-width:600px){
+ .business{padding:52px 18px!important}
+ .business .cards{grid-template-columns:1fr!important;max-width:430px!important}
+ .business .card{min-height:220px!important}
+ .pv-highlights{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:24px 12px!important}
+ .pv-highlights>div+div:before{display:none}
+ .about{padding:56px 22px!important}
+ .pv-why,.pv-solutions{padding:58px 18px!important}
+ .pv-why-grid,.pv-solutions-grid{grid-template-columns:1fr!important}
+ .pv-home-cta{padding:42px 22px!important}
+}
+</style>
+
+
+<style id="pv-premium-footer-style">
+/* Premium multi-column footer: scoped to footer only */
+.pv-premium-footer{
+  padding:0!important;
+  margin:0!important;
+  text-align:left!important;
+  color:#d9e8f8!important;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(0,198,232,.13),transparent 27%),
+    radial-gradient(circle at 92% 88%,rgba(20,103,166,.18),transparent 30%),
+    linear-gradient(130deg,#03142c 0%,#062746 54%,#03152d 100%)!important;
+  border-top:3px solid #08c9ee!important;
+  position:relative;
+  overflow:hidden;
+}
+.pv-premium-footer:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(83,190,225,.12) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(83,190,225,.12) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.pv-footer-main{
+  position:relative;z-index:1;
+  max-width:1240px;margin:0 auto;
+  padding:58px 34px 46px;
+  display:grid;grid-template-columns:1.55fr .8fr 1.15fr 1fr;
+  gap:42px;
+}
+.pv-footer-brand{max-width:390px}
+.pv-footer-logo-link{display:inline-flex;align-items:center;text-decoration:none}
+.pv-premium-footer .footer-brand-logo{
+  display:block;width:220px;max-width:100%;height:auto;max-height:78px;
+  object-fit:contain;object-position:left center;
+  filter:drop-shadow(0 5px 15px rgba(0,0,0,.32));
+}
+.pv-footer-tagline{
+  margin:18px 0 10px!important;color:#ffc84a!important;
+  font-size:14px!important;font-weight:900!important;letter-spacing:.25px;
+}
+.pv-footer-intro{
+  margin:0!important;max-width:360px;color:#c5d7e9!important;
+  font-size:13px!important;line-height:1.8!important;
+}
+.pv-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pv-footer-column h3{
+  margin:4px 0 9px!important;color:#fff!important;font-size:16px!important;
+  font-weight:900!important;letter-spacing:.3px;
+}
+.pv-footer-column h3:after{
+  content:"";display:block;width:38px;height:3px;margin-top:11px;
+  border-radius:3px;background:linear-gradient(90deg,#08c9ee,#ffc43d);
+}
+.pv-footer-column>a,.pv-footer-column p{
+  margin:0!important;color:#c6d9eb!important;text-decoration:none!important;
+  font-size:13px!important;line-height:1.5!important;
+  transition:color .2s,transform .2s;
+}
+.pv-footer-column>a:hover{color:#35e0f4!important;transform:translateX(3px)}
+.pv-footer-contact p{display:flex;align-items:center;gap:10px}
+.pv-footer-contact p a{color:#c6d9eb!important;text-decoration:none!important}
+.pv-footer-contact p a:hover{color:#35e0f4!important}
+.pv-footer-contact-icon{width:23px;color:#24d8f1;font-size:17px;text-align:center}
+.pv-footer-contact-btn{
+  display:inline-flex!important;align-items:center;gap:14px;
+  margin-top:8px;padding:11px 18px;border-radius:999px;
+  color:#062344!important;background:linear-gradient(100deg,#ffe17a,#ffb91f);
+  font-weight:900!important;box-shadow:0 8px 22px rgba(255,190,43,.18);
+}
+.pv-footer-contact-btn:hover{transform:translateY(-2px)!important;color:#062344!important}
+.pv-footer-social{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:22px
+}
+.pv-footer-social span{width:100%;color:#fff;font-size:12px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
+.pv-footer-social a{
+  padding:7px 11px;border:1px solid rgba(46,208,239,.35);border-radius:999px;
+  color:#d9e8f8!important;text-decoration:none!important;font-size:11px;font-weight:700;
+  background:rgba(7,47,78,.65);transition:.2s
+}
+.pv-footer-social a:hover{background:#08aeca;color:#031a32!important;border-color:#08c9ee}
+.pv-footer-bottom{
+  position:relative;z-index:1;display:flex;justify-content:space-between;
+  align-items:center;gap:18px;max-width:1240px;margin:0 auto;
+  padding:18px 34px;border-top:1px solid rgba(107,183,218,.23);
+  color:#9fb7ce;font-size:11px;letter-spacing:.2px
+}
+.pv-footer-bottom a{color:#35d9ef!important;text-decoration:none!important;font-weight:800}
+.pv-footer-bottom a:hover{color:#ffc84a!important}
+@media(max-width:950px){
+ .pv-footer-main{grid-template-columns:1.3fr 1fr;gap:36px}
+}
+@media(max-width:580px){
+ .pv-footer-main{grid-template-columns:1fr 1fr;padding:42px 22px 32px;gap:30px 20px}
+ .pv-footer-brand{grid-column:1/-1;max-width:none}
+ .pv-premium-footer .footer-brand-logo{width:190px}
+ .pv-footer-bottom{padding:17px 22px;flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-width:380px){
+ .pv-footer-main{grid-template-columns:1fr}
+ .pv-footer-brand{grid-column:auto}
+}
+</style>
+
+
+<style id="pv-back-to-top-fix">
+html { scroll-behavior: smooth; }
+#page-top { scroll-margin-top: 0; }
+.pv-footer-bottom a[href="#page-top"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  padding:10px 16px!important;
+  border:1px solid rgba(35,215,241,.65)!important;
+  border-radius:999px!important;
+  color:#eafaff!important;
+  background:linear-gradient(110deg,rgba(0,190,222,.18),rgba(10,80,130,.35))!important;
+  box-shadow:0 0 18px rgba(0,202,235,.12);
+  font-size:12px!important;
+  font-weight:900!important;
+  letter-spacing:.25px;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.pv-footer-bottom a[href="#page-top"]:hover{
+  transform:translateY(-3px);
+  color:#041b32!important;
+  background:linear-gradient(110deg,#3be4f4,#ffc84a)!important;
+  box-shadow:0 8px 24px rgba(0,202,235,.25);
+}
+@media(max-width:580px){
+ .pv-footer-bottom a[href="#page-top"]{margin-top:7px}
+}
+</style>
+<script id="pv-back-to-top-behavior">
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href="#page-top"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+});
+</script>
+
+
+<style id="pvrajcms-mobile-premium-fix">
+@media (max-width: 760px) {
+  .topbar {
+    min-height: 26px !important;
+    height: auto !important;
+    padding: 5px 12px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    font-size: 9px !important;
+    flex-wrap: wrap !important;
+  }
+  .topbar > div:nth-child(3),
+  .topbar > div:nth-child(4) { display: none !important; }
+
+  #mainHeader {
+    min-height: 76px !important;
+    height: auto !important;
+    padding: 9px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    position: relative !important;
+    flex-wrap: nowrap !important;
+  }
+  #mainHeader .pv-brand-lockup { gap: 7px !important; }
+  #mainHeader .pv-brand-lockup .brand-logo {
+    width: 47px !important; height: 47px !important;
+    max-width: 47px !important; flex-basis: 47px !important;
+  }
+  #mainHeader .pv-brand-copy strong { font-size: clamp(14px, 4vw, 17px) !important; }
+  #mainHeader .pv-brand-copy small { font-size: 7px !important; letter-spacing: .35px !important; }
+
+  #mainHeader .menu-toggle {
+    display: inline-flex !important;
+    flex: 0 0 42px !important;
+    width: 42px !important; height: 42px !important;
+    align-items: center !important; justify-content: center !important;
+    border: 1px solid rgba(40,220,245,.65) !important;
+    border-radius: 12px !important;
+    color: #eafaff !important;
+    background: linear-gradient(145deg,#0b4167,#061d39) !important;
+    box-shadow: 0 0 16px rgba(0,201,238,.16) !important;
+    font-size: 23px !important; line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  #mainHeader .touch { display: none !important; }
+
+  #mainHeader #navigation {
+    display: none !important;
+    position: absolute !important;
+    z-index: 9999 !important;
+    top: calc(100% + 2px) !important;
+    left: 10px !important; right: 10px !important;
+    padding: 10px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3px !important;
+    border: 1px solid rgba(35,215,241,.42) !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg,#06294b,#03152d) !important;
+    box-shadow: 0 18px 38px rgba(0,0,0,.42) !important;
+  }
+  #mainHeader #navigation.mobile-open { display: flex !important; }
+  #mainHeader #navigation a {
+    display: block !important;
+    padding: 12px 14px !important;
+    border-radius: 9px !important;
+    color: #f4fbff !important;
+    font-size: 14px !important;
+    text-decoration: none !important;
+  }
+  #mainHeader #navigation a:hover,
+  #mainHeader #navigation a.active {
+    color: #39e3f4 !important;
+    background: rgba(0,201,238,.12) !important;
+  }
+  .pv-hero-frame { width: 100% !important; overflow: hidden !important; }
+}
+@media (max-width: 380px) {
+  #mainHeader { padding-left: 10px !important; padding-right: 10px !important; }
+  #mainHeader .pv-brand-copy strong { font-size: 14px !important; }
+  #mainHeader .pv-brand-copy small { font-size: 6.5px !important; }
+}
+</style>
+
+
+<style id="pv-final-mobile-polish">
+html, body { max-width:100%; overflow-x:hidden; }
+img, svg, iframe { max-width:100%; }
+@media (max-width:580px) {
+  .pv-footer-main { width:100%; }
+  .pv-footer-brand, .pv-footer-column { min-width:0; }
+  .pv-footer-tagline { max-width:100%; line-height:1.55!important; }
+  .pv-footer-intro { overflow-wrap:anywhere; }
+  .pv-footer-bottom { width:100%; }
+  .pv-footer-bottom a[href="#page-top"] { align-self:flex-start; }
+}
+</style>
+
 </head>
 
-<body>
+<body id="page-top">
 
-<div class="top-line"></div>
+<!-- TOP CONTACT BAR -->
+<div class="topbar">
+    <div>✉ info@pvrajcms.com</div>
+    <div>☎ +91-8881022123</div>
+    <div>📍 India</div>
+    <div>Follow Us : YouTube | Facebook | LinkedIn</div>
+</div>
 
-<header>
-    <div class="brand">
-        PVraj<b>CMS</b> <span>GROUP</span>
-    </div>
+<!-- MAIN HEADER -->
+<header class="header" id="mainHeader">
 
-    <a class="home-link" href="https://pvrajcms.com/">
-        ← मुख्य वेबसाइट
+    <a href="index.html" class="logo pv-brand-lockup">
+        <img
+            src="images/pvrajcms-horizontal-logo.png"
+            alt="PVrajCMS Group emblem"
+            class="brand-logo">
+        <span class="pv-brand-copy">
+            <strong aria-label="PVrajCMS Group"><span class="brand-pvraj">PVraj</span><span class="brand-cms">CMS</span> <span class="brand-group">GROUP</span></strong>
+            <small>FAMILY UNITED – CMS POWERED</small>
+        </span>
     </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button class="menu-toggle"
+            
+            aria-label="Toggle Navigation"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav id="navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="businesses.html">Our Businesses</a>
+        <a href="products.html">Products & Projects</a>
+        <a href="careers.html">Careers</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <!-- CONTACT BUTTON -->
+    <a href="contact.html" class="touch">
+        Get in Touch <span>→</span>
+    </a>
+
 </header>
 
-<main>
+<!-- APPROVED NEW HERO ONLY: isolated so shared website styles and scripts remain untouched -->
+<section class="pv-hero-frame" aria-label="PVrajCMS Group introduction">
+  <iframe id="pvApprovedHero" title="PVrajCMS Group business divisions" loading="eager" style="display:block;width:100%;height:1px;border:0;vertical-align:top;" scrolling="no"></iframe>
+</section>
+<template id="pvApprovedHeroSource"><!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><style>
+:root{--navy:#03132c;--navy2:#071f43;--blue:#168cff;--gold:#ffc43d;--white:#f7faff}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif}body{background:var(--navy);color:var(--white);overflow-x:hidden}
+.top{height:30px;background:#020c1d;color:#eaf1ff;display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;font-size:11px;position:relative;z-index:10}
+header{height:82px;background:#fff;color:#071a36;display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;position:relative;z-index:10;box-shadow:0 2px 12px #0002}
+.brand{font-size:25px;font-weight:900;color:#08234a;letter-spacing:-1px}.brand span{color:#e6a900}.tag{font-size:9px;color:#536078;letter-spacing:1px;margin-top:3px}
+nav{display:flex;gap:25px;align-items:center;font-size:13px;font-weight:700}nav a{color:#10213c;text-decoration:none;transition:color .2s}nav a:hover,nav a:first-child{color:#d99a00}.contact{background:linear-gradient(100deg,#ffe17a,#ffb719);padding:13px 22px;border-radius:30px;color:#071a36;text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 5px 18px #ffbd3033}
 
-<section class="panel" id="ceremony">
+/* Department visual sits in the open text area, never behind the cards */
+.hero{background:#03132c;transition:background-color .5s ease}
 
-    <div class="om">ॐ</div>
+/* HERO ONLY */
+.hero{min-height:590px;height:calc(100vh - 112px);max-height:720px;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(390px,.82fr) minmax(620px,1.18fr);align-items:center;padding:40px 4.5%;background:radial-gradient(ellipse at 74% 46%,#0b3972 0,#082650 28%,#041a39 58%,#020e23 100%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(circle at 72% 48%,#0879dc25,transparent 35%),radial-gradient(circle at 12% 100%,#0b7ce52b,transparent 28%)}
+.ambient{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}.ambient:before,.ambient:after{content:"";position:absolute;width:150%;height:260px;left:-25%;border-radius:50%;border:1px solid transparent;transform:rotate(-11deg);filter:drop-shadow(0 0 12px currentColor);animation:waveDrift 12s ease-in-out infinite alternate}.ambient:before{bottom:-115px;border-top:2px solid #168cff;color:#168cff;box-shadow:0 -8px 24px #168cff20}.ambient:after{bottom:-148px;border-top:2px solid #ffc43d;color:#ffc43d;animation-duration:16s;animation-direction:alternate-reverse}
+.wave{position:absolute;width:78%;height:330px;right:-8%;top:3%;border:1px solid #168cff55;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-17deg);filter:drop-shadow(0 0 9px #168cff88);animation:orbitGlow 8s linear infinite}
+.wave.gold{width:72%;height:270px;right:-2%;top:15%;border-color:#ffc43d99;border-left-color:transparent;border-bottom-color:transparent;animation-duration:13s;animation-direction:reverse}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:#9cddff;box-shadow:0 0 12px #5bbcff;opacity:.7;animation:float 7s ease-in-out infinite}.p1{left:48%;top:18%}.p2{left:88%;top:24%;animation-delay:2s}.p3{left:57%;bottom:16%;animation-delay:4s}.p4{left:94%;bottom:32%;animation-delay:1s}
+.copy{position:relative;z-index:3;isolation:isolate;max-width:500px;padding:28px 18px 24px 0}.copy-scene{position:absolute;left:35%;right:-43%;top:-148px;height:390px;z-index:0;pointer-events:none;opacity:.92;background-position:center;background-size:90% 90%;background-repeat:no-repeat;filter:saturate(1.28) contrast(1.12) drop-shadow(0 0 22px #168cff38);transition:opacity .5s ease,background-image .5s ease}.copy-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,13,31,.30),transparent 24%,transparent 88%,rgba(2,13,31,.10)),linear-gradient(0deg,rgba(2,13,31,.18),transparent 24%,transparent 88%,rgba(2,13,31,.12))}.copy>:not(.copy-scene){position:relative;z-index:2}.copy h1,.copy p,.eyebrow{ text-shadow:0 2px 10px rgba(0,0,0,.48)}.hero.scene-changing .copy-scene{opacity:.18}.eyebrow{display:flex;align-items:center;gap:11px;color:var(--gold);font-size:13px;font-weight:800;letter-spacing:2.1px;text-transform:uppercase}.eyebrow:before{content:"";width:30px;height:2px;background:var(--gold);box-shadow:0 0 10px #ffc43d}
+.copy h1{font-size:clamp(43px,4.15vw,62px);line-height:1.02;margin:22px 0 18px;letter-spacing:-2.2px;font-weight:850}.copy h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 22px #ffc43d30}.copy p{font-size:17px;line-height:1.5;color:#c7d8ee;margin:0 0 30px;max-width:470px;letter-spacing:1.2px;font-weight:600}.copy p strong{display:inline-block;margin-top:4px;color:#fff;font-size:17px}.cta{display:inline-flex;align-items:center;gap:12px;padding:15px 25px;border-radius:30px;background:linear-gradient(100deg,#ffe17a,#ffb719);color:#071a31;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 8px 25px #ffbd3030;transition:transform .25s,box-shadow .25s}.cta:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ffbd3055}.cta span{font-size:18px;line-height:10px}
+.stage{height:500px;min-width:0;position:relative;z-index:3;perspective:1400px;display:flex;align-items:center;justify-content:center}.orbit{position:absolute;width:94%;height:285px;border:1px solid #168cff75;border-radius:50%;transform:rotate(-12deg);box-shadow:0 0 32px #0878df25,inset 0 0 24px #0878df12;animation:orbitPulse 5s ease-in-out infinite}.orbit:before{content:"";position:absolute;inset:20px -10px;border-top:2px solid #ffc43d;border-radius:50%;transform:rotate(-7deg);filter:drop-shadow(0 0 8px #ffc43d);opacity:.9}.orbit:after{content:"";position:absolute;width:9px;height:9px;left:15%;top:15%;border-radius:50%;background:#bcecff;box-shadow:0 0 16px 5px #168cff;}
+.cards{position:relative;width:100%;height:440px;display:flex;align-items:center;justify-content:center;transform-style:preserve-3d}.cards{left:-24px}.card{position:absolute;width:190px;height:300px;border-radius:25px;padding:23px 17px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--accent);background:linear-gradient(150deg,var(--tint) 0%,#0a1d39 68%,#06142b 100%);box-shadow:0 0 25px var(--glow),inset 0 0 28px #ffffff0d,0 22px 45px #0007;backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.2,.75,.2,1),opacity 1.05s,filter 1.05s;overflow:hidden}.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 16%,var(--glow),transparent 38%),linear-gradient(125deg,#ffffff20,transparent 32%,transparent 68%,#ffffff0b);pointer-events:none;opacity:.9}.card{isolation:isolate}.card>*{position:relative;z-index:1}.card .dept-visual{height:35px;min-width:112px;padding:0 12px;margin:-5px 0 13px;border-radius:30px;border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 20%,transparent),#ffffff08,color-mix(in srgb,var(--accent) 12%,transparent));display:flex;align-items:center;justify-content:center;gap:7px;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:1.25px;text-transform:uppercase;box-shadow:0 0 18px var(--glow),inset 0 0 12px #ffffff0b}.card .dept-visual b{font-size:15px;line-height:1}.card .dept-visual span{white-space:nowrap}.card .symbol{box-shadow:0 0 28px var(--glow),inset 0 0 18px #fff2,0 8px 22px #0005}.card h2{text-shadow:0 2px 14px #0008}.card.pos2{box-shadow:0 0 42px var(--glow),inset 0 0 32px #ffffff12,0 28px 55px #0009}.card.pos2 .dept-visual{transform:scale(1.04);box-shadow:0 0 25px var(--glow),inset 0 0 14px #ffffff12}.card:after{content:"";position:absolute;left:15%;right:15%;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);box-shadow:0 0 13px var(--accent)}
+.symbol{width:76px;height:76px;border-radius:20px;background:linear-gradient(145deg,var(--tint),#06152e);border:1px solid var(--accent);display:grid;place-items:center;margin-bottom:18px;box-shadow:0 0 23px var(--glow),inset 0 0 15px #fff1;color:#fff;position:relative}.symbol svg{width:48px;height:48px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--glow))}.symbol:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent);right:9px;top:9px;box-shadow:0 0 10px var(--accent)}.card h2{font-size:19px;line-height:1.15;margin:0 0 12px;color:#fff}.card p{font-size:12px;line-height:1.5;color:#dce9fa;margin:0;min-height:38px}.card small{margin-top:18px;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:1.4px}.card:nth-child(1){--accent:#39b7ff;--tint:#06447e;--glow:#168cff99}.card:nth-child(2){--accent:#27e4a5;--tint:#07543f;--glow:#00d99477}.card:nth-child(3){--accent:#c78aff;--tint:#42216b;--glow:#a64dff77}.card:nth-child(4){--accent:#36e5ed;--tint:#07515e;--glow:#00dce977}.card:nth-child(5){--accent:#ffc85b;--tint:#65430d;--glow:#ffb51f99}
+.card.pos0{transform:translateX(-320px) scale(.70) rotateY(29deg);opacity:.42;filter:brightness(.72);z-index:1}.card.pos1{transform:translateX(-170px) scale(.86) rotateY(17deg);opacity:.78;filter:brightness(.88);z-index:2}.card.pos2{transform:translateX(0) scale(1.08) translateZ(50px);opacity:1;filter:brightness(1.08);z-index:5}.card.pos3{transform:translateX(170px) scale(.86) rotateY(-17deg);opacity:.78;filter:brightness(.88);z-index:2}.card.pos4{transform:translateX(320px) scale(.70) rotateY(-29deg);opacity:.42;filter:brightness(.72);z-index:1}
+.controls{position:absolute;bottom:4px;right:7%;display:flex;gap:11px;align-items:center;z-index:5}.controls button{width:42px;height:42px;border-radius:50%;border:1px solid #d9e8ffb0;background:#071c39d9;color:white;font-size:19px;cursor:pointer;backdrop-filter:blur(8px);transition:all .2s}.controls button:hover{background:#ffc43d;color:#071a31;border-color:#ffc43d;box-shadow:0 0 18px #ffc43d77}.dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5}.dots button{width:8px;height:8px;border:0;padding:0;background:#8195b2;border-radius:50%;cursor:pointer;transition:all .3s}.dots button.active{background:var(--gold);width:24px;border-radius:8px;box-shadow:0 0 12px #ffc43d99}.note{padding:10px;text-align:center;color:#aebed6;font-size:10px;background:#020d20}
+@keyframes waveDrift{from{transform:translateX(-2%) rotate(-12deg)}to{transform:translateX(3%) rotate(-8deg)}}@keyframes orbitGlow{to{transform:rotate(343deg)}}@keyframes orbitPulse{0%,100%{opacity:.7;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.3)}}@keyframes float{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-22px);opacity:1}}
+@media(max-width:1100px){nav{gap:14px;font-size:12px}.hero{grid-template-columns:minmax(320px,.78fr) minmax(500px,1.22fr);padding-left:3%;padding-right:3%}.card{width:170px;height:286px}.card.pos0{transform:translateX(-260px) scale(.66) rotateY(28deg)}.card.pos1{transform:translateX(-140px) scale(.82) rotateY(17deg)}.card.pos3{transform:translateX(140px) scale(.82) rotateY(-17deg)}.card.pos4{transform:translateX(260px) scale(.66) rotateY(-28deg)}}
+@media(max-width:850px){.copy-scene{left:48%;right:-8%;top:-124px;height:300px;opacity:.48;background-size:contain}.copy-scene:after{background:linear-gradient(90deg,rgba(2,13,31,.98),rgba(2,13,31,.40) 55%,rgba(2,13,31,.10))}nav{display:none}.hero{height:auto;min-height:850px;max-height:none;grid-template-columns:1fr;padding:54px 6% 35px;gap:10px}.copy{max-width:650px}.copy h1{font-size:clamp(42px,7vw,58px)}.stage{height:440px;overflow:hidden}.card{width:160px;height:260px}.card.pos0{transform:translateX(-205px) scale(.62)}.card.pos1{transform:translateX(-108px) scale(.78)}.card.pos3{transform:translateX(108px) scale(.78)}.card.pos4{transform:translateX(205px) scale(.62)}.controls{right:7%;bottom:0}.dots{bottom:14px}}
+@media(max-width:560px){.copy-scene{left:42%;right:-5%;top:-108px;height:220px;opacity:.28}.top{font-size:8px;padding:0 3%;gap:5px}.top span:last-child{display:none}header{height:70px;padding:0 5%}.brand{font-size:20px}.tag{font-size:8px}.contact{font-size:11px;padding:11px 14px}.hero{min-height:810px;padding:42px 5% 25px}.eyebrow{font-size:10px}.copy h1{font-size:39px;letter-spacing:-1.4px;margin:17px 0 14px}.copy p{font-size:14px;line-height:1.55}.copy p strong{font-size:14px}.cta{padding:13px 20px;font-size:12px}.stage{height:360px;margin:0 -4%}.cards{height:330px}.card{width:140px;height:232px;padding:14px 11px;border-radius:20px}.symbol{width:54px;height:54px;margin-bottom:10px;border-radius:14px}.symbol svg{width:36px;height:36px}.card .dept-visual{height:27px;min-width:0;padding:0 8px;margin:-4px 0 9px;font-size:7px;gap:5px}.card .dept-visual b{font-size:12px}.card h2{font-size:15px}.card p{font-size:10px;min-height:34px}.card small{font-size:8px;margin-top:12px}.card.pos0{transform:translateX(-170px) scale(.56)}.card.pos1{transform:translateX(-90px) scale(.72)}.card.pos2{transform:translateX(0) scale(1.02)}.card.pos3{transform:translateX(90px) scale(.72)}.card.pos4{transform:translateX(170px) scale(.56)}.orbit{height:210px;width:96%}.controls{right:8%;bottom:0}.controls button{width:35px;height:35px}.dots{bottom:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-    <div class="eyebrow">
-        FAMILY UNITED · CMS POWERED
+
+/* PVrajCMS midnight navy + electric cyan corporate theme */
+:root{--navy:#031326;--navy2:#062447;--blue:#08c9ee;--gold:#08c9ee;--white:#f7fbff}
+.top{background:#020d1c;border-bottom:1px solid #087da8;color:#eaf8ff}
+header{background:linear-gradient(110deg,#061a34,#082444);color:#f5fbff;border-bottom:1px solid #087da8;box-shadow:0 5px 24px #00101f88}
+.brand{color:#f5fbff}.brand span{color:#08c9ee}.tag{color:#b5d7e9}
+nav a{color:#e5f4ff}nav a:hover,nav a:first-child{color:#08c9ee}
+.contact,.cta{background:linear-gradient(100deg,#19d8f2,#00aee8);color:#00182a;box-shadow:0 8px 25px #00c9ee30}
+.contact:hover,.cta:hover{box-shadow:0 12px 30px #00c9ee55}
+.hero{background:radial-gradient(ellipse at 74% 46%,#064b79 0,#082b4d 28%,#041a34 58%,#020d1e 100%)}
+.hero:before{background:radial-gradient(circle at 72% 48%,#00c9ee25,transparent 35%),radial-gradient(circle at 12% 100%,#087ce52b,transparent 28%)}
+.ambient:before{border-top-color:#08c9ee;color:#08c9ee;box-shadow:0 -8px 24px #08c9ee20}
+.ambient:after{border-top-color:#168cff;color:#168cff}
+.wave{border-top-color:#08c9ee55;filter:drop-shadow(0 0 9px #08c9ee88)}
+.wave.gold{border-color:#168cff99;border-left-color:transparent;border-bottom-color:transparent}
+.eyebrow{color:#55eaff}.eyebrow:before{background:#08c9ee;box-shadow:0 0 10px #08c9ee}
+.copy h1 em{color:#08c9ee;text-shadow:0 0 22px #08c9ee40}
+.orbit{border-color:#08c9ee75;box-shadow:0 0 32px #08c9ee25,inset 0 0 24px #08c9ee12}
+.orbit:before{border-top-color:#168cff;filter:drop-shadow(0 0 8px #168cff)}
+.controls button{border-color:#8bdff4;background:#061d36e8}
+.dots button.active{background:#08c9ee;box-shadow:0 0 14px #08c9ee}
+@media(max-width:900px){header{background:linear-gradient(110deg,#061a34,#082444)}}
+
+
+/* PREMIUM EXPLORE MORE ACTIONS ON ALL FIVE DIVISION CARDS */
+.card .explore-more{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin-top:12px;
+    padding:9px 15px;
+    min-height:34px;
+    border:1px solid color-mix(in srgb,var(--accent) 78%,white 8%);
+    border-radius:999px;
+    color:#f5fbff;
+    background:linear-gradient(105deg,color-mix(in srgb,var(--accent) 30%,#061a34),#092849);
+    box-shadow:0 0 16px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 1px 0 #ffffff20;
+    text-decoration:none;
+    font-size:10px;
+    line-height:1;
+    font-weight:800;
+    letter-spacing:.35px;
+    white-space:nowrap;
+    transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.card .explore-more span{font-size:15px;line-height:10px;transition:transform .25s ease}
+.card .explore-more:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(105deg,var(--accent),#0879b8);
+    color:#031326;
+    box-shadow:0 0 22px var(--glow);
+}
+.card .explore-more:hover span{transform:translateX(3px)}
+@media(max-width:560px){
+    .card .explore-more{margin-top:7px;padding:7px 10px;min-height:29px;font-size:9px}
+    .card small{margin-top:10px;font-size:8px}
+}
+
+/* Fit the approved hero into the space below the existing homepage header. Card dimensions remain unchanged. */
+.hero{height:100%;min-height:590px;max-height:none}
+@media(max-width:850px){.hero{height:auto;min-height:850px;max-height:none}}
+
+/* FINAL DESKTOP LAYOUT: five cards have clear separation and equal name visibility. */
+.card h2{
+    font-size:19px;
+    line-height:1.16;
+    font-weight:800;
+    color:#fff;
+    text-shadow:0 2px 14px #000,0 0 12px #071a31;
+    letter-spacing:0;
+    overflow-wrap:normal;
+}
+.card.pos0,.card.pos1,.card.pos2,.card.pos3,.card.pos4{
+    opacity:1;
+    filter:brightness(1);
+}
+.card.pos0{transform:translateX(-356px) scale(.70);z-index:1}
+.card.pos1{transform:translateX(-178px) scale(.86);z-index:2}
+.card.pos2{transform:translateX(0) scale(1);z-index:5}
+.card.pos3{transform:translateX(178px) scale(.86);z-index:2}
+.card.pos4{transform:translateX(356px) scale(.70);z-index:1}
+.card.pos0 h2,.card.pos1 h2,.card.pos2 h2,.card.pos3 h2,.card.pos4 h2{
+    color:#fff;
+    text-shadow:0 2px 14px #000,0 0 12px #071a31;
+}
+/* Keep the complete desktop hero below the original site header without reducing card sizes. */
+.hero{width:100%;height:100%;min-height:0;max-height:none;padding-top:20px;padding-bottom:20px}
+.stage{height:440px}
+@media(max-width:1100px) and (min-width:851px){
+  .card.pos0{transform:translateX(-310px) scale(.66)}
+  .card.pos1{transform:translateX(-155px) scale(.82)}
+  .card.pos2{transform:translateX(0) scale(.96)}
+  .card.pos3{transform:translateX(155px) scale(.82)}
+  .card.pos4{transform:translateX(310px) scale(.66)}
+}
+@media(max-width:850px){
+  .hero{height:auto;min-height:850px;padding-top:54px;padding-bottom:35px}
+  .stage{height:440px}
+}
+
+@media (max-width: 560px) {
+  .hero {
+    min-height: 900px !important;
+    padding: 38px 5% 28px !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 0 !important;
+  }
+  .copy { padding: 18px 0 8px !important; max-width: 100% !important; }
+  .copy h1 { font-size: clamp(35px, 9.4vw, 42px) !important; line-height: 1.04 !important; }
+  .copy p { margin-bottom: 20px !important; }
+  .stage { height: 385px !important; margin: 0 -2% !important; overflow: hidden !important; }
+  .cards { height: 350px !important; left: 0 !important; }
+  .card {
+    width: 166px !important; height: 270px !important;
+    padding: 17px 13px !important; border-radius: 22px !important;
+  }
+  .card.pos2 {
+    transform: translateX(0) scale(1) !important;
+    opacity: 1 !important; filter: brightness(1.08) !important; z-index: 8 !important;
+  }
+  .card.pos1 {
+    transform: translateX(-112px) scale(.68) !important;
+    opacity: .82 !important; filter: brightness(.82) !important; z-index: 4 !important;
+  }
+  .card.pos3 {
+    transform: translateX(112px) scale(.68) !important;
+    opacity: .82 !important; filter: brightness(.82) !important; z-index: 4 !important;
+  }
+  .card.pos0 {
+    transform: translateX(-235px) scale(.55) !important;
+    opacity: 0 !important; z-index: 1 !important;
+  }
+  .card.pos4 {
+    transform: translateX(235px) scale(.55) !important;
+    opacity: 0 !important; z-index: 1 !important;
+  }
+  .symbol { width: 62px !important; height: 62px !important; margin-bottom: 12px !important; }
+  .symbol svg { width: 40px !important; height: 40px !important; }
+  .card .dept-visual { font-size: 7px !important; }
+  .card h2 { font-size: 16px !important; }
+  .card p { font-size: 10px !important; }
+  .card small { font-size: 8px !important; }
+  .controls { right: 50% !important; transform: translateX(50%) !important; bottom: 2px !important; }
+  .dots { bottom: 14px !important; }
+}
+@media (max-width: 380px) {
+  .hero { min-height: 890px !important; }
+  .copy h1 { font-size: 35px !important; }
+  .stage { margin-left: -4% !important; margin-right: -4% !important; }
+  .card { width: 158px !important; height: 260px !important; }
+  .card.pos1 { transform: translateX(-105px) scale(.64) !important; }
+  .card.pos3 { transform: translateX(105px) scale(.64) !important; }
+}
+
+</style>
+<style id="pv-talk-button-soft-glow">
+/* Softer gold glow for the homepage Talk button */
+.pv-home-cta>a{
+  box-shadow:0 4px 12px rgba(255,190,43,.14)!important;
+}
+.pv-home-cta>a:hover{
+  box-shadow:0 6px 16px rgba(255,190,43,.20)!important;
+}
+</style>
+
+</head><body><main class="hero" id="hero">
+  <div class="ambient"><div class="wave"></div><div class="wave gold"></div><i class="particle p1"></i><i class="particle p2"></i><i class="particle p3"></i><i class="particle p4"></i></div>
+  <section class="copy"><div class="copy-scene" id="copyScene" aria-hidden="true"></div><div class="eyebrow">Welcome to PVrajCMS Group</div><h1>Building Businesses.<br>Creating <em>Opportunities.</em></h1><p>Innovation. Technology. Growth.</p><a class="cta" href="#business" target="_top">Explore Our Businesses <span>→</span></a></section>
+  <section class="stage" id="businesses" aria-label="PVrajCMS business divisions"><div class="orbit"></div><div class="cards" id="cards">
+    <article class="card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="25" rx="3"/><path d="M17 40h14M24 33v7M12 14h24M16 20l-4 4 4 4M32 20l4 4-4 4M27 19l-5 10"/><path d="M4 36h40"/></svg></div><div class="dept-visual"><b>⌘</b><span>Digital Innovation</span></div><h2>CMS Soft &amp; Tech</h2><p>Software &amp; Digital Solutions</p><small>01 / TECHNOLOGY</small><a class="explore-more" href="soft-tech/soft-index.html" target="_top">Explore More <span aria-hidden="true">→</span></a></article>
+    <article class="card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 39V9M7 39h35"/><path d="m12 31 8-9 7 5 12-15"/><path d="M31 12h8v8"/><circle cx="20" cy="22" r="2"/><circle cx="27" cy="27" r="2"/></svg></div><div class="dept-visual"><b>↗</b><span>Finance &amp; Markets</span></div><h2>CMS FinTech</h2><p>Finance &amp; Market Solutions</p><small>02 / FINANCE</small><a class="explore-more" href="products.html#fintech" target="_top">Explore More <span aria-hidden="true">→</span></a></article>
+    <article class="card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m4 17 20-10 20 10-20 10L4 17Z"/><path d="M12 22v10c7 6 17 6 24 0V22M44 18v13"/><path d="M40 34h8"/></svg></div><div class="dept-visual"><b>✦</b><span>Learning &amp; Growth</span></div><h2>PV Education</h2><p>Learning &amp; Education</p><small>03 / EDUCATION</small><a class="explore-more" href="products.html#education" target="_top">Explore More <span aria-hidden="true">→</span></a></article>
+    <article class="card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 41S7 31 7 18c0-7 9-11 17-3 8-8 17-4 17 3 0 13-17 23-17 23Z"/><path d="M24 15v18M15 24h18"/></svg></div><div class="dept-visual"><b>✚</b><span>Care &amp; Wellness</span></div><h2>PV Health Care</h2><p>Healthcare &amp; Wellness</p><small>04 / HEALTH</small><a class="explore-more" href="products.html#healthcare" target="_top">Explore More <span aria-hidden="true">→</span></a></article>
+    <article class="card"><div class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 8h5l5 23h22l6-17H12"/><path d="M17 36h18"/><circle cx="19" cy="40" r="2.5"/><circle cx="34" cy="40" r="2.5"/><path d="M19 20h16M22 15v10M30 15v10"/></svg></div><div class="dept-visual"><b>▣</b><span>Shopping &amp; Lifestyle</span></div><h2>PV Mart</h2><p>Shopping &amp; Essentials</p><small>05 / COMMERCE</small><a class="explore-more" href="products.html#mart" target="_top">Explore More <span aria-hidden="true">→</span></a></article>
+  </div><div class="dots" id="dots" aria-label="Choose business division"><button aria-label="CMS Soft and Tech"></button><button aria-label="CMS FinTech"></button><button aria-label="PV Education"></button><button aria-label="PV Health Care"></button><button aria-label="PV Mart"></button></div><div class="controls"><button id="prev" aria-label="Previous division">‹</button><button id="play" aria-label="Pause animation">Ⅱ</button><button id="next" aria-label="Next division">›</button></div></section>
+</main><script>
+
+const heroScenes=[
+  // CMS Soft & Tech — laptop, code panels and connected software nodes
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800"><defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#073d83"/><stop offset="1" stop-color="#03142e"/></linearGradient><linearGradient id="b"><stop stop-color="#19baff"/><stop offset="1" stop-color="#245cff"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="15"/></filter></defs><circle cx="1170" cy="380" r="260" fill="#087dff" opacity=".22" filter="url(#g)"/><g opacity=".72" stroke="#168cff" fill="none"><path d="M820 140h570v330H820z" stroke-width="8"/><path d="M850 180h510M850 215h250M850 250h390M850 285h330M850 320h440" stroke-width="5" opacity=".7"/><path d="M770 500h700l-70 45H840z" fill="#0c2c55" stroke-width="5"/><path d="M940 380l-45 40 45 40M1040 380l45 40-45 40M1010 370l-30 100" stroke="#55dfff" stroke-width="9" stroke-linecap="round"/></g><g fill="none" stroke="url(#b)" stroke-width="5" opacity=".7"><rect x="600" y="230" width="120" height="90" rx="18"/><path d="M630 275l20-20 20 20 20-20"/><circle cx="1360" cy="580" r="48"/><path d="M1360 550v60m-30-30h60"/><path d="M700 600h150M775 525v150"/></g><g fill="#4ddcff" opacity=".65"><circle cx="600" cy="230" r="7"/><circle cx="1390" cy="190" r="6"/><circle cx="530" cy="560" r="5"/></g><g fill="none" stroke="#55dfff" stroke-width="4" opacity=".58"><path d="M520 390h95v-55h80m-175 55v95h125m620-250h-95v65h-70m165 185h-105v-75h-80M730 660h95v-55h90"/><path d="M570 355l12-12m0 24-12-12M1290 255l12-12m0 24-12-12M1320 610l12-12m0 24-12-12"/></g><g fill="#8beaff" opacity=".85"><circle cx="520" cy="390" r="6"/><circle cx="695" cy="335" r="6"/><circle cx="620" cy="485" r="5"/><circle cx="1240" cy="255" r="6"/><circle cx="1320" cy="610" r="5"/><circle cx="915" cy="605" r="5"/><circle cx="760" cy="115" r="4"/><circle cx="1450" cy="430" r="4"/></g><g stroke="#55dfff" stroke-width="3" opacity=".42"><path d="M570 145l7 17 18 2-14 11 4 18-15-10-15 10 4-18-14-11 18-2zM1450 300l5 12 13 2-10 8 3 13-11-7-11 7 3-13-10-8 13-2z" fill="none"/></g></svg>`,
+  // CMS FinTech — prominent candlestick illustration with MA20 + MA50, positioned beside the active card like the education visual
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800"><defs><filter id="g"><feGaussianBlur stdDeviation="18"/></filter><linearGradient id="panel" x2="0" y2="1"><stop stop-color="#073b43" stop-opacity=".42"/><stop offset="1" stop-color="#06172e" stop-opacity=".08"/></linearGradient></defs><circle cx="900" cy="390" r="300" fill="#00c98b" opacity=".16" filter="url(#g)"/><rect x="610" y="175" width="590" height="430" rx="28" fill="url(#panel)" stroke="#39d8b0" stroke-opacity=".22" stroke-width="4"/><g stroke="#48d6ad" opacity=".22" stroke-width="2"><path d="M650 250H1160M650 330H1160M650 410H1160M650 490H1160M650 570H1160M740 210V585M840 210V585M940 210V585M1040 210V585M1140 210V585"/></g><g stroke-width="7" stroke-linecap="round"><path d="M700 500V390" stroke="#ff6378"/><rect x="684" y="420" width="32" height="62" rx="5" fill="#ff6378"/><path d="M790 455V315" stroke="#31dfa5"/><rect x="774" y="345" width="32" height="78" rx="5" fill="#31dfa5"/><path d="M880 420V270" stroke="#31dfa5"/><rect x="864" y="295" width="32" height="88" rx="5" fill="#31dfa5"/><path d="M970 355V215" stroke="#31dfa5"/><rect x="954" y="240" width="32" height="82" rx="5" fill="#31dfa5"/><path d="M1060 305V190" stroke="#31dfa5"/><rect x="1044" y="212" width="32" height="70" rx="5" fill="#31dfa5"/><path d="M1140 265V145" stroke="#31dfa5"/><rect x="1124" y="170" width="32" height="70" rx="5" fill="#31dfa5"/></g><path d="M665 505C750 485 805 455 875 420S1000 330 1080 280 1140 250 1180 220" fill="none" stroke="#ffc43d" stroke-width="9" stroke-linecap="round"/><path d="M660 530C760 510 830 485 900 450S1020 380 1090 320 1150 285 1180 255" fill="none" stroke="#48baff" stroke-width="8" stroke-linecap="round"/></svg>`,
+  // PV Education — books, graduation cap and learning interface
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800"><defs><linearGradient id="a"><stop stop-color="#29134f"/><stop offset="1" stop-color="#071632"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="20"/></filter></defs><circle cx="1120" cy="390" r="220" fill="#a64dff" opacity=".17" filter="url(#g)"/><g transform="translate(120 50) scale(.85)"><g transform="translate(820 220)" stroke="#d4a5ff" stroke-width="8" stroke-linejoin="round"><path d="M0 100L300 0l300 100-300 110z" fill="#59318a" opacity=".8"/><path d="M110 155v190q190 115 380 0V155" fill="#221b4a"/><path d="M600 105v200m-25 20h50" fill="none"/><path d="M260 220h80m-80 50h80m-80 50h80" opacity=".7"/></g><g transform="translate(600 520)"><path d="M0 80h460l-35 55H35z" fill="#8b55cf" stroke="#d4a5ff" stroke-width="6"/><path d="M35 20h390v60H35z" fill="#40256d" stroke="#d4a5ff" stroke-width="6"/><path d="M65 -35h330v55H65z" fill="#6b3b9f" stroke="#d4a5ff" stroke-width="6"/></g><g fill="none" stroke="#c78aff" stroke-width="5" opacity=".65"><circle cx="1400" cy="180" r="70"/><path d="M1360 180h80m-40-40v80"/></g></g></svg>`,
+  // PV Health Care — medical cross, heart pulse and clinical technology
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800"><defs><linearGradient id="a"><stop stop-color="#063e4d"/><stop offset="1" stop-color="#06182f"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="20"/></filter></defs><circle cx="1120" cy="390" r="270" fill="#00d6df" opacity=".16" filter="url(#g)"/><g transform="translate(1000 130)" fill="none" stroke="#48e7ed" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M190 390S-10 270 25 130C55 20 180 35 190 125 220 35 345 20 375 130 410 270 190 390 190 390Z" opacity=".9"/><path d="M20 225h90l40-75 55 155 45-80h115" stroke-width="11"/></g><g transform="translate(650 230)" fill="none" stroke="#48e7ed" stroke-width="9" opacity=".72"><path d="M0 0h150v150H0z" rx="25"/><path d="M75 30v90M30 75h90"/><circle cx="75" cy="75" r="105" opacity=".25"/></g><g fill="none" stroke="#27bfc9" stroke-width="5" opacity=".55"><path d="M650 570h180l40-40 45 80 45-40h170"/><circle cx="1220" cy="570" r="18"/></g></svg>`,
+  // PV Mart — ecommerce cart, packages and product grid
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800"><defs><linearGradient id="a"><stop stop-color="#4a2c08"/><stop offset="1" stop-color="#07172f"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="20"/></filter></defs><circle cx="1120" cy="410" r="270" fill="#ffb51f" opacity=".17" filter="url(#g)"/><g transform="translate(760 240)" stroke="#ffd16a" stroke-width="11" stroke-linejoin="round" fill="#9a6417" opacity=".95"><path d="M0 20h75l65 300h390l90-220H120" fill="none"/><path d="M180 130h350v155H180z"/><path d="M250 130V40h180v90" fill="#70420c"/><circle cx="220" cy="370" r="35" fill="#07172f"/><circle cx="470" cy="370" r="35" fill="#07172f"/><path d="M270 170h170m-85-40v95" fill="none"/></g><g transform="translate(1180 180)" stroke="#ffcf64" stroke-width="7"><path d="M0 0h130v125H0z" fill="#9b6518"/><path d="M65 0v125M0 60h130" fill="none"/><path d="M165 65h115v110H165z" fill="#70420c"/><path d="M222 65v110" fill="none"/></g><g fill="none" stroke="#ffc43d" stroke-width="5" opacity=".6"><circle cx="680" cy="590" r="40"/><path d="M650 590h60m-30-30v60"/></g></svg>`
+];
+function setHeroScene(){const hero=document.getElementById('hero'),scene=document.getElementById('copyScene'),cards=[...document.querySelectorAll('.card')];const centerCard=cards.find(card=>card.classList.contains('pos2'))||cards[2];const title=(centerCard?.querySelector('h2')?.textContent||'').trim();const sceneIndex=({'CMS Soft & Tech':0,'CMS FinTech':1,'PV Education':2,'PV Health Care':3,'PV Mart':4})[title]??0;hero.classList.add('scene-changing');window.setTimeout(()=>{scene.style.backgroundImage=`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(heroScenes[sceneIndex])}")`;scene.style.backgroundSize=(sceneIndex===2)?"84.86% 84.86%":((sceneIndex===0||sceneIndex===4)?"82% 82%":"90% 90%");hero.classList.remove('scene-changing')},180)}
+
+(()=>{const cards=[...document.querySelectorAll('.card')],dots=[...document.querySelectorAll('.dots button')],playBtn=document.getElementById('play');let active=0,playing=true,timer=null;
+function render(){cards.forEach((card,i)=>{const position=(i-active+cards.length)%cards.length;card.className='card pos'+position;card.setAttribute('aria-hidden',position===0||position===4?'true':'false')});setHeroScene();dots.forEach((dot,i)=>dot.classList.toggle('active',i===active))}
+function next(){active=(active+1)%cards.length;render()}function prev(){active=(active+cards.length-1)%cards.length;render()}
+function start(){clearInterval(timer);if(playing)timer=setInterval(next,3000)}
+document.getElementById('next').addEventListener('click',()=>{next();start()});document.getElementById('prev').addEventListener('click',()=>{prev();start()});playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Ⅱ':'▶';playBtn.setAttribute('aria-label',playing?'Pause animation':'Play animation');start()});dots.forEach((dot,i)=>dot.addEventListener('click',()=>{active=i;render();start()}));
+const stage=document.querySelector('.stage');stage.addEventListener('mouseenter',()=>{if(playing)clearInterval(timer)});stage.addEventListener('mouseleave',start);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(timer);else start()});render();start();})();
+</script></body></html></template>
+<script>
+(function(){
+  const frame=document.getElementById('pvApprovedHero');
+  const source=document.getElementById('pvApprovedHeroSource');
+  const header=document.getElementById('mainHeader');
+  const topbar=document.querySelector('.topbar');
+  function sizeHero(){
+    const headerBottom=header ? header.getBoundingClientRect().bottom : (topbar ? topbar.getBoundingClientRect().bottom : 0);
+    const mobile=window.matchMedia('(max-width: 850px)').matches;
+    if(mobile && frame.contentDocument && frame.contentDocument.documentElement){
+      const doc=frame.contentDocument;
+      const contentHeight=Math.max(
+        doc.documentElement.scrollHeight || 0,
+        doc.body ? doc.body.scrollHeight : 0,
+        900
+      );
+      frame.style.height=contentHeight+'px';
+    }else{
+      const available=Math.max(480,window.innerHeight-Math.max(0,headerBottom));
+      frame.style.height=available+'px';
+    }
+  }
+  frame.addEventListener('load',function(){
+    sizeHero();
+    if(window.ResizeObserver && frame.contentDocument && frame.contentDocument.body){
+      new ResizeObserver(sizeHero).observe(frame.contentDocument.body);
+    }
+  });
+  frame.srcdoc=source.innerHTML;
+  sizeHero();
+  window.addEventListener('resize',sizeHero,{passive:true});
+  if(window.ResizeObserver && header){new ResizeObserver(sizeHero).observe(header);}
+})();
+</script>
+
+<!-- BUSINESS DIVISIONS -->
+<section class="business" id="business">
+
+    <div class="section-title">
+        <h2>Our Business Divisions</h2>
+        <p>Multiple Solutions, One Trusted Brand.</p>
     </div>
 
-    <h1>
-        Welcome to<br>
-        <span>PVrajCMS Group</span>
-    </h1>
+    <div class="cards">
 
-    <div class="year">
-        Happy New Year 2027
-    </div>
+        <!-- CMS SOFT & TECH -->
+        <div class="card soft">
 
-    <div class="stage">
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#45baff"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
-        <div class="ribbon"></div>
+                    <rect x="5" y="6" width="38" height="28" rx="4"
+                          fill="#102c50"/>
 
-        <div class="bow">🎀</div>
+                    <path d="M2 39h44l-4 4H6z"
+                          fill="#45baff"
+                          stroke="#45baff"/>
 
-        <div class="scissors">✂️</div>
+                    <path d="M12 12h24v16H12z"
+                          fill="#071b36"
+                          stroke="#45baff"/>
 
-    </div>
+                    <path d="M18 20h12M18 24h8"
+                          stroke="#b8e8ff"/>
+                </svg>
+            </div>
 
-    <div class="caption">
-        GRAND DIGITAL INAUGURATION
-    </div>
+            <h3>CMS Soft & Tech</h3>
 
-    <button class="start" id="start">
-        🌸 उद्घाटन समारोह शुरू करें
-    </button>
+            <p>
+                Website Development, Software,
+                IT Solutions & Business Automation
+            </p>
 
-    <button class="replay" id="replay">
-        समारोह दोबारा देखें
-    </button>
+            <a href="soft-tech/soft-index.html">
+                Explore Services <span>→</span>
+            </a>
+        </div>
 
-    <div class="note">
-        शुभारंभ · नई उम्मीदें · नई उपलब्धियाँ
+        <!-- CMS FINTECH -->
+        <div class="card fintech">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#36f59a"
+                     stroke-width="2.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M6 7v34h37"/>
+                    <path d="m10 32 10-10 8 5 14-17"/>
+                    <path d="M31 10h11v11"/>
+
+                    <circle cx="20" cy="22" r="2"
+                            fill="#36f59a" stroke="none"/>
+
+                    <circle cx="28" cy="27" r="2"
+                            fill="#36f59a" stroke="none"/>
+                </svg>
+            </div>
+
+            <h3>CMS FinTech</h3>
+
+            <p>
+                Trading Education, Market Tools
+                & Financial Technology
+            </p>
+
+            <a href="products.html#fintech">
+                Explore Services <span>→</span>
+            </a>
+        </div>
+
+        <!-- PV EDUCATION -->
+        <div class="card education">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#e0a5ff"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m3 17 21-10 21 10-21 10z"
+                          fill="#8d4ac9"/>
+
+                    <path d="M12 22v10c7 6 17 6 24 0V22"/>
+                    <path d="M44 18v13"/>
+
+                    <circle cx="44" cy="35" r="2"
+                            fill="#e0a5ff"/>
+                </svg>
+            </div>
+
+            <h3>PV Education</h3>
+
+            <p>
+                IAS / PCS Examination, Online Courses,
+                Tests & Study Material
+            </p>
+
+            <a href="products.html#education">
+                Explore Courses <span>→</span>
+            </a>
+        </div>
+
+        <!-- PV HEALTH CARE -->
+        <div class="card health">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#55f2ff"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M24 42S5 30 5 17C5 5 20 3 24 15
+                             C28 3 43 5 43 17
+                             C43 30 24 42 24 42Z"
+                          fill="#087c91"/>
+
+                    <path d="M24 14v18M15 23h18"
+                          stroke="#ffffff"
+                          stroke-width="3.5"/>
+                </svg>
+            </div>
+
+            <h3>PV Health Care</h3>
+
+            <p>
+                Healthcare Services
+                & Wellness Solutions
+            </p>
+
+            <a href="products.html#healthcare">
+                Explore More <span>→</span>
+            </a>
+        </div>
+
+        <!-- PV MART -->
+        <div class="card mart">
+
+            <div class="card-icon">
+                <svg viewBox="0 0 48 48"
+                     fill="none"
+                     stroke="#ffd16a"
+                     stroke-width="2.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M4 7h6l5 25h24l6-18H12"/>
+                    <path d="M16 19h25M18 25h21"/>
+
+                    <circle cx="19" cy="39" r="3"
+                            fill="#ffd16a"/>
+
+                    <circle cx="36" cy="39" r="3"
+                            fill="#ffd16a"/>
+                </svg>
+            </div>
+
+            <h3>PV Mart</h3>
+
+            <p>
+                Online Shopping
+                & Everyday Essentials
+            </p>
+
+            <a href="products.html#mart">
+                Shop Now <span>→</span>
+            </a>
+        </div>
+
     </div>
 
 </section>
 
-</main>
+<!-- COMPANY HIGHLIGHTS -->
+<section class="stats pv-highlights" aria-label="PVrajCMS Group highlights">
+    <div>
+        <strong>5</strong>
+        <span>Business Divisions</span>
+    </div>
+    <div>
+        <!-- Temporary display figure requested by the owner; replace with verified live data later. -->
+        <strong>600+</strong>
+        <span>Happy Customers</span>
+    </div>
+    <div>
+        <strong>5</strong>
+        <span>Core Sectors</span>
+    </div>
+    <div>
+        <strong>India</strong>
+        <span>Our Focus</span>
+    </div>
+</section>
 
-<script>
-(() => {
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
 
-    const panel = document.getElementById("ceremony");
-    const start = document.getElementById("start");
-    const replay = document.getElementById("replay");
+    <div class="about-content">
 
-    let rain;
-    let redirectTimer;
-    let cuttingTimer;
+        <p class="tag">ABOUT PVRAJCMS GROUP</p>
 
-    function shower() {
+        <h2>
+            Innovating Today<br>
+            for a Better Tomorrow
+        </h2>
 
-        const flowers = [
-            "🌸",
-            "🌼",
-            "🌺",
-            "🌷",
-            "✨"
-        ];
+        <p>
+            PVrajCMS Group is a multi-division company
+            focused on technology, finance, education,
+            healthcare and commerce.
 
-        for (let i = 0; i < 48; i++) {
+            We build innovative solutions for individuals
+            and businesses through technology,
+            digital innovation and trusted services.
+        </p>
 
-            const flower = document.createElement("span");
+        <a href="about.html" class="btn">
+            Know More →
+        </a>
 
-            flower.className = "flower";
+    </div>
 
-            flower.textContent =
-                flowers[Math.floor(Math.random() * flowers.length)];
+    <div class="values">
 
-            flower.style.left =
-                Math.random() * 100 + "vw";
+        <h3>🎯 Our Vision</h3>
+        <p>
+            To become a trusted brand in technology,
+            education and business.
+        </p>
 
-            flower.style.setProperty(
-                "--drift",
-                (Math.random() * 180 - 90) + "px"
-            );
+        <h3>⚙ Our Mission</h3>
+        <p>
+            Deliver innovative solutions for a smarter
+            and more prosperous future.
+        </p>
 
-            flower.style.animationDuration =
-                (3 + Math.random() * 4) + "s";
+        <h3>💎 Our Values</h3>
+        <p>
+            Innovation | Integrity | Customer First
+        </p>
 
-            flower.style.animationDelay =
-                (Math.random() * 1.2) + "s";
+    </div>
 
-            document.body.appendChild(flower);
+</section>
 
-            setTimeout(() => flower.remove(), 8500);
-        }
+<!-- WHY CHOOSE PVRAJCMS -->
+<section class="pv-why" id="why-pvraj">
+    <div class="pv-section-heading">
+        <span>THE PVRAJCMS DIFFERENCE</span>
+        <h2>One Group. Multiple Solutions.</h2>
+        <p>Connected expertise across technology, finance, education, healthcare and commerce.</p>
+    </div>
+    <div class="pv-why-grid">
+        <article class="pv-feature">
+            <span class="pv-feature-icon">✦</span>
+            <h3>Multiple Business Expertise</h3>
+            <p>Explore solutions across five focused business divisions under one group.</p>
+        </article>
+        <article class="pv-feature">
+            <span class="pv-feature-icon">◎</span>
+            <h3>Technology-Led Approach</h3>
+            <p>Practical digital tools and modern technology designed around real needs.</p>
+        </article>
+        <article class="pv-feature">
+            <span class="pv-feature-icon">◇</span>
+            <h3>Customer-First Thinking</h3>
+            <p>Clear communication, useful solutions and a focus on long-term relationships.</p>
+        </article>
+    </div>
+</section>
+
+<!-- FEATURED SOLUTIONS -->
+<section class="pv-solutions" id="featured-solutions">
+    <div class="pv-section-heading">
+        <span>WHAT WE DO</span>
+        <h2>Explore Our Solutions</h2>
+        <p>Discover the services and experiences available across PVrajCMS Group.</p>
+    </div>
+    <div class="pv-solutions-grid">
+        <a class="pv-solution" href="soft-tech/soft-index.html">
+            <span class="pv-solution-number">01</span>
+            <span class="pv-solution-title">Software &amp; Digital Solutions</span>
+            <span class="pv-solution-desc">Websites, software development and business automation.</span>
+            <span class="pv-solution-link">Explore CMS Soft &amp; Tech →</span>
+        </a>
+        <a class="pv-solution" href="products.html#fintech">
+            <span class="pv-solution-number">02</span>
+            <span class="pv-solution-title">Finance &amp; Market Solutions</span>
+            <span class="pv-solution-desc">Trading education, market tools and financial technology.</span>
+            <span class="pv-solution-link">Explore CMS FinTech →</span>
+        </a>
+        <a class="pv-solution" href="products.html#education">
+            <span class="pv-solution-number">03</span>
+            <span class="pv-solution-title">Education &amp; Learning</span>
+            <span class="pv-solution-desc">Exam preparation, online learning and study resources.</span>
+            <span class="pv-solution-link">Explore PV Education →</span>
+        </a>
+        <a class="pv-solution" href="products.html#healthcare">
+            <span class="pv-solution-number">04</span>
+            <span class="pv-solution-title">Healthcare &amp; Wellness</span>
+            <span class="pv-solution-desc">Healthcare services and wellness-focused solutions.</span>
+            <span class="pv-solution-link">Explore PV Health Care →</span>
+        </a>
+        <a class="pv-solution" href="products.html#mart">
+            <span class="pv-solution-number">05</span>
+            <span class="pv-solution-title">Shopping &amp; Essentials</span>
+            <span class="pv-solution-desc">An online shopping destination for everyday essentials.</span>
+            <span class="pv-solution-link">Explore PV Mart →</span>
+        </a>
+    </div>
+</section>
+
+<!-- HOMEPAGE CONTACT CALL TO ACTION -->
+<section class="pv-home-cta">
+    <div>
+        <span>LET'S BUILD SOMETHING BETTER</span>
+        <h2>Have a requirement or a business idea?</h2>
+        <p>Connect with PVrajCMS Group and explore the right solution for your needs.</p>
+    </div>
+    <a href="contact.html">Talk to Our Team <span>→</span></a>
+</section>
+
+<!-- PREMIUM PVRAJCMS GROUP FOOTER -->
+<footer class="pv-premium-footer" id="contact">
+    <div class="pv-footer-main">
+        <div class="pv-footer-brand">
+            <a class="pv-footer-logo-link" href="#page-top" aria-label="PVrajCMS Group Home">
+                <img src="images/pvrajcms-horizontal-logo.png"
+                     alt="PVrajCMS Group"
+                     class="footer-brand-logo">
+            </a>
+            <p class="pv-footer-tagline">Solutions for Every Need. A New Horizon for Every Dream.</p>
+            <p class="pv-footer-intro">
+                One Group. Multiple Solutions. Technology, finance, education,
+                healthcare and commerce — connected under one trusted brand.
+            </p>
+            <div class="pv-footer-social" aria-label="Social media">
+                <span>Follow Us</span>
+                <a href="#contact" aria-label="YouTube">YouTube</a>
+                <a href="#contact" aria-label="Facebook">Facebook</a>
+                <a href="#contact" aria-label="LinkedIn">LinkedIn</a>
+            </div>
+        </div>
+
+        <div class="pv-footer-column">
+            <h3>Quick Links</h3>
+            <a href="#page-top">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#business">Our Businesses</a>
+            <a href="#featured-solutions">Our Solutions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <div class="pv-footer-column">
+            <h3>Business Divisions</h3>
+            <a href="soft-tech/soft-index.html">CMS Soft &amp; Tech</a>
+            <a href="businesses.html">CMS FinTech</a>
+            <a href="businesses.html">PV Education</a>
+            <a href="businesses.html">PV Health Care</a>
+            <a href="businesses.html">PV Mart</a>
+        </div>
+
+        <div class="pv-footer-column pv-footer-contact">
+            <h3>Get in Touch</h3>
+            <p><span class="pv-footer-contact-icon">✉</span><a href="mailto:info@pvrajcms.com">info@pvrajcms.com</a></p>
+            <p><span class="pv-footer-contact-icon">☎</span><a href="tel:+918881022123">+91 88810 22123</a></p>
+            <p><span class="pv-footer-contact-icon">⌖</span><span>India</span></p>
+            <a class="pv-footer-contact-btn" href="contact.html">Let’s Talk <span>→</span></a>
+        </div>
+    </div>
+
+    <div class="pv-footer-bottom">
+        <span>© 2026 PVrajCMS Group. All Rights Reserved.</span>
+        <span>Engineering • Technology • Digital Innovation</span>
+        <a href="#page-top">Back to Top ↑</a>
+    </div>
+</footer>
+
+
+<script id="pvrajcms-mobile-menu-behavior">
+(function () {
+  const button = document.querySelector('#mainHeader .menu-toggle');
+  const nav = document.getElementById('navigation');
+  if (!button || !nav) return;
+  button.addEventListener('click', function () {
+    const isOpen = nav.classList.toggle('mobile-open');
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.innerHTML = isOpen ? '&times;' : '&#9776;';
+    button.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  });
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('mobile-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.innerHTML = '&#9776;';
+    });
+  });
+  document.addEventListener('click', function (event) {
+    if (!nav.contains(event.target) && !button.contains(event.target)) {
+      nav.classList.remove('mobile-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.innerHTML = '&#9776;';
     }
-
-    function runCeremony() {
-
-        clearInterval(rain);
-        clearTimeout(redirectTimer);
-        clearTimeout(cuttingTimer);
-
-        panel.classList.remove("cut", "cutting");
-
-        start.style.display = "none";
-        replay.style.display = "none";
-
-        shower();
-
-        rain = setInterval(shower, 1800);
-
-        setTimeout(() => {
-            panel.classList.add("cutting");
-        }, 700);
-
-        setTimeout(() => {
-
-            panel.classList.add("cut");
-
-            // रिबन कटने के बाद मुख्य वेबसाइट खुलेगी
-            redirectTimer = setTimeout(() => {
-                window.location.replace("https://pvrajcms.com/");
-            }, 1500);
-
-        }, 2300);
-    }
-
-    start.addEventListener("click", runCeremony);
-
-    replay.addEventListener("click", runCeremony);
-
+  });
 })();
 </script>
+
+<script src="script.js"></script>
 
 </body>
 </html>
