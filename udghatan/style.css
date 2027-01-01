@@ -4892,3 +4892,176 @@ img {
   }
 
 }
+
+/* ==========================================
+   PVRAJCMS - DIVYA JYOTI REMEMBRANCE EFFECT
+   Heavenly arrival of family members
+========================================== */
+
+.remembrance-person {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Divine golden aura behind every photo */
+.remembrance-divine-glow {
+  position: absolute !important;
+  inset: -15% !important;
+  z-index: 0 !important;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255,255,220,.95) 0%,
+      rgba(255,215,100,.55) 24%,
+      rgba(255,190,60,.18) 48%,
+      transparent 72%
+    );
+  animation: divineAuraPulse 3.5s ease-in-out infinite alternate;
+}
+
+/* Descending heavenly light rays */
+.remembrance-light-rays {
+  position: absolute !important;
+  inset: -25% -15% !important;
+  z-index: 1 !important;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .8;
+  background:
+    linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255,245,190,.22) 38%,
+      transparent 45%
+    ),
+    linear-gradient(
+      75deg,
+      transparent 48%,
+      rgba(255,255,220,.30) 54%,
+      transparent 61%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 65%,
+      rgba(255,215,120,.22) 72%,
+      transparent 79%
+    );
+  background-size: 200% 200%;
+  animation: divineRaysMove 5s ease-in-out infinite alternate;
+}
+
+/* Keep original portrait visible and unchanged */
+.remembrance-person-photo {
+  position: relative !important;
+  z-index: 3 !important;
+  filter:
+    drop-shadow(0 0 7px rgba(255,215,110,.65));
+}
+
+/* Divine light moving from top to bottom */
+.remembrance-light-rays::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 75%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(255,255,220,.30),
+    rgba(255,220,130,.12),
+    transparent
+  );
+  animation: divineLightArrival 4s ease-in-out infinite;
+}
+
+/* Rising heavenly sparkles */
+.remembrance-light-rays::after {
+  content: "✦     ✧      ✦";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -30px;
+  color: #ffe7a0;
+  font-size: 19px;
+  letter-spacing: 18px;
+  text-align: center;
+  text-shadow: 0 0 12px #ffd76a;
+  animation: divineSparklesRise 4s linear infinite;
+}
+
+/* Aura breathing effect */
+@keyframes divineAuraPulse {
+  0% {
+    opacity: .45;
+    transform: scale(.88);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: blur(2px);
+  }
+}
+
+/* Slowly moving rays */
+@keyframes divineRaysMove {
+  0% {
+    background-position: 0% 0%;
+    opacity: .35;
+  }
+  100% {
+    background-position: 100% 100%;
+    opacity: .95;
+  }
+}
+
+/* Light arriving from heaven */
+@keyframes divineLightArrival {
+  0% {
+    top: -100%;
+    opacity: 0;
+  }
+  35% {
+    opacity: .9;
+  }
+  100% {
+    top: 120%;
+    opacity: 0;
+  }
+}
+
+/* Small divine particles rising */
+@keyframes divineSparklesRise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-180px);
+    opacity: 0;
+  }
+}
+
+/* Mobile adjustment */
+@media (max-width: 600px) {
+  .remembrance-divine-glow {
+    inset: -8% !important;
+  }
+
+  .remembrance-light-rays {
+    opacity: .65;
+  }
+
+  .remembrance-light-rays::after {
+    font-size: 13px;
+    letter-spacing: 9px;
+  }
+}
