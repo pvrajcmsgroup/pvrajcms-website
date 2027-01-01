@@ -196,18 +196,19 @@ function startFamilyScene() {
 
 
 /* ==========================================
-   SCENE 3 - SEVEN FAMILY REMEMBRANCE
+   SCENE 3 - FAMILY REMEMBRANCE
+   ORIGINAL JPG PATHS
    ONE PHOTO EVERY 5 SECONDS
 ========================================== */
 
 const remembrancePortraits = [
-  "assets/family/demo-female-01.png",
-  "assets/family/demo-female-02.png",
-  "assets/family/demo-male-01.png",
-  "assets/family/demo-male-02.png",
-  "assets/family/demo-male-03.png",
-  "assets/family/demo-male-04.png",
-  "assets/family/demo-male-05.png"
+  "assets/demo-female-01.jpg",
+  "assets/demo-female-02.jpg",
+  "assets/demo-male-01.jpg",
+  "assets/demo-male-02.jpg",
+  "assets/demo-male-03.jpg",
+  "assets/demo-male-04.jpg",
+  "assets/demo-male-05.jpg"
 ];
 
 function playRemembranceSequence() {
@@ -229,7 +230,6 @@ function playRemembranceSequence() {
   clearRemembranceTimers();
 
   gallery.innerHTML = "";
-
   livingBlock.hidden = true;
 
   livingBlock.classList.remove(
@@ -292,33 +292,26 @@ function playRemembranceSequence() {
 
     gallery.appendChild(card);
 
-    /*
-      हर फोटो पिछले फोटो के 5 सेकंड बाद आएगी।
-      पहली फोटो 0.25 सेकंड पर आएगी।
-    */
-
+    // हर फोटो 5 सेकंड के अंतर पर आएगी।
     const arrivalTimer = setTimeout(() => {
       if (stage.hidden) return;
 
       card.classList.add("portrait-visible");
 
       console.log(
-        "Divya Jyoti Arrival:",
+        "Divya Jyoti Photo Arrival:",
         index + 1,
         "at",
         index * 5,
         "seconds"
       );
+
     }, index * 5000 + 250);
 
     remembranceTimers.push(arrivalTimer);
   });
 
-  /*
-    सातवीं फोटो के आने के बाद जीवित परिवार
-    की फोटो दिखाई जाएगी।
-  */
-
+  // सातवीं फोटो के बाद जीवित परिवार की फोटो।
   const livingTimer = setTimeout(() => {
     if (stage.hidden) return;
 
@@ -326,7 +319,6 @@ function playRemembranceSequence() {
 
     requestAnimationFrame(() => {
       livingBlock.classList.add("living-family-reveal");
-      livingBlock.classList.add("is-visible");
     });
 
   }, 37500);
@@ -334,7 +326,7 @@ function playRemembranceSequence() {
   remembranceTimers.push(livingTimer);
 
   console.log(
-    "Seven remembrance photos scheduled at 5-second intervals."
+    "Seven remembrance photos scheduled 5 seconds apart."
   );
 }
 
