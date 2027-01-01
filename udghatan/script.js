@@ -23,6 +23,7 @@ const scenes = {
 let ceremonyStarted = false;
 let sceneTimer = null;
 let mantraPlayer = null;
+let ribbonTimers = [];
 
 /* ==========================================
    SCENE TIMINGS - TOTAL 450 SECONDS
@@ -45,8 +46,7 @@ console.log("Total Ceremony Duration:", totalCeremonySeconds);
 
 
 /* ==========================================
-   GAYATRI MANTRA - T-SERIES
-   Anuradha Paudwal
+   GAYATRI MANTRA - YOUTUBE PLAYER
 ========================================== */
 
 function playMusic() {
@@ -83,7 +83,6 @@ function playMusic() {
   document.body.appendChild(player);
   mantraPlayer = player;
 
-  // Ceremony music player remains for 7 minutes 30 seconds.
   setTimeout(() => {
     if (mantraPlayer) {
       mantraPlayer.remove();
@@ -102,6 +101,11 @@ function clearSceneTimer() {
     clearTimeout(sceneTimer);
     sceneTimer = null;
   }
+}
+
+function clearRibbonTimers() {
+  ribbonTimers.forEach(timer => clearTimeout(timer));
+  ribbonTimers = [];
 }
 
 function hideAllScenes() {
@@ -187,16 +191,17 @@ function startFamilyScene() {
 
 /* ==========================================
    SCENE 3 - FAMILY REMEMBRANCE
+   CORRECT JPG PHOTO PATHS
 ========================================== */
 
 const remembrancePortraits = [
-  "assets/family/demo-female-01.png",
-  "assets/family/demo-female-02.png",
-  "assets/family/demo-male-01.png",
-  "assets/family/demo-male-02.png",
-  "assets/family/demo-male-03.png",
-  "assets/family/demo-male-04.png",
-  "assets/family/demo-male-05.png"
+  "assets/demo-female-01.jpg",
+  "assets/demo-female-02.jpg",
+  "assets/demo-male-01.jpg",
+  "assets/demo-male-02.jpg",
+  "assets/demo-male-03.jpg",
+  "assets/demo-male-04.jpg",
+  "assets/demo-male-05.jpg"
 ];
 
 function playRemembranceSequence() {
@@ -282,6 +287,8 @@ function playRemembranceSequence() {
   });
 
   setTimeout(() => {
+    if (!stage || stage.hidden) return;
+
     livingBlock.hidden = false;
 
     requestAnimationFrame(() => {
@@ -413,12 +420,95 @@ function createFireworks() {
 
 
 /* ==========================================
+   FLOWER GARLANDS AFTER RIBBON CUT
+========================================== */
+
+function createRibbonFlowerGarlands(stage) {
+  if (!stage) return;
+
+  const oldGarlands = stage.querySelector(
+    ".ribbon-flower-garlands"
+  );
+
+  if (oldGarlands) oldGarlands.remove();
+
+  const garlandLayer = document.createElement("div");
+  garlandLayer.className = "ribbon-flower-garlands";
+  garlandLayer.setAttribute("aria-hidden", "true");
+
+  garlandLayer.style.cssText = `
+    position:absolute;
+    top:0;
+    left:3%;
+    right:3%;
+    height:240px;
+    display:flex;
+    justify-content:space-around;
+    align-items:flex-start;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:130;
+  `;
+
+  const garlandFlowers = ["🌸", "🌼", "🌺", "🌷"];
+
+  for (let i = 0; i < 7; i++) {
+    const garland = document.createElement("div");
+    garland.className = "ribbon-flower-garland";
+
+    garland.style.cssText = `
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      transform-origin:top center;
+      animation:pvGarlandDrop 2.1s ${i * 0.13}s cubic-bezier(.2,.8,.2,1) both;
+      filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));
+    `;
+
+    const thread = document.createElement("span");
+    thread.textContent = "│";
+    thread.style.cssText = `
+      color:#d8b34e;
+      font-size:32px;
+      line-height:22px;
+    `;
+
+    garland.appendChild(thread);
+
+    for (let j = 0; j < 5; j++) {
+      const flower = document.createElement("span");
+
+      flower.textContent =
+        garlandFlowers[(i + j) % garlandFlowers.length];
+
+      flower.style.cssText = `
+        font-size:25px;
+        line-height:23px;
+      `;
+
+      garland.appendChild(flower);
+    }
+
+    garlandLayer.appendChild(garland);
+  }
+
+  stage.appendChild(garlandLayer);
+}
+
+
+/* ==========================================
    RIBBON CUTTING ANIMATION
 ========================================== */
 
 function prepareRibbonCutting() {
   const stage = scenes.ribbon;
   if (!stage) return;
+
+  clearRibbonTimers();
+
+  const ribbonArea = stage.querySelector(
+    ".ribbon-ceremony-area"
+  );
 
   const ribbonLine = stage.querySelector(".ribbon-line");
   const leftRibbon = stage.querySelector(".ribbon-left");
@@ -433,7 +523,10 @@ function prepareRibbonCutting() {
     return;
   }
 
-  // Make the ribbon decorations visible despite old CSS hiding them.
+  if (ribbonArea) {
+    ribbonArea.classList.remove("ribbon-cutting");
+  }
+
   ribbonLine.style.cssText = `
     display:flex !important;
     position:relative;
@@ -483,27 +576,44 @@ function prepareRibbonCutting() {
     `;
   }
 
-  // Reset animation if the ceremony is replayed.
   leftRibbon.style.transform = "translateX(0)";
   rightRibbon.style.transform = "translateX(0)";
   leftRibbon.style.opacity = "1";
   rightRibbon.style.opacity = "1";
   scissors.style.opacity = "0";
 
-  if (bow) bow.style.opacity = "1";
+  if (bow) {
+    bow.style.opacity = "1";
+    bow.style.transform = "translate(-50%,-50%)";
+  }
 
-  // After a short wait, scissors arrive at the center.
-  setTimeout(() => {
-    if (!stage || stage.hidden) return;
+  const oldGarlands = stage.querySelector(
+    ".ribbon-flower-garlands"
+  );
+
+  if (oldGarlands) oldGarlands.remove();
+
+  const message = stage.querySelector(
+    ".ribbon-action-message"
+  );
+
+  if (message) {
+    message.classList.remove("ribbon-cut-success");
+  }
+
+  // कैंची रिबन की ओर आएगी।
+  ribbonTimers.push(setTimeout(() => {
+    if (stage.hidden) return;
 
     scissors.style.opacity = "1";
     scissors.style.transform =
       "translateX(-50%) rotate(0deg) scale(1)";
-  }, 8000);
 
-  // Scissors close and cut the ribbon.
-  setTimeout(() => {
-    if (!stage || stage.hidden) return;
+  }, 8000));
+
+  // कैंची रिबन काटेगी।
+  ribbonTimers.push(setTimeout(() => {
+    if (stage.hidden) return;
 
     scissors.style.transform =
       "translateX(-50%) rotate(35deg) scale(1.15)";
@@ -523,14 +633,27 @@ function prepareRibbonCutting() {
     leftRibbon.style.opacity = ".25";
     rightRibbon.style.opacity = ".25";
 
-    const message = stage.querySelector(".ribbon-action-message");
+    if (ribbonArea) {
+      ribbonArea.classList.add("ribbon-cutting");
+    }
 
     if (message) {
       message.classList.add("ribbon-cut-success");
     }
 
     console.log("Ribbon cutting animation completed.");
-  }, 12500);
+
+  }, 12500));
+
+  // रिबन कटने के बाद फूलों की लड़ी नीचे आएगी।
+  ribbonTimers.push(setTimeout(() => {
+    if (stage.hidden) return;
+
+    createRibbonFlowerGarlands(stage);
+
+    console.log("Flower garlands dropped after ribbon cutting.");
+
+  }, 14000));
 }
 
 
@@ -613,6 +736,7 @@ function startThankYouScene() {
 
 function finishCeremony() {
   clearSceneTimer();
+  clearRibbonTimers();
 
   console.log(
     "PVrajCMS Digital Inauguration Completed"
@@ -631,7 +755,7 @@ function finishCeremony() {
 if (startButton) {
   startButton.addEventListener(
     "click",
-    async function () {
+    function () {
 
       if (ceremonyStarted) return;
 
@@ -642,7 +766,6 @@ if (startButton) {
       startButton.textContent =
         "समारोह शुरू हो रहा है...";
 
-      // Browser user interaction allows playback attempt.
       playMusic();
 
       startWelcomeScene();
@@ -689,6 +812,27 @@ animationStyle.textContent = `
   }
 }
 
+@keyframes pvGarlandDrop {
+  0% {
+    transform:translateY(-260px) rotate(-12deg);
+    opacity:0;
+  }
+
+  65% {
+    transform:translateY(12px) rotate(5deg);
+    opacity:1;
+  }
+
+  82% {
+    transform:translateY(-5px) rotate(-3deg);
+  }
+
+  100% {
+    transform:translateY(0) rotate(0);
+    opacity:1;
+  }
+}
+
 .ribbon-action-message {
   transition:all 1s ease;
 }
@@ -702,6 +846,7 @@ animationStyle.textContent = `
     transform:scale(.8);
     opacity:.2;
   }
+
   100% {
     transform:scale(1);
     opacity:1;
@@ -720,6 +865,7 @@ document.head.appendChild(animationStyle);
 
 window.addEventListener("beforeunload", function () {
   clearSceneTimer();
+  clearRibbonTimers();
 });
 
 
