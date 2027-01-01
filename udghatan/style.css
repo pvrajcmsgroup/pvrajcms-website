@@ -4085,3 +4085,178 @@ img {
 @media (max-width: 480px) {
   .havan-mantra { width: 82vw; max-width: 82vw; font-size: 13px; }
 }
+
+/* ==========================================
+   PVRAJCMS GRAND RIBBON CUTTING
+   REALISTIC MOTION EFFECT
+========================================== */
+
+.ribbon-ceremony-area {
+  position: relative;
+  overflow: visible;
+  padding-top: 35px;
+}
+
+/* Ribbon visibility */
+.ribbon-ceremony-area .ribbon-line {
+  display: flex !important;
+  position: relative;
+  width: min(650px, 90%);
+  height: 45px;
+  margin: 25px auto;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.ribbon-ceremony-area .ribbon-part {
+  display: block !important;
+  width: 50%;
+  height: 17px;
+  background: linear-gradient(
+    180deg,
+    #ffe7a0,
+    #d71935,
+    #8b0017
+  );
+  border: 1px solid #ffd76a;
+  box-shadow: 0 4px 12px #0005;
+  transition:
+    transform 1.4s cubic-bezier(.2,.8,.2,1),
+    opacity 1.4s ease;
+}
+
+.ribbon-ceremony-area .ribbon-bow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 38px;
+  z-index: 25;
+  transition: .6s ease;
+}
+
+/* Scissors motion */
+.ribbon-ceremony-area .ribbon-scissors {
+  display: block !important;
+  position: absolute;
+  left: 50%;
+  top: -45px;
+  z-index: 30;
+  font-size: 44px;
+  opacity: 0;
+  transform: translate(-50%,-30px) rotate(-35deg);
+  transition: all 1s ease;
+  filter: drop-shadow(0 0 10px gold);
+}
+
+/* Cutting state */
+.ribbon-ceremony-area.ribbon-cutting .ribbon-scissors {
+  opacity: 1;
+  transform: translate(-50%,12px) rotate(0deg);
+}
+
+.ribbon-ceremony-area.ribbon-cutting .ribbon-left {
+  transform: translate(-100px,-18px) rotate(-14deg);
+}
+
+.ribbon-ceremony-area.ribbon-cutting .ribbon-right {
+  transform: translate(100px,18px) rotate(14deg);
+}
+
+.ribbon-ceremony-area.ribbon-cutting .ribbon-bow {
+  opacity: 0;
+  transform: translate(-50%,-50%) scale(.1);
+}
+
+/* Hanging flower garlands */
+.ribbon-flower-garlands {
+  position: absolute;
+  inset: -30px 0 auto;
+  height: 230px;
+  display: flex;
+  justify-content: space-around;
+  pointer-events: none;
+  z-index: 35;
+  overflow: hidden;
+}
+
+.ribbon-flower-garland {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: ribbonGarlandDrop 2s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.ribbon-flower-garland::before {
+  content: "";
+  width: 3px;
+  height: 45px;
+  background: #d5a83b;
+}
+
+.ribbon-flower-garland span {
+  display: block;
+  font-size: 25px;
+  line-height: 23px;
+  text-shadow: 0 2px 5px #0005;
+}
+
+@keyframes ribbonGarlandDrop {
+  0% {
+    transform: translateY(-260px) rotate(-12deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(12px) rotate(5deg);
+    opacity: 1;
+  }
+  82% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Celebration message */
+.ribbon-action-message {
+  transition: all 1s ease;
+}
+
+.ribbon-cut-success {
+  animation: ribbonSuccessGlow 1.5s ease both;
+}
+
+@keyframes ribbonSuccessGlow {
+  0% {
+    transform: scale(.85);
+    opacity: .2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    text-shadow: 0 0 18px #ffd76a;
+  }
+}
+
+@media (max-width: 600px) {
+  .ribbon-ceremony-area .ribbon-line {
+    width: 88%;
+  }
+
+  .ribbon-ceremony-area.ribbon-cutting .ribbon-left {
+    transform: translate(-45px,-12px) rotate(-12deg);
+  }
+
+  .ribbon-ceremony-area.ribbon-cutting .ribbon-right {
+    transform: translate(45px,12px) rotate(12deg);
+  }
+
+  .ribbon-flower-garlands span {
+    font-size: 19px;
+    line-height: 19px;
+  }
+}
