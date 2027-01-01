@@ -20,16 +20,12 @@ const scenes = {
   thanks: document.getElementById("thankYouStage")
 };
 
-const musicUpload = document.getElementById("musicUpload");
-const backgroundMusic = document.getElementById("backgroundMusic");
-
 let ceremonyStarted = false;
 let sceneTimer = null;
-let musicURL = null;
-let flowerInterval = null;
+let mantraPlayer = null;
 
 /* ==========================================
-   SCENE TIMINGS
+   SCENE TIMINGS - TOTAL 450 SECONDS
 ========================================== */
 
 const timings = {
@@ -45,53 +41,57 @@ const timings = {
 const totalCeremonySeconds = Object.values(timings)
   .reduce((total, seconds) => total + seconds, 0);
 
-console.log(
-  "Total Ceremony Duration:",
-  totalCeremonySeconds,
-  "seconds"
-);
+console.log("Total Ceremony Duration:", totalCeremonySeconds);
+
 
 /* ==========================================
-   BACKGROUND MUSIC
+   GAYATRI MANTRA - T-SERIES
+   Anuradha Paudwal
 ========================================== */
 
-if (musicUpload && backgroundMusic) {
-  musicUpload.addEventListener("change", function () {
-    const file = this.files[0];
+function playMusic() {
+  if (mantraPlayer) return;
 
-    if (!file) return;
+  const player = document.createElement("iframe");
 
-    if (!file.type.startsWith("audio/")) {
-      alert("कृपया MP3 या WAV Audio File चुनें।");
-      this.value = "";
-      return;
+  player.id = "pvGayatriMantraPlayer";
+
+  player.src =
+    "https://www.youtube.com/embed/nwRoHC83wx0" +
+    "?autoplay=1&controls=1&rel=0&playsinline=1";
+
+  player.title = "Gayatri Mantra - Anuradha Paudwal - T-Series Bhakti Sagar";
+
+  player.allow =
+    "autoplay; encrypted-media; picture-in-picture; fullscreen";
+
+  player.allowFullscreen = true;
+
+  player.style.cssText = `
+    position:fixed;
+    width:220px;
+    height:124px;
+    right:12px;
+    bottom:12px;
+    z-index:10000;
+    border:2px solid #d9b45b;
+    border-radius:10px;
+    background:#06152f;
+    box-shadow:0 0 20px rgba(255,215,100,.35);
+  `;
+
+  document.body.appendChild(player);
+  mantraPlayer = player;
+
+  // Ceremony music player remains for 7 minutes 30 seconds.
+  setTimeout(() => {
+    if (mantraPlayer) {
+      mantraPlayer.remove();
+      mantraPlayer = null;
     }
-
-    if (musicURL) {
-      URL.revokeObjectURL(musicURL);
-    }
-
-    musicURL = URL.createObjectURL(file);
-    backgroundMusic.src = musicURL;
-    backgroundMusic.loop = true;
-    backgroundMusic.load();
-
-    console.log("Background music selected:", file.name);
-    alert("Background Music सफलतापूर्वक चुन लिया गया है।");
-  });
+  }, 450000);
 }
 
-async function playMusic() {
-  if (!backgroundMusic || !backgroundMusic.src) {
-    return;
-  }
-
-  try {
-    await backgroundMusic.play();
-  } catch (error) {
-    console.warn("Music playback could not start:", error);
-  }
-}
 
 /* ==========================================
    SCENE MANAGEMENT
@@ -110,9 +110,7 @@ function hideAllScenes() {
   }
 
   Object.values(scenes).forEach(scene => {
-    if (scene) {
-      scene.hidden = true;
-    }
+    if (scene) scene.hidden = true;
   });
 }
 
@@ -144,20 +142,22 @@ function scheduleNext(callback, seconds) {
   }, seconds * 1000);
 }
 
+
 /* ==========================================
-   SCENE 1 - WELCOME
+   SCENE 1 - HAVAN / WELCOME
 ========================================== */
 
 function startWelcomeScene() {
   if (!showScene(scenes.welcome)) return;
 
-  console.log("Scene 1: Welcome");
+  console.log("Scene 1: Havan and Welcome");
 
   scheduleNext(
     startFamilyScene,
     timings.welcome
   );
 }
+
 
 /* ==========================================
    SCENE 2 - FAMILY ARRIVAL
@@ -184,18 +184,19 @@ function startFamilyScene() {
   );
 }
 
+
 /* ==========================================
    SCENE 3 - FAMILY REMEMBRANCE
 ========================================== */
 
 const remembrancePortraits = [
-  "assets/demo-female-01.jpg",
-  "assets/demo-female-02.jpg",
-  "assets/demo-male-01.jpg",
-  "assets/demo-male-02.jpg",
-  "assets/demo-male-03.jpg",
-  "assets/demo-male-04.jpg",
-  "assets/demo-male-05.jpg"
+  "assets/family/demo-female-01.png",
+  "assets/family/demo-female-02.png",
+  "assets/family/demo-male-01.png",
+  "assets/family/demo-male-02.png",
+  "assets/family/demo-male-03.png",
+  "assets/family/demo-male-04.png",
+  "assets/family/demo-male-05.png"
 ];
 
 function playRemembranceSequence() {
@@ -210,12 +211,11 @@ function playRemembranceSequence() {
     : null;
 
   if (!gallery || !livingBlock) {
-    console.error("Scene 3 containers missing.");
+    console.error("Remembrance containers missing.");
     return;
   }
 
   gallery.innerHTML = "";
-
   livingBlock.hidden = true;
 
   livingBlock.classList.remove(
@@ -233,7 +233,6 @@ function playRemembranceSequence() {
     rays.className = "remembrance-light-rays";
 
     const img = document.createElement("img");
-
     img.className = "remembrance-person-photo";
     img.src = src;
     img.alt = "परिवार के दिवंगत सदस्य " + (index + 1);
@@ -250,7 +249,6 @@ function playRemembranceSequence() {
 
     for (let i = 0; i < 12; i++) {
       const petal = document.createElement("span");
-
       petal.textContent = "🌸";
 
       petal.style.setProperty(
@@ -291,8 +289,6 @@ function playRemembranceSequence() {
         "living-family-reveal"
       );
     });
-
-    console.log("Living family photo revealed.");
   }, 13500);
 
   console.log("Seven remembrance photos started.");
@@ -311,20 +307,17 @@ function startRemembranceScene() {
   );
 }
 
+
 /* ==========================================
    FLOWER PETAL EFFECT
 ========================================== */
 
 function createPetals() {
   const stage = scenes.ribbon;
-
   if (!stage) return;
 
   const oldLayer = stage.querySelector(".petal-layer");
-
-  if (oldLayer) {
-    oldLayer.remove();
-  }
+  if (oldLayer) oldLayer.remove();
 
   const layer = document.createElement("div");
   layer.className = "petal-layer";
@@ -334,7 +327,7 @@ function createPetals() {
     inset:0;
     overflow:hidden;
     pointer-events:none;
-    z-index:10;
+    z-index:100;
   `;
 
   stage.appendChild(layer);
@@ -374,20 +367,17 @@ function createPetals() {
   }
 }
 
+
 /* ==========================================
    GOLDEN FIREWORKS
 ========================================== */
 
 function createFireworks() {
   const stage = scenes.ribbon;
-
   if (!stage) return;
 
   const oldLayer = stage.querySelector(".firework-layer");
-
-  if (oldLayer) {
-    oldLayer.remove();
-  }
+  if (oldLayer) oldLayer.remove();
 
   const layer = document.createElement("div");
   layer.className = "firework-layer";
@@ -397,12 +387,12 @@ function createFireworks() {
     inset:0;
     overflow:hidden;
     pointer-events:none;
-    z-index:11;
+    z-index:101;
   `;
 
   stage.appendChild(layer);
 
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 24; i++) {
     const spark = document.createElement("span");
 
     spark.textContent = "✦";
@@ -421,6 +411,129 @@ function createFireworks() {
   }
 }
 
+
+/* ==========================================
+   RIBBON CUTTING ANIMATION
+========================================== */
+
+function prepareRibbonCutting() {
+  const stage = scenes.ribbon;
+  if (!stage) return;
+
+  const ribbonLine = stage.querySelector(".ribbon-line");
+  const leftRibbon = stage.querySelector(".ribbon-left");
+  const rightRibbon = stage.querySelector(".ribbon-right");
+  const scissors = stage.querySelector(".ribbon-scissors");
+  const bow = stage.querySelector(".ribbon-bow");
+
+  if (!ribbonLine || !leftRibbon || !rightRibbon || !scissors) {
+    console.warn(
+      "Ribbon decorations not found in index.html."
+    );
+    return;
+  }
+
+  // Make the ribbon decorations visible despite old CSS hiding them.
+  ribbonLine.style.cssText = `
+    display:flex !important;
+    position:relative;
+    width:min(650px,90%);
+    height:48px;
+    margin:18px auto;
+    align-items:center;
+    justify-content:center;
+    z-index:120;
+  `;
+
+  [leftRibbon, rightRibbon].forEach(part => {
+    part.style.cssText = `
+      display:block !important;
+      width:50%;
+      height:18px;
+      background:linear-gradient(180deg,#ffed9b,#d71935,#9d071c);
+      border:1px solid #ffd76a;
+      box-shadow:0 3px 12px rgba(0,0,0,.35);
+      transition:transform 1.8s ease,opacity 1.8s ease;
+    `;
+  });
+
+  scissors.style.cssText = `
+    display:block !important;
+    position:absolute;
+    left:50%;
+    top:-48px;
+    transform:translateX(-50%) rotate(-35deg) scale(.6);
+    font-size:42px;
+    opacity:0;
+    z-index:125;
+    transition:all 1.2s ease;
+    filter:drop-shadow(0 0 10px gold);
+  `;
+
+  if (bow) {
+    bow.style.cssText = `
+      display:block !important;
+      position:absolute;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+      font-size:38px;
+      z-index:126;
+      transition:opacity .5s ease, transform .7s ease;
+    `;
+  }
+
+  // Reset animation if the ceremony is replayed.
+  leftRibbon.style.transform = "translateX(0)";
+  rightRibbon.style.transform = "translateX(0)";
+  leftRibbon.style.opacity = "1";
+  rightRibbon.style.opacity = "1";
+  scissors.style.opacity = "0";
+
+  if (bow) bow.style.opacity = "1";
+
+  // After a short wait, scissors arrive at the center.
+  setTimeout(() => {
+    if (!stage || stage.hidden) return;
+
+    scissors.style.opacity = "1";
+    scissors.style.transform =
+      "translateX(-50%) rotate(0deg) scale(1)";
+  }, 8000);
+
+  // Scissors close and cut the ribbon.
+  setTimeout(() => {
+    if (!stage || stage.hidden) return;
+
+    scissors.style.transform =
+      "translateX(-50%) rotate(35deg) scale(1.15)";
+
+    if (bow) {
+      bow.style.opacity = "0";
+      bow.style.transform =
+        "translate(-50%,-50%) scale(.2)";
+    }
+
+    leftRibbon.style.transform =
+      "translate(-90px,-18px) rotate(-15deg)";
+
+    rightRibbon.style.transform =
+      "translate(90px,18px) rotate(15deg)";
+
+    leftRibbon.style.opacity = ".25";
+    rightRibbon.style.opacity = ".25";
+
+    const message = stage.querySelector(".ribbon-action-message");
+
+    if (message) {
+      message.classList.add("ribbon-cut-success");
+    }
+
+    console.log("Ribbon cutting animation completed.");
+  }, 12500);
+}
+
+
 /* ==========================================
    SCENE 4 - GRAND INAUGURATION
 ========================================== */
@@ -432,12 +545,14 @@ function startRibbonScene() {
 
   createPetals();
   createFireworks();
+  prepareRibbonCutting();
 
   scheduleNext(
     startServicesScene,
     timings.ribbon
   );
 }
+
 
 /* ==========================================
    SCENE 5 - SERVICES REVEAL
@@ -464,6 +579,7 @@ function startServicesScene() {
   );
 }
 
+
 /* ==========================================
    SCENE 6 - FINAL FAMILY MESSAGE
 ========================================== */
@@ -478,6 +594,7 @@ function startFinalScene() {
     timings.final
   );
 }
+
 
 /* ==========================================
    SCENE 7 - THANK YOU
@@ -506,6 +623,7 @@ function finishCeremony() {
   );
 }
 
+
 /* ==========================================
    START CEREMONY
 ========================================== */
@@ -514,6 +632,7 @@ if (startButton) {
   startButton.addEventListener(
     "click",
     async function () {
+
       if (ceremonyStarted) return;
 
       ceremonyStarted = true;
@@ -523,7 +642,8 @@ if (startButton) {
       startButton.textContent =
         "समारोह शुरू हो रहा है...";
 
-      await playMusic();
+      // Browser user interaction allows playback attempt.
+      playMusic();
 
       startWelcomeScene();
     }
@@ -531,6 +651,7 @@ if (startButton) {
 } else {
   console.error("Start Ceremony button not found.");
 }
+
 
 /* ==========================================
    DYNAMIC ANIMATION CSS
@@ -568,15 +689,30 @@ animationStyle.textContent = `
   }
 }
 
-.ribbon-left,
-.ribbon-right,
-.ribbon-scissors {
-  will-change:transform;
+.ribbon-action-message {
+  transition:all 1s ease;
+}
+
+.ribbon-cut-success {
+  animation:pvRibbonSuccess 1.5s ease both;
+}
+
+@keyframes pvRibbonSuccess {
+  0% {
+    transform:scale(.8);
+    opacity:.2;
+  }
+  100% {
+    transform:scale(1);
+    opacity:1;
+    text-shadow:0 0 18px rgba(255,215,100,.7);
+  }
 }
 
 `;
 
 document.head.appendChild(animationStyle);
+
 
 /* ==========================================
    CLEANUP
@@ -584,11 +720,8 @@ document.head.appendChild(animationStyle);
 
 window.addEventListener("beforeunload", function () {
   clearSceneTimer();
-
-  if (musicURL) {
-    URL.revokeObjectURL(musicURL);
-  }
 });
+
 
 /* ==========================================
    PROJECT READY
@@ -602,11 +735,13 @@ console.log(
   "Seven scenes configured for 450 seconds (7 minutes 30 seconds)."
 );
 
+
 /* ==========================================
    CONTINUOUS FLOWER RAIN
 ========================================== */
 
 (function startGlobalFlowerRain() {
+
   const flowerLayer = document.createElement("div");
 
   flowerLayer.id = "pvGlobalFlowerRain";
@@ -662,6 +797,7 @@ console.log(
   const flowerStyle = document.createElement("style");
 
   flowerStyle.textContent = `
+
     @keyframes pvGlobalFlowerFall {
       0% {
         transform:translate3d(0,-20px,0) rotate(0deg);
@@ -689,6 +825,7 @@ console.log(
         opacity:0;
       }
     }
+
   `;
 
   document.head.appendChild(flowerStyle);
@@ -697,9 +834,10 @@ console.log(
     setTimeout(createFlower, i * 250);
   }
 
-  flowerInterval = setInterval(createFlower, 420);
+  setInterval(createFlower, 420);
 
   console.log(
     "PVrajCMS: Continuous flower rain enabled."
   );
+
 })();
