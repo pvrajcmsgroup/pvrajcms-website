@@ -4576,3 +4576,319 @@ img {
   }
 
 }
+
+/* ==========================================
+   PVRAJCMS MOBILE VIEW FINAL FIX
+   DESKTOP DESIGN UNCHANGED
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Welcome screen */
+  .welcome-screen {
+    min-height: 100svh;
+    padding: 16px 14px 25px;
+  }
+
+  .brand-header {
+    gap: 10px;
+    align-items: center;
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+
+  .brand-text h1 {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .brand-text p {
+    font-size: 8px;
+    letter-spacing: .5px;
+  }
+
+  .welcome-content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 15px auto;
+  }
+
+  .welcome-info {
+    padding: 8px 0;
+    text-align: center;
+  }
+
+  .welcome-info h2 {
+    font-size: 27px;
+    line-height: 1.35;
+  }
+
+  .welcome-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .building-image {
+    height: 210px;
+    object-fit: cover;
+  }
+
+  .music-panel {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .music-panel input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .start-button {
+    width: 100%;
+    padding: 14px;
+  }
+
+  /* Common ceremony scenes */
+  .ceremony-stage,
+  .family-arrival-stage,
+  .remembrance-stage,
+  .ribbon-stage,
+  .services-reveal-stage {
+    width: 100%;
+    min-height: 100svh;
+    padding: 16px 12px 22px;
+  }
+
+  .ceremony-top img,
+  .family-scene-header img,
+  .remembrance-header img,
+  .ribbon-header img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .ceremony-top p,
+  .family-scene-header p,
+  .remembrance-header p,
+  .ribbon-header p {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* Headings */
+  .scene-content {
+    padding: 16px 4px;
+  }
+
+  .scene-content h2,
+  .family-scene-heading h2,
+  .remembrance-content h2,
+  .ribbon-content h2 {
+    font-size: 27px;
+    line-height: 1.4;
+    margin: 10px 0;
+  }
+
+  .scene-message,
+  .family-scene-heading > p:last-child,
+  .remembrance-intro,
+  .ribbon-subtitle {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .scene-decoration {
+    font-size: 25px;
+    letter-spacing: 7px;
+    margin: 15px 0;
+  }
+
+  /* Family photo gallery */
+  .family-demo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .family-demo-card {
+    padding: 5px;
+    border-radius: 9px;
+  }
+
+  .family-demo-card img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+  }
+
+  .family-demo-card figcaption {
+    font-size: 11px;
+    padding: 7px 2px;
+  }
+
+  .family-scene-heading {
+    margin: 15px auto;
+  }
+
+  .family-scene-message {
+    gap: 8px;
+    margin: 18px auto;
+    flex-wrap: wrap;
+  }
+
+  .family-scene-message h3 {
+    font-size: 16px;
+  }
+
+  /* Remembrance */
+  .remembrance-content {
+    padding: 12px 0;
+  }
+
+  .remembrance-photo-frame {
+    width: 145px;
+    height: 145px;
+  }
+
+  .remembrance-message {
+    padding: 12px;
+  }
+
+  .remembrance-message p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* Ribbon cutting */
+  .ribbon-stage {
+    padding: 12px 10px 20px;
+  }
+
+  .ribbon-content {
+    padding: 12px 0;
+  }
+
+  .ribbon-content h2 {
+    font-size: 27px;
+  }
+
+  .ribbon-subtitle {
+    font-size: 13px;
+  }
+
+  .ribbon-ceremony-area {
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .ribbon-guest {
+    width: 100%;
+  }
+
+  .father-photo {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 38svh;
+    object-fit: contain;
+    margin: 0 auto 8px;
+  }
+
+  .ribbon-guest h3 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .ribbon-guest p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .ribbon-action-message {
+    margin: 12px auto;
+  }
+
+  .ribbon-action-message h3 {
+    font-size: 18px;
+  }
+
+  .ribbon-action-message p {
+    font-size: 12px;
+  }
+
+  .ribbon-footer,
+  .scene-footer,
+  .family-scene-footer {
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 10px 3px;
+  }
+
+  /* Flower garlands should not cover mobile heading */
+  .ribbon-flower-garlands {
+    top: 95px !important;
+    height: 145px !important;
+    left: 2% !important;
+    right: 2% !important;
+  }
+
+  .ribbon-flower-garland span {
+    font-size: 16px !important;
+    line-height: 16px !important;
+  }
+
+  /* Smaller scissors */
+  .ribbon-scissors {
+    font-size: 30px !important;
+  }
+
+  /* Smaller music player on mobile */
+  iframe#pvGayatriMantraPlayer {
+    width: 112px !important;
+    height: 63px !important;
+    right: 7px !important;
+    bottom: 7px !important;
+  }
+
+}
+
+/* Extra small phones */
+@media screen and (max-width: 380px) {
+
+  .welcome-info h2 {
+    font-size: 24px;
+  }
+
+  .scene-content h2,
+  .family-scene-heading h2,
+  .remembrance-content h2,
+  .ribbon-content h2 {
+    font-size: 24px;
+  }
+
+  .family-demo-gallery {
+    gap: 7px;
+  }
+
+  .family-demo-card img {
+    height: 115px;
+  }
+
+  .father-photo {
+    max-height: 34svh;
+  }
+
+}
