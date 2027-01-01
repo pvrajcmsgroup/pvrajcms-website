@@ -24,6 +24,7 @@ let ceremonyStarted = false;
 let sceneTimer = null;
 let mantraPlayer = null;
 let ribbonTimers = [];
+let remembranceTimers = [];
 
 /* ==========================================
    SCENE TIMINGS - TOTAL 450 SECONDS
@@ -108,6 +109,11 @@ function clearRibbonTimers() {
   ribbonTimers = [];
 }
 
+function clearRemembranceTimers() {
+  remembranceTimers.forEach(timer => clearTimeout(timer));
+  remembranceTimers = [];
+}
+
 function hideAllScenes() {
   if (welcomeScreen) {
     welcomeScreen.hidden = true;
@@ -190,18 +196,18 @@ function startFamilyScene() {
 
 
 /* ==========================================
-   SCENE 3 - FAMILY REMEMBRANCE
-   CORRECT JPG PHOTO PATHS
+   SCENE 3 - SEVEN FAMILY REMEMBRANCE
+   ONE PHOTO EVERY 5 SECONDS
 ========================================== */
 
 const remembrancePortraits = [
-  "assets/demo-female-01.jpg",
-  "assets/demo-female-02.jpg",
-  "assets/demo-male-01.jpg",
-  "assets/demo-male-02.jpg",
-  "assets/demo-male-03.jpg",
-  "assets/demo-male-04.jpg",
-  "assets/demo-male-05.jpg"
+  "assets/family/demo-female-01.png",
+  "assets/family/demo-female-02.png",
+  "assets/family/demo-male-01.png",
+  "assets/family/demo-male-02.png",
+  "assets/family/demo-male-03.png",
+  "assets/family/demo-male-04.png",
+  "assets/family/demo-male-05.png"
 ];
 
 function playRemembranceSequence() {
@@ -220,11 +226,15 @@ function playRemembranceSequence() {
     return;
   }
 
+  clearRemembranceTimers();
+
   gallery.innerHTML = "";
+
   livingBlock.hidden = true;
 
   livingBlock.classList.remove(
-    "living-family-reveal"
+    "living-family-reveal",
+    "is-visible"
   );
 
   remembrancePortraits.forEach((src, index) => {
@@ -254,6 +264,7 @@ function playRemembranceSequence() {
 
     for (let i = 0; i < 12; i++) {
       const petal = document.createElement("span");
+
       petal.textContent = "🌸";
 
       petal.style.setProperty(
@@ -281,24 +292,50 @@ function playRemembranceSequence() {
 
     gallery.appendChild(card);
 
-    setTimeout(() => {
+    /*
+      हर फोटो पिछले फोटो के 5 सेकंड बाद आएगी।
+      पहली फोटो 0.25 सेकंड पर आएगी।
+    */
+
+    const arrivalTimer = setTimeout(() => {
+      if (stage.hidden) return;
+
       card.classList.add("portrait-visible");
-    }, index * 1700 + 250);
+
+      console.log(
+        "Divya Jyoti Arrival:",
+        index + 1,
+        "at",
+        index * 5,
+        "seconds"
+      );
+    }, index * 5000 + 250);
+
+    remembranceTimers.push(arrivalTimer);
   });
 
-  setTimeout(() => {
-    if (!stage || stage.hidden) return;
+  /*
+    सातवीं फोटो के आने के बाद जीवित परिवार
+    की फोटो दिखाई जाएगी।
+  */
+
+  const livingTimer = setTimeout(() => {
+    if (stage.hidden) return;
 
     livingBlock.hidden = false;
 
     requestAnimationFrame(() => {
-      livingBlock.classList.add(
-        "living-family-reveal"
-      );
+      livingBlock.classList.add("living-family-reveal");
+      livingBlock.classList.add("is-visible");
     });
-  }, 13500);
 
-  console.log("Seven remembrance photos started.");
+  }, 37500);
+
+  remembranceTimers.push(livingTimer);
+
+  console.log(
+    "Seven remembrance photos scheduled at 5-second intervals."
+  );
 }
 
 function startRemembranceScene() {
@@ -467,6 +504,7 @@ function createRibbonFlowerGarlands(stage) {
 
     const thread = document.createElement("span");
     thread.textContent = "│";
+
     thread.style.cssText = `
       color:#d8b34e;
       font-size:32px;
@@ -737,6 +775,7 @@ function startThankYouScene() {
 function finishCeremony() {
   clearSceneTimer();
   clearRibbonTimers();
+  clearRemembranceTimers();
 
   console.log(
     "PVrajCMS Digital Inauguration Completed"
@@ -866,6 +905,7 @@ document.head.appendChild(animationStyle);
 window.addEventListener("beforeunload", function () {
   clearSceneTimer();
   clearRibbonTimers();
+  clearRemembranceTimers();
 });
 
 
