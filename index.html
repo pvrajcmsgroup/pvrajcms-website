@@ -498,6 +498,15 @@ img, svg, iframe { max-width:100%; }
 @keyframes pvNyShine{0%,58%{left:-35%;opacity:0}68%{opacity:1}88%,100%{left:120%;opacity:0}}
 @keyframes pvNyPricePulse{0%,100%{opacity:1;text-shadow:0 0 5px rgba(255,194,50,.35)}50%{opacity:.82;text-shadow:0 0 12px rgba(255,194,50,.95)}}
 @keyframes pvNySpark{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.25);opacity:1}}
+/* Each rotating message gets its own premium color theme */
+.pv-ny-strip{transition:background  .8s ease,border-color .8s ease,box-shadow .8s ease}
+.pv-ny-strip.pv-ny-theme-0{background:linear-gradient(105deg,#061a3a,#07516a,#123c67,#061a3a);border-top-color:#27e5ff;border-bottom-color:#ffc94a}
+.pv-ny-strip.pv-ny-theme-1{background:linear-gradient(105deg,#180b3c,#482078,#173c70,#180b3c);border-top-color:#c28bff;border-bottom-color:#ff79d1;box-shadow:0 2px 16px rgba(190,105,255,.32),inset 0 0 13px rgba(207,130,255,.12)}
+.pv-ny-strip.pv-ny-theme-2{background:linear-gradient(105deg,#062d2b,#075b50,#164b68,#062d2b);border-top-color:#55f0c0;border-bottom-color:#f4d36b;box-shadow:0 2px 16px rgba(55,235,180,.30),inset 0 0 13px rgba(85,240,192,.12)}
+.pv-ny-strip.pv-ny-theme-1 a{color:#ff9fe1;text-shadow:0 0 8px rgba(255,121,209,.65)}
+.pv-ny-strip.pv-ny-theme-2 a{color:#ffe17b;text-shadow:0 0 8px rgba(255,225,123,.65)}
+.pv-ny-strip.pv-ny-theme-1 .pv-ny-dot{color:#e0aaff;text-shadow:0 0 8px #d18aff}
+.pv-ny-strip.pv-ny-theme-2 .pv-ny-dot{color:#75ffd0;text-shadow:0 0 8px #55f0c0}
 @media(max-width:600px){.pv-ny-strip{height:32px;min-height:32px;font-size:8px;line-height:1;gap:5px;padding:0 6px;letter-spacing:0;white-space:nowrap}.pv-ny-strip .pv-ny-dot{display:none}.pv-ny-strip .pv-ny-rotating{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center}.pv-ny-strip a{font-size:8px;flex:0 0 auto}}
 @media(prefers-reduced-motion:reduce){.pv-ny-strip,.pv-ny-strip:before,.pv-ny-strip a,.pv-ny-strip .pv-ny-dot{animation:none}.pv-ny-strip .pv-ny-rotating{animation:none}}
 </style>
@@ -554,8 +563,8 @@ img, svg, iframe { max-width:100%; }
 
 </header>
 
-<!-- SLIM NEW YEAR OFFER STRIP: rotates every 5 seconds -->
-<div class="pv-ny-strip" role="region" aria-label="PVrajCMS New Year website offer">
+<!-- SLIM NEW YEAR OFFER STRIP: rotates every 4 seconds -->
+<div class="pv-ny-strip pv-ny-theme-0" id="pvNyStrip" role="region" aria-label="PVrajCMS New Year website offer">
   <span class="pv-ny-dot">✦</span>
   <span class="pv-ny-rotating" id="pvNyStripText">HAPPY NEW YEAR 2027 — NEW BUSINESS WEBSITE OFFER</span>
   <span class="pv-ny-dot">✦</span>
@@ -566,14 +575,17 @@ img, svg, iframe { max-width:100%; }
   const messages=['HAPPY NEW YEAR 2027 — A NEW BEGINNING, A NEW OPPORTUNITY','GIVE YOUR BUSINESS A PROFESSIONAL ONLINE IDENTITY','MOBILE RESPONSIVE WEBSITE • MODERN DESIGN • WHATSAPP INTEGRATION'];
   let index=0;
   const item=document.getElementById('pvNyStripText');
-  if(!item)return;
+  const strip=document.getElementById('pvNyStrip');
+  if(!item||!strip)return;
   window.setInterval(function(){
     index=(index+1)%messages.length;
     item.classList.remove('pv-ny-rotating');
     void item.offsetWidth;
     item.textContent=messages[index];
     item.classList.add('pv-ny-rotating');
-  },5000);
+    strip.classList.remove('pv-ny-theme-0','pv-ny-theme-1','pv-ny-theme-2');
+    strip.classList.add('pv-ny-theme-'+index);
+  },4000);
 })();
 </script>
 
