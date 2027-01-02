@@ -485,73 +485,14 @@ img, svg, iframe { max-width:100%; }
 
 
 <style id="pv-newyear-offer-2027">
-/* New Year 2027 + website offer: independent section, does not cover existing content */
-.pv-newyear-offer{
-  position:relative;isolation:isolate;overflow:hidden;
-  margin:0;padding:34px 20px 38px;
-  color:#f7fbff;text-align:center;
-  background:radial-gradient(ellipse at 50% 0%,#124d78 0%,#08294c 48%,#03152d 100%);
-  border-top:1px solid rgba(8,201,238,.45);
-  border-bottom:1px solid rgba(8,201,238,.45);
-}
-.pv-newyear-offer:before,.pv-newyear-offer:after{
-  content:"✦";position:absolute;color:#ffc43d;opacity:.55;pointer-events:none;
-  animation:pvNyTwinkle 2.8s ease-in-out infinite alternate;
-}
-.pv-newyear-offer:before{top:22px;left:8%;font-size:23px}
-.pv-newyear-offer:after{right:9%;bottom:22px;font-size:19px;animation-delay:1s}
-.pv-ny-inner{position:relative;z-index:1;max-width:980px;margin:auto}
-.pv-ny-kicker{color:#42e6fa;font-size:11px;font-weight:900;letter-spacing:3px}
-.pv-ny-title{
-  margin:9px 0 7px;font-size:clamp(30px,5vw,49px);line-height:1.08;
-  font-weight:950;letter-spacing:-1px;color:#ffd36a;
-  text-shadow:0 0 18px rgba(255,196,61,.22);
-  animation:pvNyGlow 3s ease-in-out infinite alternate;
-}
-.pv-ny-message{margin:0 auto 20px;color:#d6e8f8;font-size:14px;line-height:1.6}
-.pv-ny-card{
-  max-width:700px;margin:0 auto;padding:22px 24px;
-  border:1px solid rgba(255,196,61,.7);border-radius:18px;
-  background:linear-gradient(145deg,rgba(10,54,88,.96),rgba(3,23,47,.98));
-  box-shadow:0 12px 32px rgba(0,0,0,.2),0 0 24px rgba(8,201,238,.09);
-}
-.pv-ny-offer-label{
-  display:inline-block;padding:7px 14px;border-radius:30px;
-  background:linear-gradient(100deg,#ffe17a,#ffc43d);color:#09233e;
-  font-size:10px;font-weight:950;letter-spacing:1.2px
-}
-.pv-ny-card h3{margin:13px 0 2px;color:#fff;font-size:clamp(19px,3vw,27px);font-weight:900}
-.pv-ny-price{margin:5px 0;color:#ffc43d;font-size:clamp(38px,7vw,58px);font-weight:950;line-height:1.1}
-.pv-ny-price small{font-size:14px}
-.pv-ny-features{
-  display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;
-  margin:13px 0 17px;color:#dcecf8;font-size:12px;font-weight:700
-}
-.pv-ny-features span:before{content:"✓";color:#40e5c0;font-weight:900;margin-right:6px}
-.pv-ny-button{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:43px;padding:12px 22px;border-radius:30px;
-  color:#06213b!important;text-decoration:none!important;font-size:12px;font-weight:950;
-  background:linear-gradient(100deg,#ffe17a,#ffb719);
-  box-shadow:0 7px 18px rgba(255,190,43,.2);transition:transform .2s,box-shadow .2s
-}
-.pv-ny-button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,190,43,.32)}
-.pv-ny-note{margin:11px 0 0;color:#9fc2dc;font-size:10px}
-@keyframes pvNyGlow{from{text-shadow:0 0 7px rgba(255,196,61,.12)}to{text-shadow:0 0 22px rgba(255,196,61,.48)}}
-@keyframes pvNyTwinkle{from{transform:scale(.8) rotate(0);opacity:.25}to{transform:scale(1.2) rotate(35deg);opacity:.8}}
-@media(max-width:600px){
-  .pv-newyear-offer{padding:26px 13px 29px}
-  .pv-ny-kicker{font-size:9px;letter-spacing:2px}
-  .pv-ny-title{font-size:clamp(29px,9vw,39px);margin:8px 0}
-  .pv-ny-message{font-size:12px;margin-bottom:15px}
-  .pv-ny-card{padding:19px 12px;border-radius:15px}
-  .pv-ny-card h3{font-size:19px}
-  .pv-ny-features{display:grid;grid-template-columns:1fr 1fr;gap:9px 7px;text-align:left;font-size:10px}
-  .pv-ny-button{width:100%;max-width:300px}
-}
-@media(prefers-reduced-motion:reduce){
-  .pv-newyear-offer:before,.pv-newyear-offer:after,.pv-ny-title{animation:none}
-}
+/* Slim New Year offer strip between the main header and approved hero */
+.pv-ny-strip{height:34px;min-height:34px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 12px;overflow:hidden;box-sizing:border-box;background:linear-gradient(90deg,#061a35,#0b3156,#061a35);border-top:1px solid rgba(44,213,239,.55);border-bottom:1px solid rgba(255,196,61,.5);color:#f5fbff;font:800 12px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.35px;text-align:center}
+.pv-ny-strip a{color:#ffd15b;text-decoration:none;white-space:nowrap}
+.pv-ny-strip .pv-ny-rotating{display:inline-block;animation:pvNyStripIn .55s ease both}
+.pv-ny-strip .pv-ny-dot{color:#35d9ee}
+@keyframes pvNyStripIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.pv-ny-strip{height:32px;min-height:32px;font-size:10px;gap:5px;padding:0 5px;letter-spacing:0}.pv-ny-strip .pv-ny-dot{display:none}}
+@media(prefers-reduced-motion:reduce){.pv-ny-strip .pv-ny-rotating{animation:none}}
 </style>
 
 </head>
@@ -605,6 +546,29 @@ img, svg, iframe { max-width:100%; }
     </a>
 
 </header>
+
+<!-- SLIM NEW YEAR OFFER STRIP: rotates every 5 seconds -->
+<div class="pv-ny-strip" role="region" aria-label="PVrajCMS New Year website offer">
+  <span class="pv-ny-dot">✦</span>
+  <span class="pv-ny-rotating" id="pvNyStripText">HAPPY NEW YEAR 2027 — NEW BUSINESS WEBSITE OFFER</span>
+  <span class="pv-ny-dot">✦</span>
+  <a href="https://wa.me/918881022123?text=Hello%20PVrajCMS%20Group%2C%20I%20am%20interested%20in%20the%20New%20Year%20website%20offer%20of%20%E2%82%B97200.">₹7,200 ONLY • BOOK NOW →</a>
+</div>
+<script>
+(function(){
+  const messages=['HAPPY NEW YEAR 2027 — A NEW BEGINNING, A NEW OPPORTUNITY','GIVE YOUR BUSINESS A PROFESSIONAL ONLINE IDENTITY','MOBILE RESPONSIVE WEBSITE • MODERN DESIGN • WHATSAPP INTEGRATION'];
+  let index=0;
+  const item=document.getElementById('pvNyStripText');
+  if(!item)return;
+  window.setInterval(function(){
+    index=(index+1)%messages.length;
+    item.classList.remove('pv-ny-rotating');
+    void item.offsetWidth;
+    item.textContent=messages[index];
+    item.classList.add('pv-ny-rotating');
+  },5000);
+})();
+</script>
 
 <!-- APPROVED NEW HERO ONLY: isolated so shared website styles and scripts remain untouched -->
 <section class="pv-hero-frame" aria-label="PVrajCMS Group introduction">
@@ -875,30 +839,6 @@ const stage=document.querySelector('.stage');stage.addEventListener('mouseenter'
 })();
 </script>
 
-
-<!-- PVRAJCMS NEW YEAR 2027 WEBSITE OFFER -->
-<section class="pv-newyear-offer" aria-label="New Year 2027 website offer">
-  <div class="pv-ny-inner">
-    <div class="pv-ny-kicker">✨ A NEW BEGINNING • A NEW OPPORTUNITY ✨</div>
-    <h2 class="pv-ny-title">HAPPY NEW YEAR 2027</h2>
-    <p class="pv-ny-message">Start the year with a stronger digital presence. Give your business a professional online identity.</p>
-    <div class="pv-ny-card">
-      <span class="pv-ny-offer-label">NEW YEAR SPECIAL OFFER</span>
-      <h3>GET YOUR BUSINESS WEBSITE</h3>
-      <div class="pv-ny-price">₹7,200<small>/- ONLY</small></div>
-      <div class="pv-ny-features">
-        <span>Professional Design</span>
-        <span>Mobile Responsive</span>
-        <span>Business Pages</span>
-        <span>WhatsApp Integration</span>
-        <span>Contact Form</span>
-        <span>Modern UI/UX</span>
-      </div>
-      <a class="pv-ny-button" href="https://wa.me/918881022123?text=Hello%20PVrajCMS%20Group%2C%20I%20am%20interested%20in%20the%20New%20Year%20website%20offer%20of%20%E2%82%B97200.">BOOK YOUR WEBSITE TODAY →</a>
-      <p class="pv-ny-note">Domain &amp; Hosting Charges Extra.</p>
-    </div>
-  </div>
-</section>
 
 <!-- BUSINESS DIVISIONS -->
 <section class="business" id="business">
