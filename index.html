@@ -715,7 +715,7 @@ nav a{color:#e5f4ff}nav a:hover,nav a:first-child{color:#08c9ee}
 
 @media (max-width: 560px) {
   .hero {
-    min-height: 690px !important;
+    min-height: 600px !important;
     padding: 18px 5% 14px !important;
     grid-template-columns: minmax(0,1fr) !important;
     gap: 0 !important;
@@ -724,8 +724,8 @@ nav a{color:#e5f4ff}nav a:hover,nav a:first-child{color:#08c9ee}
   .copy h1 { font-size: clamp(33px, 8.8vw, 39px) !important; line-height: 1.02 !important; margin: 12px 0 9px !important; }
   .copy p { margin: 0 0 12px !important; line-height: 1.4 !important; }
   .cta { padding: 11px 17px !important; }
-  .stage { height: 330px !important; margin: -2px -2% 0 !important; overflow: hidden !important; }
-  .cards { height: 310px !important; left: 0 !important; }
+  .stage { height: 275px !important; margin: -12px -2% 0 !important; overflow: hidden !important; }
+  .cards { height: 270px !important; left: 0 !important; }
   .card {
     width: 166px !important; height: 270px !important;
     padding: 17px 13px !important; border-radius: 22px !important;
@@ -760,7 +760,7 @@ nav a{color:#e5f4ff}nav a:hover,nav a:first-child{color:#08c9ee}
   .dots { bottom: 14px !important; }
 }
 @media (max-width: 380px) {
-  .hero { min-height: 660px !important; }
+  .hero { min-height: 580px !important; }
   .copy h1 { font-size: 35px !important; }
   .stage { margin-left: -4% !important; margin-right: -4% !important; }
   .card { width: 158px !important; height: 260px !important; }
@@ -826,7 +826,7 @@ const stage=document.querySelector('.stage');stage.addEventListener('mouseenter'
       const contentHeight=Math.max(
         doc.documentElement.scrollHeight || 0,
         doc.body ? doc.body.scrollHeight : 0,
-        690
+        600
       );
       frame.style.height=contentHeight+'px';
     }else{
