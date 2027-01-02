@@ -485,14 +485,21 @@ img, svg, iframe { max-width:100%; }
 
 
 <style id="pv-newyear-offer-2027">
-/* Slim New Year offer strip between the main header and approved hero */
-.pv-ny-strip{height:34px;min-height:34px;width:100%;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 12px;overflow:hidden;box-sizing:border-box;background:linear-gradient(90deg,#061a35,#0b3156,#061a35);border-top:1px solid rgba(44,213,239,.55);border-bottom:1px solid rgba(255,196,61,.5);color:#f5fbff;font:800 12px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.35px;text-align:center}
-.pv-ny-strip a{color:#ffd15b;text-decoration:none;white-space:nowrap}
-.pv-ny-strip .pv-ny-rotating{display:inline-block;animation:pvNyStripIn .55s ease both}
-.pv-ny-strip .pv-ny-dot{color:#35d9ee}
-@keyframes pvNyStripIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.pv-ny-strip{height:32px;min-height:32px;font-size:10px;gap:5px;padding:0 5px;letter-spacing:0}.pv-ny-strip .pv-ny-dot{display:none}}
-@media(prefers-reduced-motion:reduce){.pv-ny-strip .pv-ny-rotating{animation:none}}
+/* Premium animated New Year offer strip between the main header and approved hero */
+.pv-ny-strip{position:relative;height:36px;min-height:36px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;overflow:hidden;box-sizing:border-box;background:linear-gradient(105deg,#071a3a 0%,#123c67 30%,#07516a 52%,#123c67 74%,#071a3a 100%);background-size:220% 100%;border-top:1px solid rgba(55,225,255,.9);border-bottom:1px solid rgba(255,205,75,.95);box-shadow:0 2px 13px rgba(0,210,255,.24),inset 0 0 12px rgba(48,211,255,.10);color:#fff;font:800 12px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.55px;text-align:center;animation:pvNyBgFlow 7s ease-in-out infinite,pvNyGlow 2.8s ease-in-out infinite}
+.pv-ny-strip:before{content:"";position:absolute;top:-70%;left:-35%;width:24%;height:240%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-22deg);animation:pvNyShine 4.5s ease-in-out infinite;pointer-events:none}
+.pv-ny-strip a{position:relative;color:#ffdc72;text-decoration:none;white-space:nowrap;text-shadow:0 0 7px rgba(255,194,50,.5);animation:pvNyPricePulse 1.8s ease-in-out infinite}
+.pv-ny-strip a:hover{color:#fff}
+.pv-ny-strip .pv-ny-rotating{position:relative;display:inline-block;color:#f5fdff;text-shadow:0 0 8px rgba(48,224,255,.45);animation:pvNyStripIn .65s ease both}
+.pv-ny-strip .pv-ny-dot{position:relative;color:#ffcf57;text-shadow:0 0 8px #ffcf57;animation:pvNySpark 1.5s ease-in-out infinite}
+@keyframes pvNyStripIn{from{opacity:0;transform:translateY(7px);filter:blur(2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes pvNyBgFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes pvNyGlow{0%,100%{box-shadow:0 2px 8px rgba(0,210,255,.18),inset 0 0 8px rgba(48,211,255,.06)}50%{box-shadow:0 2px 18px rgba(0,210,255,.42),inset 0 0 16px rgba(48,211,255,.15)}}
+@keyframes pvNyShine{0%,58%{left:-35%;opacity:0}68%{opacity:1}88%,100%{left:120%;opacity:0}}
+@keyframes pvNyPricePulse{0%,100%{opacity:1;text-shadow:0 0 5px rgba(255,194,50,.35)}50%{opacity:.82;text-shadow:0 0 12px rgba(255,194,50,.95)}}
+@keyframes pvNySpark{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.25);opacity:1}}
+@media(max-width:600px){.pv-ny-strip{height:34px;min-height:34px;font-size:10px;gap:5px;padding:0 5px;letter-spacing:0}.pv-ny-strip .pv-ny-dot{display:none}.pv-ny-strip a{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.pv-ny-strip,.pv-ny-strip:before,.pv-ny-strip a,.pv-ny-strip .pv-ny-dot{animation:none}.pv-ny-strip .pv-ny-rotating{animation:none}}
 </style>
 
 </head>
