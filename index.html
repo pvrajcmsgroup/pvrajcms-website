@@ -498,7 +498,7 @@ img, svg, iframe { max-width:100%; }
 @keyframes pvNyShine{0%,58%{left:-35%;opacity:0}68%{opacity:1}88%,100%{left:120%;opacity:0}}
 @keyframes pvNyPricePulse{0%,100%{opacity:1;text-shadow:0 0 5px rgba(255,194,50,.35)}50%{opacity:.82;text-shadow:0 0 12px rgba(255,194,50,.95)}}
 @keyframes pvNySpark{0%,100%{transform:scale(.8);opacity:.65}50%{transform:scale(1.25);opacity:1}}
-@media(max-width:600px){.pv-ny-strip{height:34px;min-height:34px;font-size:10px;gap:5px;padding:0 5px;letter-spacing:0}.pv-ny-strip .pv-ny-dot{display:none}.pv-ny-strip a{font-size:9px}}
+@media(max-width:600px){.pv-ny-strip{height:32px;min-height:32px;font-size:8px;line-height:1;gap:5px;padding:0 6px;letter-spacing:0;white-space:nowrap}.pv-ny-strip .pv-ny-dot{display:none}.pv-ny-strip .pv-ny-rotating{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center}.pv-ny-strip a{font-size:8px;flex:0 0 auto}}
 @media(prefers-reduced-motion:reduce){.pv-ny-strip,.pv-ny-strip:before,.pv-ny-strip a,.pv-ny-strip .pv-ny-dot{animation:none}.pv-ny-strip .pv-ny-rotating{animation:none}}
 </style>
 
@@ -715,16 +715,17 @@ nav a{color:#e5f4ff}nav a:hover,nav a:first-child{color:#08c9ee}
 
 @media (max-width: 560px) {
   .hero {
-    min-height: 900px !important;
-    padding: 38px 5% 28px !important;
+    min-height: 690px !important;
+    padding: 18px 5% 14px !important;
     grid-template-columns: minmax(0,1fr) !important;
     gap: 0 !important;
   }
-  .copy { padding: 18px 0 8px !important; max-width: 100% !important; }
-  .copy h1 { font-size: clamp(35px, 9.4vw, 42px) !important; line-height: 1.04 !important; }
-  .copy p { margin-bottom: 20px !important; }
-  .stage { height: 385px !important; margin: 0 -2% !important; overflow: hidden !important; }
-  .cards { height: 350px !important; left: 0 !important; }
+  .copy { padding: 5px 0 0 !important; max-width: 100% !important; }
+  .copy h1 { font-size: clamp(33px, 8.8vw, 39px) !important; line-height: 1.02 !important; margin: 12px 0 9px !important; }
+  .copy p { margin: 0 0 12px !important; line-height: 1.4 !important; }
+  .cta { padding: 11px 17px !important; }
+  .stage { height: 330px !important; margin: -2px -2% 0 !important; overflow: hidden !important; }
+  .cards { height: 310px !important; left: 0 !important; }
   .card {
     width: 166px !important; height: 270px !important;
     padding: 17px 13px !important; border-radius: 22px !important;
@@ -759,7 +760,7 @@ nav a{color:#e5f4ff}nav a:hover,nav a:first-child{color:#08c9ee}
   .dots { bottom: 14px !important; }
 }
 @media (max-width: 380px) {
-  .hero { min-height: 890px !important; }
+  .hero { min-height: 660px !important; }
   .copy h1 { font-size: 35px !important; }
   .stage { margin-left: -4% !important; margin-right: -4% !important; }
   .card { width: 158px !important; height: 260px !important; }
@@ -825,7 +826,7 @@ const stage=document.querySelector('.stage');stage.addEventListener('mouseenter'
       const contentHeight=Math.max(
         doc.documentElement.scrollHeight || 0,
         doc.body ? doc.body.scrollHeight : 0,
-        900
+        690
       );
       frame.style.height=contentHeight+'px';
     }else{
